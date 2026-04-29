@@ -1,0 +1,27 @@
+{
+  "hash": "afbc288082f7c7c8504e9b4b9807a65c",
+  "generated": "2026-04-29T01:35:23.332Z",
+  "repo": "hmcts/cpp-ui-pdk2",
+  "branch": "main",
+  "files": [
+    "knowledge/agents/cp-app-setup.md",
+    "knowledge/agents/cp-component-selector.md",
+    "knowledge/agents/cp-form-builder.md",
+    "knowledge/agents/cp-image-analyser.md",
+    "knowledge/agents/cp-layout-agent.md",
+    "knowledge/agents/cp-pdk-checker.md",
+    "knowledge/agents/cp-test-agent.md",
+    "knowledge/CLAUDE.md",
+    "knowledge/commands/analyze-image.md",
+    "knowledge/commands/check-pdk.md",
+    "knowledge/commands/new-container.md",
+    "knowledge/commands/new-form.md",
+    "knowledge/commands/pdk-component-for.md",
+    "knowledge/commands/setup-app.md",
+    "knowledge/commands/verify-pdk-usage.md",
+    "knowledge/cp-angular/PDK-FORMS.md",
+    "knowledge/cp-angular/PDK-LAYOUT.md",
+    "knowledge/cp-angular/PDK.md",
+    "knowledge/PDK-COMPONENTS.md"
+  ]
+}

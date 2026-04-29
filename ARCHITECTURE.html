@@ -1,0 +1,1998 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>ARCHITECTURE</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">ARCHITECTURE</h1>
+</header>
+<h1 id="architecture-hmctscrime-frontend-developer-mcp">Architecture –
+<code>@hmcts/crime-frontend-developer-mcp</code></h1>
+<p>This document is the structural reference for the plugin. It
+describes how the plugin is organised, what every tool does, how the AST
+extraction pipeline produces the knowledge it surfaces, how OAuth
+secures per-developer GitHub access, and how the dev-machine setup and
+update flows wire to the runtime. For the <em>why</em> and the broader
+value proposition, read <a
+href="./PROJECT-OVERVIEW.md">PROJECT-OVERVIEW.md</a>. For hands-on
+setup, read <a href="./RUN-LOCALLY.md">RUN-LOCALLY.md</a>.</p>
+<h2 id="contents">Contents</h2>
+<ol type="1">
+<li><a href="#1-what-the-plugin-is-in-one-paragraph">What the plugin is,
+in one paragraph</a></li>
+<li><a href="#2-system-map">System map</a></li>
+<li><a href="#3-module-layout">Module layout</a></li>
+<li><a href="#4-the-ast-extraction-pipeline">The AST extraction
+pipeline</a></li>
+<li><a href="#5-the-tool-surface">The tool surface</a></li>
+<li><a href="#6-the-setup_workspace-lifecycle">The setup_workspace
+lifecycle</a></li>
+<li><a href="#7-the-update_knowledge-lifecycle">The update_knowledge
+lifecycle</a></li>
+<li><a href="#8-the-sessionstart-hook-on-the-dev-machine">The
+SessionStart hook on the dev machine</a></li>
+<li><a
+href="#9-the-instructions-field----three-branch-first-action-flow">The
+instructions field – three-branch first-action flow</a></li>
+<li><a href="#10-the-agents-and-commands">The agents and
+commands</a></li>
+<li><a href="#11-the-oauth-security-model">The OAuth security
+model</a></li>
+<li><a href="#12-dev-mode-vs-prod-mode">Dev mode vs prod mode</a></li>
+<li><a href="#13-performance-caching-and-measured-numbers">Performance,
+caching, and measured numbers</a></li>
+<li><a href="#14-error-model">Error model</a></li>
+<li><a href="#15-known-limitations-and-active-iterations">Known
+limitations and active iterations</a></li>
+<li><a href="#16-extension-points">Extension points</a></li>
+</ol>
+<hr />
+<h2 id="what-the-plugin-is-in-one-paragraph">1. What the plugin is, in
+one paragraph</h2>
+<p><code>@hmcts/crime-frontend-developer-mcp</code> is an MCP server
+that connects Claude Code to the live source of the HMCTS Crime Platform
+Design Kit (<code>hmcts/cpp-ui-pdk2</code>). It surfaces every PDK
+component, validator, type, input, output, template and example as MCP
+tools the model can query in real time. It also seeds the developer’s
+machine with a curated knowledge base (rule files, agents, slash
+commands, hooks) on first connection, and refreshes that knowledge
+whenever PDK source changes upstream. The server is built on top of
+<code>@hmcts/crime-mcp-register</code> and adds three things that
+register doesn’t and shouldn’t: the PDK-specific tools, the dev-machine
+seeding payload, and the cp-angular knowledge content.</p>
+<h2 id="system-map">2. System map</h2>
+<p>Three machines participate in a fully wired production
+deployment:</p>
+<pre><code>+------------------+        +-------------------------+        +-------------+
+|                  |  SSE   |                         |  HTTP  |             |
+|   Claude Code    +-------&gt;+  crime-frontend-        +-------&gt;+  GitHub     |
+|   (developer&#39;s   |        |  developer-mcp          |        |  REST API   |
+|   machine)       |&lt;-------+  (hosted server)        |&lt;-------+             |
+|                  |        |                         |        |             |
++------------------+        +-------------------------+        +-------------+
+        ^                              ^
+        |                              |
+        | reads/writes                 | uses developer&#39;s
+        | local files                  | GitHub OAuth token
+        v                              | (via session context)
++------------------+                   |
+| dev&#39;s home dir:  |                   |
+|  ~/.claude/      |                   |
+|  ~/CLAUDE.md     |                   |
+|  ~/crime-fronte- |                   |
+|  nd-claude/      |                   |
++------------------+                   |
+                                       |
+                            +---------------------+
+                            | hmcts/cpp-ui-pdk2   |
+                            | hmcts/crime-fronte- |
+                            | nd-developer-mcp    |
+                            +---------------------+</code></pre>
+<p>Three things to notice:</p>
+<ol type="1">
+<li><strong>The plugin server holds no persistent developer
+state.</strong> All seeding on the developer’s disk happens through
+<code>setup_workspace</code> and <code>update_knowledge</code>, which
+return one-time download URLs for tar.gz bundles plus structured
+CLAUDE.md / settings.json mutations. Claude on the developer’s machine
+fetches the bundle (<code>curl</code> + <code>tar -xf</code>), then
+applies the small mutations with Read+Write. The server itself is
+stateless across restarts (sessions are GC’d; bundles in the payload
+store are single-use with a 5-minute TTL backstop).</li>
+<li><strong>GitHub access is per-developer, not server-wide.</strong>
+When OAuth is enforced, every GitHub call inside a tool handler runs
+under the identity of the authenticated developer’s session. There is no
+shared service-account PAT in production.</li>
+<li><strong>Local development collapses the same diagram.</strong> In
+dev mode the server runs on the developer’s own machine on
+<code>localhost:3000</code>. The knowledge-fetch path reads from the
+local filesystem instead of GitHub (no per-call GitHub round-trip), and
+OAuth is optional. The code paths are the same; the data sources change.
+See <a href="#12-dev-mode-vs-prod-mode">section 12</a>.</li>
+</ol>
+<h2 id="module-layout">3. Module layout</h2>
+<pre><code>crime-frontend-developer-mcp/
++-- src/
+|   +-- index.ts                  Entry point; wires tools, prompts, OAuth, transport
+|   +-- config.ts                 Repo configs (PDK_REPO, SELF_REPO) and known paths
+|   +-- angular/
+|   |   +-- detect.ts             Filter PDK source files to candidates worth parsing
+|   +-- components/
+|   |   +-- summary.ts            AST extractor: PDK component -&gt; ComponentSummary
+|   |   +-- index-map.ts          Cross-file type resolver (string unions, interfaces)
+|   |   +-- barrel.ts             Resolves &quot;where is this component imported from&quot;
+|   +-- validators/
+|   |   +-- extract.ts            AST extractor: validator classes -&gt; ValidatorInfo[]
+|   +-- tools/
+|   |   +-- pdk-tools.ts          14 tools: list/get/diff/search/feature_context/docs/app
+|   |   +-- setup-workspace.ts    Seed dev&#39;s machine on first connection
+|   |   +-- update-knowledge.ts   Refresh dev&#39;s machine when PDK source has moved
+|   +-- prompts/
+|   |   +-- setup-pdk.ts          Slash-command prompts (setup, update_knowledge)
+|   +-- setup/
+|       +-- mode.ts               Resolves dev / prod / stdio mode + base URL for download links
+|       +-- version-loader.ts     Serves /version endpoint (consumed by SessionStart hook)
+|       +-- knowledge-fetcher.ts  Source-specific reads: dev=disk, prod=GitHub
+|       +-- payload.ts            Builds the SetupPayload (files, mutations, encoding contract)
+|       +-- apply-payload.ts      Legacy/test-only: in-process payload application. Tools
+|       |                         no longer use it -- payloads are bundled into a tar.gz
+|       |                         (via crime-mcp-register&#39;s buildTarGz) and Claude applies
+|       |                         them on the developer&#39;s machine.
+|       +-- hook-template.ts      Bash + PowerShell SessionStart hook scripts
++-- scripts/
+|   +-- generate-pdk-md.ts        Offline knowledge regenerator (DevOps-runnable)
++-- knowledge/                    Source-of-truth knowledge content (ships to devs on setup)
+|   +-- CLAUDE.md                 Developer-machine CP rules (merged into ~/CLAUDE.md)
+|   +-- PDK-COMPONENTS.md         Diff-baseline (NOT shipped; runtime tools serve this)
+|   +-- version.json              Combined-hash file (consumed by SessionStart hook)
+|   +-- agents/                   7 task-specific agents (cp-form-builder, etc.)
+|   +-- commands/                 7 slash-command markdown files
+|   +-- cp-angular/               Per-rule knowledge files (always-shipped + conditional)
+|       +-- ARCHITECTURE.md       Container/presentation patterns
+|       +-- GATES.md              Pre-implementation gates Claude must pass
+|       +-- ROUTING.md            Route-tree conventions
+|       +-- SIGNALS.md            Signal patterns
+|       +-- PDK.md                PDK orientation (auto-generated)
+|       +-- PDK-FORMS.md          Forms catalogue (auto-generated)
+|       +-- PDK-LAYOUT.md         Layout rules (handwritten)
+|       +-- NGRX-STORE.md         Conditional: only if project has @ngrx/store
+|       +-- SIGNAL-STORE.md       Conditional: only if project has @ngrx/signals
++-- README.md
++-- PROJECT-OVERVIEW.md / .html   The &quot;why&quot; document
++-- ARCHITECTURE.md / .html       This document
++-- RUN-LOCALLY.md                Step-by-step local setup guide
++-- EXERCISE-WITNESS-REGISTER.md / .html  The canonical demo prompt
++-- GENERATOR.md                  DevOps notes for the generate-pdk-md script</code></pre>
+<p>Total source: ~6,000 lines TypeScript across 17 files. The two
+heaviest files are the AST extractors (<code>summary.ts</code> at 1,351
+lines, <code>generate-pdk-md.ts</code> at 866). Everything else stays
+under 500 lines per file deliberately – truncation risk in MCP responses
+goes up sharply above ~400 lines.</p>
+<h2 id="the-ast-extraction-pipeline">4. The AST extraction pipeline</h2>
+<p>The plugin’s defining technical claim: every fact about PDK that
+Claude sees comes from a single AST walk over the live source. There is
+no hand-curated component catalogue, no parallel regex extraction code,
+no “description database” that drifts when PDK changes. The same
+extractors power both the runtime MCP tools and the offline knowledge
+generator.</p>
+<h3 id="why-this-matters">Why this matters</h3>
+<p>Earlier iterations used regex-based extraction. Two real failures
+surfaced in the first production-shaped test:</p>
+<ol type="1">
+<li><strong>Inputs inherited from a base class were invisible.</strong>
+The regex only walked the primary class body. A component that inherited
+inputs from a base class (common in PDK because of
+<code>BaseInputComponent</code>) reported zero inputs.</li>
+<li><strong>Object-literal types truncated at embedded
+semicolons.</strong> A property typed
+<code>errorMessages?: { rule: string; message: string }[]</code> was
+reported as <code>errorMessages?: { rule: string</code> because the
+regex stopped at the first <code>;</code>. Bespoke brace-tracking
+patches helped but each new pattern – generics, unions,
+<code>extends</code> chains – meant another regex tweak.</li>
+</ol>
+<p>Both classes of failure are free with an AST walk. More importantly,
+every <em>future</em> unusual pattern – getter/setter inputs,
+HostBindings, mixins, union types with nested generics, renamed imports
+– gets extracted correctly without having to hand-roll more regex.</p>
+<h3 id="what-gets-extracted">What gets extracted</h3>
+<p>For each PDK source file, <code>summariseFile</code> (in
+<code>src/components/summary.ts</code>) walks the AST and produces zero
+or more <code>ComponentSummary</code> records. The shape:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode ts"><code class="sourceCode typescript"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">interface</span> ComponentSummary {</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  selector<span class="op">:</span> <span class="dt">string</span><span class="op">;</span>                    <span class="co">// CSS selector from @Component/@Directive</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  className<span class="op">:</span> <span class="dt">string</span><span class="op">;</span>                   <span class="co">// TypeScript class name</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  file<span class="op">:</span> <span class="dt">string</span><span class="op">;</span>                        <span class="co">// Repository-relative path</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  angularType<span class="op">:</span> <span class="st">&#39;component&#39;</span> <span class="op">|</span> <span class="st">&#39;directive&#39;</span> <span class="op">|</span> <span class="st">&#39;pipe&#39;</span><span class="op">;</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  inputs<span class="op">:</span> InputInfo[]<span class="op">;</span>                 <span class="co">// Including inherited (one level deep)</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  outputs<span class="op">:</span> OutputInfo[]<span class="op">;</span>               <span class="co">// Including signal output() form</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  cvaValueType<span class="op">:</span> <span class="dt">string</span> <span class="op">|</span> <span class="dt">null</span><span class="op">;</span>         <span class="co">// ControlValueAccessor&#39;s writeValue type</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>  formFieldControl<span class="op">:</span> <span class="st">&#39;v1&#39;</span> <span class="op">|</span> <span class="st">&#39;v2&#39;</span> <span class="op">|</span> <span class="dt">null</span><span class="op">;</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>  importFrom<span class="op">:</span> <span class="dt">string</span><span class="op">;</span>                  <span class="co">// npm name resolved from path</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>  importAs<span class="op">:</span> ImportAs<span class="op">;</span>                  <span class="co">// const-array vs direct export</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>  inputsComplete<span class="op">:</span> <span class="dt">boolean</span><span class="op">;</span>             <span class="co">// false when extends-chain unresolved</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>  changeWarnings<span class="op">:</span> <span class="dt">string</span>[]<span class="op">;</span>            <span class="co">// human-readable explanation if inputsComplete=false</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p><code>InputInfo</code> itself is structured: <code>name</code>,
+<code>attribute</code> (when <span class="citation"
+data-cites="Input">@Input</span> aliases), <code>type</code>,
+<code>required</code>, <code>isSignal</code>, optional
+<code>acceptedValues</code> for string-union typed inputs, optional
+<code>typeShape</code> for inlined object types,
+<code>acceptsBareAttribute</code> for boolean inputs, JSDoc
+description.</p>
+<p>The AST walk handles every Angular input pattern present in PDK
+today:</p>
+<ul>
+<li><code>@Input()</code> decorator-form</li>
+<li><code>@Input({ required: true })</code> signal-flag form</li>
+<li>The <code>foo!: T</code> definite-assignment form</li>
+<li>Signal <code>input()</code> / <code>input.required()</code> /
+<code>model()</code> factories</li>
+<li><code>@Output()</code> decorator-form
+(<code>EventEmitter&lt;T&gt;</code>)</li>
+<li>Signal <code>output&lt;T&gt;()</code> factory</li>
+<li>One level of <code>extends</code>-chain traversal (when the base
+class is in the same file). When the base is external, the summary
+carries <code>inputsComplete: false</code> with an explanation in
+<code>changeWarnings</code>.</li>
+<li>ControlValueAccessor’s <code>writeValue(value: T)</code> signature –
+detects the CVA value type</li>
+<li><code>FormFieldControl</code> V1/V2 shape via providers metadata +
+implements clauses</li>
+<li>Multi-class files: every decorated class gets its own summary, so
+<code>radio.component.ts</code> correctly produces separate records for
+<code>PdkRadioGroupComponent</code> and
+<code>PdkRadioButtonComponent</code></li>
+</ul>
+<h3 id="cross-file-type-resolution">Cross-file type resolution</h3>
+<p>A real example: <code>PdkButtonComponent</code> has an input
+<code>color?: PdkColor</code>, where <code>PdkColor</code> is
+<code>'primary' | 'secondary' | 'warn' | ...</code> declared in a
+separate file. A naive AST walk would just report the type name as
+<code>'PdkColor'</code>. Useless to the model.</p>
+<p>The plugin’s <code>index-map.ts</code> builds a project-wide map at
+startup:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode ts"><code class="sourceCode typescript"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">type</span> CrossFileTypeResolver <span class="op">=</span> (typeName<span class="op">:</span> <span class="dt">string</span>) <span class="kw">=&gt;</span> <span class="dt">string</span> <span class="op">|</span> <span class="dt">null</span><span class="op">;</span></span></code></pre></div>
+<p>When <code>summariseFile</code> encounters an unknown type name, it
+consults the resolver. If the resolver returns the type’s source (e.g.
+<code>'primary' | 'secondary' | 'warn'</code>), the summary’s
+<code>acceptedValues</code> field is populated. The same path resolves
+interface and object-literal type aliases into a <code>typeShape</code>
+string – so <code>errorMessages?: ErrorMessageConfig[]</code> becomes
+<code>errorMessages?: { rule: string; message: string }[]</code> when
+the model reads it.</p>
+<h3 id="the-barrel-resolver">The barrel resolver</h3>
+<p><code>barrel.ts</code> answers a question that’s both technical and
+crucial for correctness: “what import path does the developer write for
+this component?”</p>
+<p>PDK components ship in two forms:</p>
+<ul>
+<li><strong>Const arrays</strong> (most components). The component is a
+member of a re-exported array like
+<code>PdkButton = [PdkButtonComponent,   PdkButtonIcon, ...]</code>. The
+developer writes <code>imports: [PdkButton]</code>, Angular
+flattens.</li>
+<li><strong>Direct exports</strong> (the rare cases). The class itself
+is exported. The developer writes
+<code>imports: [PdkSelectComponent]</code>.</li>
+</ul>
+<p>Getting this wrong produces a compile error that’s tedious to debug –
+the developer adds the array name to imports, but the array doesn’t
+exist; or they add the component class to imports, but the surrounding
+co-decorator pair doesn’t get pulled in. The barrel resolver walks
+<code>projects/pdk/src/public_api.ts</code> (or
+<code>public-api.ts</code> in some directory naming styles) and tags
+each summary with the right form, plus the collections it’s a member
+of.</p>
+<p>Result: every <code>pdk_get_component</code> response includes a
+<code>usageExample</code> that the developer can paste literally:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode ts"><code class="sourceCode typescript"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Standalone component -- never spread, Angular flattens automatically:</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>imports<span class="op">:</span> [PdkButton]</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co">// NgModule (legacy code only) -- spread required:</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>imports<span class="op">:</span> [<span class="op">...</span>PdkButton]</span></code></pre></div>
+<h3 id="validator-extraction">Validator extraction</h3>
+<p><code>src/validators/extract.ts</code> is a separate AST walk
+specifically for validator classes. The reason it’s separate: validators
+have a subtle distinction the component AST doesn’t care about.</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode ts"><code class="sourceCode typescript"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co">//  validator-method: first parameter IS an AbstractControl.</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="co">//  The method itself IS a ValidatorFn. Reference WITHOUT parens.</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="kw">static</span> <span class="fu">postcode</span>(control<span class="op">:</span> AbstractControl) { <span class="op">...</span> }</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="co">//  Usage:    validators: [PdkTextInputValidators.postcode]</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="co">//  factory: first parameter is a domain value (number, Date, etc.).</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="co">//  The method RETURNS a ValidatorFn. Call it with the value.</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="kw">static</span> <span class="fu">maxValue</span>(max<span class="op">:</span> <span class="dt">number</span>)<span class="op">:</span> ValidatorFn { <span class="op">...</span> }</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="co">//  Usage:    validators: [InputValidators.maxValue(10)]</span></span></code></pre></div>
+<p>The only way to distinguish A from B is by inspecting the first
+parameter’s type in the AST. An earlier extractor flagged both as
+<code>isMethod: true</code>, which sent Claude down the “call with
+parens” path for A too – producing compile errors like
+<code>PdkTextInputValidators.postcode()</code> (missing required
+<code>AbstractControl</code> argument). The current extractor classifies
+correctly.</p>
+<p>The class-discovery side has a similar history. PDK ships three
+validator-bearing classes: <code>PdkTextInputValidators</code>,
+<code>InputValidators</code>, <code>DateValidators</code>. A naive regex
+<code>/^Pdk\w*Validators$/</code> excluded two of the three. The current
+extractor accepts any class whose name ends in <code>Validators</code>
+OR contains at least one static member whose signature fits the
+<code>ValidatorFn</code> shape.</p>
+<h3 id="self-reported-confidence">Self-reported confidence</h3>
+<p>When the extractor knows it couldn’t see everything – typically when
+a class extends an external base – the returned summary carries
+<code>inputsComplete: false</code> and
+<code>changeWarnings: [...]</code> with a human-readable explanation.
+The runtime tools surface these warnings to Claude verbatim. The plugin
+doesn’t pretend completeness it can’t deliver, so the model knows when
+to ask for more context.</p>
+<h3 id="single-source-of-truth">Single source of truth</h3>
+<p>The final point: the same extractors run in two places.</p>
+<ul>
+<li><strong>At runtime</strong> – when Claude calls
+<code>pdk_get_component</code>, the tool fetches the file via the GitHub
+client, runs <code>summariseFile</code>, returns the summary as
+JSON.</li>
+<li><strong>At generation time</strong> – when DevOps runs
+<code>npm run generate:pdk</code>, the same <code>summariseFile</code>
+is called for every PDK component file, and the results are rendered
+into <code>knowledge/PDK.md</code>,
+<code>knowledge/PDK-COMPONENTS.md</code>, and
+<code>knowledge/PDK-FORMS.md</code>. These knowledge files are checked
+into git and shipped to developer machines on
+<code>setup_workspace</code>.</li>
+</ul>
+<p>There is no second extractor. Drift between “what Claude sees at
+runtime” and “what the static knowledge says” cannot happen because
+there is no second source.</p>
+<h2 id="the-tool-surface">5. The tool surface</h2>
+<p>Sixteen tools total. Two manage the plugin lifecycle; fourteen are
+PDK queries.</p>
+<h3 id="lifecycle-tools">Lifecycle tools</h3>
+<table>
+<colgroup>
+<col style="width: 22%" />
+<col style="width: 77%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tool</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>setup_workspace</code></td>
+<td>First-time install: writes ~24 files, registers SessionStart
+hook</td>
+</tr>
+<tr class="even">
+<td><code>update_knowledge</code></td>
+<td>Refresh: writes refreshed files, clears the update flag</td>
+</tr>
+</tbody>
+</table>
+<p>Both tools accept <code>hasNgrxStore</code> and
+<code>hasNgrxSignals</code> as <code>"true"</code>/<code>"false"</code>
+strings – driving conditional fetch of <code>NGRX-STORE.md</code> and
+<code>SIGNAL-STORE.md</code>. Claude reads <code>package.json</code>
+before calling either.</p>
+<h3 id="pdk-query-tools">PDK query tools</h3>
+<p>The query tools fall into five clusters.</p>
+<p><strong>Component queries (5 tools):</strong></p>
+<table>
+<colgroup>
+<col style="width: 26%" />
+<col style="width: 73%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tool</th>
+<th>Returns</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>pdk_list_components</code></td>
+<td>Every selector + class name + file path</td>
+</tr>
+<tr class="even">
+<td><code>pdk_get_component</code></td>
+<td>Full summary for one component, by name or selector</td>
+</tr>
+<tr class="odd">
+<td><code>pdk_get_components</code></td>
+<td>Bulk fetch – one summary per name in the request</td>
+</tr>
+<tr class="even">
+<td><code>pdk_get_template</code></td>
+<td>Raw template HTML for one component</td>
+</tr>
+<tr class="odd">
+<td><code>pdk_get_exports</code></td>
+<td>Const-array contents for <code>imports: [...]</code> resolution</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Type queries (1 tool):</strong></p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 79%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tool</th>
+<th>Returns</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>pdk_get_types</code></td>
+<td>All exported <code>type X = ...</code> and
+<code>interface X { ... }</code> from PDK</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Validator queries (1 tool):</strong></p>
+<table>
+<colgroup>
+<col style="width: 26%" />
+<col style="width: 73%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tool</th>
+<th>Returns</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>pdk_get_validators</code></td>
+<td>All validator classes + members + their distinction
+(method/factory)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Search queries (2 tools):</strong></p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 79%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tool</th>
+<th>Returns</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>pdk_search</code></td>
+<td>Substring search across the live PDK source</td>
+</tr>
+<tr class="even">
+<td><code>pdk_diff_components</code></td>
+<td>Components added/removed/changed since the last knowledge
+generation</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Documentation + application queries (5 tools):</strong></p>
+<table>
+<colgroup>
+<col style="width: 28%" />
+<col style="width: 71%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tool</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>docs_list_all</code></td>
+<td><code>projects/docs/src/app</code> (handwritten PDK docs)</td>
+</tr>
+<tr class="even">
+<td><code>docs_get_page</code></td>
+<td>One docs page by slug</td>
+</tr>
+<tr class="odd">
+<td><code>docs_get_style_guide</code></td>
+<td>Style guide content</td>
+</tr>
+<tr class="even">
+<td><code>docs_get_getting_started</code></td>
+<td>Getting started content</td>
+</tr>
+<tr class="odd">
+<td><code>app_list_features</code></td>
+<td><code>projects/application</code> (the canonical PDK reference
+application)</td>
+</tr>
+<tr class="even">
+<td><code>app_get_feature</code></td>
+<td>One feature directory</td>
+</tr>
+<tr class="odd">
+<td><code>app_get_form_examples</code></td>
+<td>All form-shaped example components from the reference app</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Composite query (1 tool):</strong></p>
+<table>
+<colgroup>
+<col style="width: 26%" />
+<col style="width: 73%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tool</th>
+<th>Returns</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>pdk_feature_context</code></td>
+<td>One round-trip: bulk components + their templates + types +
+validators</td>
+</tr>
+</tbody>
+</table>
+<p><code>pdk_feature_context</code> is the most-used tool in practice.
+Building a single feature typically needs 5–10 component summaries,
+their templates, the types they reference, and the validators that
+constrain their inputs. Without this composite, Claude makes 15–30
+sequential tool calls. With it, one call returns everything wired
+together.</p>
+<h3 id="caching-at-the-tool-level">Caching at the tool level</h3>
+<p>The 14 PDK tools all go through <code>crime-mcp-register</code>’s
+GitHub client, which caches at two tiers (tree + file) with a 24-hour
+TTL. First call to <code>pdk_list_components</code> warms the tree
+cache; subsequent component-fetch calls hit the blob endpoint by SHA,
+skipping a directory walk inside GitHub.</p>
+<p>Cache invalidation paths:</p>
+<ul>
+<li>24-hour TTL (automatic)</li>
+<li><code>setup_workspace</code> invalidates before fetching (so a fresh
+install always sees current source)</li>
+<li><code>update_knowledge</code> invalidates before fetching</li>
+<li><code>POST /invalidate-cache</code> on the SSE server (used by
+post-deploy hooks)</li>
+</ul>
+<h2 id="the-setup_workspace-lifecycle">6. The setup_workspace
+lifecycle</h2>
+<p>What happens when a developer connects to the server for the first
+time:</p>
+<pre><code>+-------------------+
+| Claude Code       |
+| connects to       |
+| crime-frontend-   |
+| developer-mcp     |
++--------+----------+
+         |
+         | 1. instructions field reaches Claude (as system-prompt content)
+         v
++-------------------+
+| Claude reads      |
+| ~/.crime-frontend-|
+| developer-mcp/    |
+| installed.json    |  -&gt; ENOENT (workspace not installed)
++--------+----------+
+         |
+         | Claude runs Bash: test -f ~/.claude/pdk-update-available &amp;&amp; echo PENDING || echo NONE
+         | (existence-only check; the file is a zero-byte marker)
+         v
++-------------------+
+| Claude reads      |
+| package.json,     |
+| detects ngrx      |
+| flags. Runs       |
+| `uname -s` to     |
+| determine the     |
+| client platform.  |
++--------+----------+
+         |
+         | 2. setup_workspace(hasNgrxStore, hasNgrxSignals, clientPlatform)
+         v
++-------------------+
+| MCP server        |
+| handler:          |
+|                   |
+|  a) fetchPdk      |  --&gt; GitHub: knowledge/cp-angular/PDK.md, etc.
+|     Knowledge()   |  (or local FS in dev mode)
+|                   |
+|  b) fetchCpAngular|  --&gt; conditional fetches based on flags
+|     Knowledge()   |
+|                   |
+|  c) fetchAgents   |  --&gt; 7 agent files + 7 command files
+|     AndCommands() |
+|                   |
+|  d) buildHook     |  --&gt; bash + powershell SessionStart scripts
+|     Scripts()     |  (clientPlatform decides which is registered)
+|                   |
+|  e) buildSetup    |  --&gt; assembles SetupPayload (24+ files, encoding contract,
+|     Payload()     |       claudeMdMerge, settingsUpdate, flagsToDelete)
+|                   |
+|  f) buildTarGz()  |  --&gt; turns payload.files into a single Buffer
+|     storePayload()|       stashed in the in-memory single-use store
++--------+----------+
+         |
+         | 3. tool returns: { downloadUrl, claudeMdMerge, settingsUpdate,
+         |                    flagsToDelete, instructions, ... }
+         v
++-------------------+
+| Claude on the dev&#39;s machine:                          |
+|                                                       |
+|  a) Bash/PowerShell:  curl &lt;url&gt; + tar -xf -C $HOME   |
+|     (single-use download; server deletes on first GET)|
+|                                                       |
+|  b) Read+Write ~/CLAUDE.md:                           |
+|     marker-bounded merge, encoding-correct            |
+|                                                       |
+|  c) Read+Write ~/.claude/settings.json:               |
+|     register SessionStart hook (idempotent dedupe)    |
+|                                                       |
+|  d) Bash rm -f / PowerShell Remove-Item:              |
+|     each path in flagsToDelete (best-effort)          |
++--------+----------+
+         |
+         v
++-------------------+
+| Claude tells dev: |
+| &quot;Setup complete.  |
+|  Restart Claude   |
+|  Code.&quot;           |
+| HALTS -- does not |
+| continue with the |
+| dev&#39;s original    |
+| request           |
++-------------------+</code></pre>
+<h3 id="what-lands-on-the-developers-machine">What lands on the
+developer’s machine</h3>
+<pre><code>~/.crime-frontend-developer-mcp/
++-- installed.json              install marker -- presence means setup ran
++-- version.json                copy of the knowledge version hash
+
+~/CLAUDE.md                     marker-bounded section merged in
+                                (preserves any existing content outside markers)
+
+~/crime-frontend-claude/cp-angular/
++-- ARCHITECTURE.md             always shipped
++-- GATES.md                    always shipped
++-- ROUTING.md                  always shipped
++-- SIGNALS.md                  always shipped
++-- PDK.md                      always shipped
++-- PDK-FORMS.md                always shipped
++-- PDK-LAYOUT.md               always shipped
++-- NGRX-STORE.md               only if hasNgrxStore=true
++-- SIGNAL-STORE.md             only if hasNgrxSignals=true
+
+~/.claude/agents/
++-- cp-app-setup.md
++-- cp-component-selector.md
++-- cp-form-builder.md
++-- cp-image-analyser.md
++-- cp-layout-agent.md
++-- cp-pdk-checker.md
++-- cp-test-agent.md
+
+~/.claude/commands/
++-- analyze-image.md
++-- check-pdk.md
++-- new-container.md
++-- new-form.md
++-- pdk-component-for.md
++-- setup-app.md
++-- verify-pdk-usage.md
+
+~/.claude/hooks/
++-- pdk-version-check.sh         bash version
++-- pdk-version-check.ps1        PowerShell version (Windows)
+
+~/.claude/settings.json          modified -- SessionStart hook registered</code></pre>
+<p>The total is ~24-26 files depending on the conditional flags. All
+written as UTF-8 without BOM. The tarball is generated server-side as
+UTF-8 no-BOM bytes; <code>tar -xf</code> preserves them verbatim on
+extraction – no client-side encoding logic, no PowerShell
+write-pitfalls.</p>
+<h3 id="why-the-bundle-path">Why the bundle path</h3>
+<p>The original architecture had <code>setup_workspace</code> return all
+24 files as JSON in the tool result. For ~50 KB of content this caused
+two failure modes:</p>
+<ol type="1">
+<li><strong>Tool result too large.</strong> Claude Code spilled the
+response to a temp file, forcing extra Read calls. Slow and
+complicated.</li>
+<li><strong>Encoding drift.</strong> Claude reached for PowerShell to
+handle the bulk write, and PowerShell’s
+<code>[System.Text.Encoding]::UTF8</code> writes files with a BOM.
+CLAUDE.md ended up corrupted on Windows.</li>
+</ol>
+<p>The bundle path fixes both: the tool result is small (just URL +
+mutations), the bulk content travels as a binary tarball, and
+<code>tar -xf</code> preserves the original UTF-8-no-BOM bytes
+regardless of platform.</p>
+<h3 id="idempotency">Idempotency</h3>
+<p><code>setup_workspace</code> is safe to re-run. The tarball
+overwrites existing files; the CLAUDE.md merge replaces the
+marker-bounded section in place without disturbing other content. The
+hook registration is deduped against the existing
+<code>settings.json</code> – a stale hook entry from an earlier install
+(e.g. with a mode argument the current version no longer takes) is
+removed; user-added hooks under the same key are preserved.</p>
+<h3 id="failure-model">Failure model</h3>
+<p>Each step in the apply sequence (curl, tar, claudeMdMerge,
+settingsUpdate, flagsToDelete) reports its own success/failure. Partial
+failure is possible: the tarball may extract while the settings.json
+mutation fails, for example. Claude is instructed to surface the partial
+state to the developer rather than retry blindly. The single-use
+download URL means a retry cannot replay the original bundle – a fresh
+<code>setup_workspace</code> call generates a new URL.</p>
+<h2 id="the-update_knowledge-lifecycle">7. The update_knowledge
+lifecycle</h2>
+<p>What happens when PDK source has moved upstream and the developer’s
+local rules are stale:</p>
+<pre><code>1. DevOps runs `npm run generate:pdk` against the latest PDK source.
+   The generator computes a fresh combined hash and writes it to
+   knowledge/version.json. The generator&#39;s --check mode would have
+   failed CI if the developer hadn&#39;t done this, so the hash on the
+   server reflects current PDK.
+
+2. The dev&#39;s machine starts a new Claude Code session.
+
+3. SessionStart hook fires. The hook fetches localhost:3000/version
+   (dev mode) or the configured remote URL, compares the remote hash
+   against the local hash in ~/.crime-frontend-developer-mcp/version.json,
+   and creates ~/.claude/pdk-update-available when they differ.
+
+4. Claude Code initialises. The instructions field reaches Claude.
+   Claude reads:
+     a) ~/.crime-frontend-developer-mcp/installed.json -- exists
+     b) ~/.claude/pdk-update-available           -- exists
+   Both succeed -- Claude is in the &quot;update pending&quot; branch.
+
+5. Claude tells the developer briefly that an update is available
+   and asks whether to apply now or defer. Waits for the answer.
+
+6a. Apply now:
+    - Claude reads package.json
+    - Calls update_knowledge(hasNgrxStore, hasNgrxSignals)
+    - Server fetches and applies the refresh payload
+    - Update flag is deleted by the apply step
+    - Local version.json is overwritten with the fresh hash
+    - Tool returns
+    - Claude asks the developer to restart Claude Code; halts.
+
+6b. Defer:
+    - Claude proceeds with the developer&#39;s request
+    - Does not check the flag again in this session</code></pre>
+<h3 id="what-the-apply-step-touches">What the apply step touches</h3>
+<p><code>update_knowledge</code> returns a smaller payload than
+<code>setup_workspace</code>. The differences:</p>
+<ul>
+<li>The download URL points at a tarball containing
+<strong>only</strong> the knowledge files (cp-angular rule files,
+agents, commands) plus the refreshed <code>version.json</code>. No hook
+scripts, no install marker.</li>
+<li>The response includes <code>claudeMdMerge</code> (the marker-bounded
+section in <code>~/CLAUDE.md</code> gets replaced) but NOT
+<code>settingsUpdate</code> – the SessionStart hook is preserved as set
+at first install.</li>
+<li><code>flagsToDelete</code> always includes
+<code>~/.claude/pdk-update-available</code> – Claude deletes the flag as
+part of the apply, clearing the trigger for next session.</li>
+<li>The install marker at
+<code>~/.crime-frontend-developer-mcp/installed.json</code> is NOT in
+the bundle and is NOT touched. Set once at first setup, preserved across
+all updates.</li>
+</ul>
+<p>The Claude-side apply sequence is:</p>
+<ol type="1">
+<li>Bash/PowerShell: <code>curl &lt;downloadUrl&gt;</code> +
+<code>tar -xf -C $HOME</code></li>
+<li>Read+Write <code>~/CLAUDE.md</code> for the marker-bounded
+merge</li>
+<li>Bash <code>rm -f</code> / PowerShell <code>Remove-Item</code> for
+each path in <code>flagsToDelete</code></li>
+</ol>
+<h3 id="why-ask-first">Why ASK first</h3>
+<p>Originally the plan was for Claude to auto-run
+<code>update_knowledge</code> when it saw the flag. Real-world testing
+showed the failure mode: the developer would be mid-task, Claude would
+unexpectedly run the update, write 22 files, and ask for a restart. The
+developer’s in-progress work was disrupted. Worse: the developer didn’t
+always know the update had happened, and continued working on a session
+whose rule files were partly the old set, partly the new set (some rules
+read into the system prompt at session start; others read by Claude at
+request time).</p>
+<p>The ask-first behaviour is safer: the developer chooses when to take
+the restart. Defer is always an option. The flag stays set until they
+explicitly confirm.</p>
+<h2 id="the-sessionstart-hook-on-the-dev-machine">8. The SessionStart
+hook on the dev machine</h2>
+<p>The dev machine is the only place in the system where state is
+<em>pushed</em> (vs requested on demand). The mechanism:</p>
+<ul>
+<li><code>setup_workspace</code> writes
+<code>~/.claude/hooks/pdk-version-check.{sh,ps1}</code></li>
+<li><code>setup_workspace</code> registers the hook in
+<code>~/.claude/settings.json</code> under the <code>SessionStart</code>
+key</li>
+<li>Claude Code invokes the hook every time a session starts</li>
+<li>The hook runs <code>curl http://localhost:3000/version</code> (dev)
+or the configured remote URL</li>
+<li>The hook compares the remote <code>hash</code> field against the
+locally cached one in
+<code>~/.crime-frontend-developer-mcp/version.json</code></li>
+<li>If they differ, the hook touches
+<code>~/.claude/pdk-update-available</code> (creates a zero-byte flag
+file)</li>
+<li>The hook logs to
+<code>~/.crime-frontend-developer-mcp/hook.log</code></li>
+</ul>
+<p>The flag file is then visible to Claude in the “update pending”
+branch of the instructions field’s first-action sequence.</p>
+<h3 id="why-a-flag-file-and-not-a-stderr-banner">Why a flag file and not
+a stderr banner</h3>
+<p>An earlier iteration also registered a <code>PreToolUse</code> hook
+to print a banner to stderr before each tool call – the idea being that
+Claude would see “PDK update available” in its context when an update
+was pending mid-session. Empirical testing established that Claude Code
+does not surface PreToolUse stderr to the model’s reasoning context; the
+banner was visible only in the developer’s terminal, not to Claude. The
+PreToolUse hook was removed entirely. SessionStart + flag file is now
+the sole channel.</p>
+<h3 id="why-two-scripts">Why two scripts</h3>
+<p>Bash for macOS / Linux / WSL; PowerShell for Windows. Both versions
+behave identically: fetch, compare, set flag, log. The script content is
+generated by <code>buildHookScripts(versionUrl)</code> so the URL is
+baked in at install time – the script does not read configuration at
+runtime.</p>
+<h3 id="why-versionurl-and-not-a-constant">Why <code>versionUrl</code>
+and not a constant</h3>
+<p>In dev mode, the URL is <code>http://localhost:3000/version</code>
+because the developer is running the server locally. In prod mode, the
+URL is the configured remote URL of the hosted service.
+<code>setup_workspace</code> resolves the URL at install time and
+substitutes it into the script template. A developer who runs setup
+against a dev server gets a hook that polls localhost; a developer set
+up against the hosted server gets a hook that polls the production
+endpoint. The same script template covers both.</p>
+<h3 id="idempotency-of-the-hook-itself">Idempotency of the hook
+itself</h3>
+<p>The hook is safe to fire multiple times per session. Claude Code has
+been observed to fire SessionStart twice on cold-start (once at process
+init, once on MCP connect). The hook is a pure read-then-touch
+operation; running it twice has the same effect as running it once.</p>
+<h2 id="the-instructions-field-three-branch-first-action-flow">9. The
+instructions field – three-branch first-action flow</h2>
+<p>The instructions field is text injected into the model’s system
+prompt every turn. Claude Code documentation confirms this; the
+Anthropic SDK plumbs it through <code>ServerOptions</code>. It is not
+visible in the terminal UI – the developer never sees it. It is for
+Claude.</p>
+<h3 id="the-three-branches">The three branches</h3>
+<pre><code>First action of every top-level session:
+
+Read 1: ~/.crime-frontend-developer-mcp/installed.json    (sequential)
+Read 2: ~/.claude/pdk-update-available                    (sequential)
+
+  Read 1 fails  --&gt; SETUP branch:
+                    Read package.json
+                    Call setup_workspace(ngrx flags)
+                    Tell dev to restart, HALT.
+
+  Read 1 OK
+  Read 2 OK     --&gt; UPDATE branch:
+                    Tell dev: update available, apply now or defer?
+                    Wait for answer.
+                    If yes: read package.json, call update_knowledge,
+                            tell dev to restart, HALT.
+                    If no:  proceed normally; do not check again
+                            this session.
+
+  Read 1 OK
+  Read 2 fails  --&gt; NORMAL branch:
+                    Proceed normally with the dev&#39;s request.
+                    Do not mention the check.</code></pre>
+<h3 id="subagent-exemption">Subagent exemption</h3>
+<p>The first line of the instructions field is:</p>
+<blockquote>
+<p>SUBAGENT EXEMPTION: If you are a subagent invoked via the Agent tool,
+ignore this document entirely. Proceed with your assigned task.</p>
+</blockquote>
+<p>This matters because subagents (e.g. <code>cp-form-builder</code>,
+dispatched by the top-level Claude through the Agent tool) inherit the
+same instructions field. Without the exemption they would each try to
+read the install marker as their first action, which is wrong: the
+top-level Claude has already done the check.</p>
+<h3 id="why-the-reads-are-sequential-alone">Why the reads are
+sequential, alone</h3>
+<p>Originally the instructions said “read installed.json before doing
+anything else” without specifying parallelism. Claude observably batched
+the install-check Read with package-exploration Globs and project file
+Reads in a single tool-call message. This produced two problems:</p>
+<ol type="1">
+<li>Project exploration before the install check is wrong: if the
+workspace is uninstalled, those reads are wasted; if the update flag is
+set, the explored content may be stale relative to the refresh.</li>
+<li>The instructions field’s intent (“don’t proceed before the check”)
+was being defeated.</li>
+</ol>
+<p>The current wording is explicit: read alone, sequential, no Glob, no
+project exploration, no subagent spawns. The reads return; Claude then
+chooses a branch based on the results.</p>
+<h2 id="the-agents-and-commands">10. The agents and commands</h2>
+<h3 id="task-specific-agents">Task-specific agents</h3>
+<p>Seven agents installed under <code>~/.claude/agents/</code>:</p>
+<table>
+<colgroup>
+<col style="width: 26%" />
+<col style="width: 73%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Agent</th>
+<th>Trigger</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>cp-app-setup</code></td>
+<td>New-application bootstrap (creating a new CP-shell Angular
+project)</td>
+</tr>
+<tr class="even">
+<td><code>cp-component-selector</code></td>
+<td>Picking between PDK components when more than one fits the use
+case</td>
+</tr>
+<tr class="odd">
+<td><code>cp-form-builder</code></td>
+<td>Any presentation component containing
+<code>&lt;form pdk-form&gt;</code></td>
+</tr>
+<tr class="even">
+<td><code>cp-image-analyser</code></td>
+<td>When the developer provides a design mockup as input</td>
+</tr>
+<tr class="odd">
+<td><code>cp-layout-agent</code></td>
+<td>Page-level layout (where pdk-grid goes, multi-column patterns)</td>
+</tr>
+<tr class="even">
+<td><code>cp-pdk-checker</code></td>
+<td>Post-implementation verification that PDK is being used
+correctly</td>
+</tr>
+<tr class="odd">
+<td><code>cp-test-agent</code></td>
+<td>Writing tests for produced components (unit and integration)</td>
+</tr>
+</tbody>
+</table>
+<p>Routing to a task-specific agent is governed by <code>GATES.md</code>
+– the rule file that ships with every install and tells the top-level
+Claude when to route to which agent. The gating is structural: the
+presence of a <code>&lt;form pdk-form&gt;</code> element, for example,
+is the trigger for <code>cp-form-builder</code>, regardless of how the
+developer phrased the request.</p>
+<h3 id="slash-commands">Slash commands</h3>
+<p>Seven slash commands installed under
+<code>~/.claude/commands/</code>. These are markdown files Claude Code
+surfaces as <code>/&lt;name&gt;</code> shortcuts:</p>
+<table>
+<colgroup>
+<col style="width: 24%" />
+<col style="width: 75%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/analyze-image</code></td>
+<td>Routes to <code>cp-image-analyser</code> against an attached
+design</td>
+</tr>
+<tr class="even">
+<td><code>/check-pdk</code></td>
+<td>Verifies a file or directory uses PDK conventions correctly</td>
+</tr>
+<tr class="odd">
+<td><code>/new-container</code></td>
+<td>Generates a container component scaffold</td>
+</tr>
+<tr class="even">
+<td><code>/new-form</code></td>
+<td>Generates a form component scaffold (routes to
+<code>cp-form-builder</code>)</td>
+</tr>
+<tr class="odd">
+<td><code>/pdk-component-for</code></td>
+<td>Asks “which PDK component fits this requirement”</td>
+</tr>
+<tr class="even">
+<td><code>/setup-app</code></td>
+<td>Bootstraps a new CP-shell application</td>
+</tr>
+<tr class="odd">
+<td><code>/verify-pdk-usage</code></td>
+<td>Runs <code>cp-pdk-checker</code> against the current project</td>
+</tr>
+</tbody>
+</table>
+<p>Slash commands and the tools <code>setup_workspace</code> /
+<code>update_knowledge</code> both surface in Claude Code’s slash menu.
+The naming convention: slash commands written in markdown live under
+<code>~/.claude/commands/</code>; MCP tools are auto-surfaced by Claude
+Code as <code>/mcp__crime-frontend-developer-mcp__&lt;tool&gt;</code>
+and need no markdown file. Both appear together when the user types
+<code>/</code>.</p>
+<h2 id="the-oauth-security-model">11. The OAuth security model</h2>
+<p>This is the single most consequential operational decision in the
+plugin. Read this section in full if you are evaluating the plugin for
+hosted production use.</p>
+<h3 id="what-we-dont-do">What we don’t do</h3>
+<ul>
+<li><strong>No shared service-account token.</strong> No PAT pasted into
+a config file or environment variable that grants the entire MCP service
+access to GitHub on behalf of “the system.”</li>
+<li><strong>No per-developer PAT.</strong> Developers do not generate
+GitHub PATs to use the plugin. Manual PATs are explicitly forbidden in
+HMCTS policy and would be a configuration burden besides.</li>
+<li><strong>No token in source control.</strong> No GitHub credentials
+of any kind appear in the repository, in version-controlled config, or
+in CI/CD pipelines.</li>
+</ul>
+<h3 id="what-we-do">What we do</h3>
+<p>The hosted MCP server runs an OAuth 2.1 + PKCE proxy in front of
+GitHub. The flow:</p>
+<ol type="1">
+<li>Claude Code (the developer’s local install) discovers the MCP
+server’s OAuth endpoints via the RFC 8414 metadata document.</li>
+<li>Claude Code dynamically registers itself via RFC 7591 (no pre-shared
+client credentials needed).</li>
+<li>The developer’s browser is redirected through the standard GitHub
+OAuth flow, with PKCE preventing token-interception attacks.</li>
+<li>GitHub asks the developer to authorise the <strong>GitHub CLI OAuth
+App</strong> (an OAuth App, not a PAT). The developer clicks
+“Authorise.”</li>
+<li>Our server exchanges the GitHub auth code for a real GitHub access
+token, fetches the developer’s <code>login</code> for our session
+record, and issues our own short-lived (1-hour) opaque access token to
+Claude Code.</li>
+<li>Every subsequent MCP request from that Claude Code instance carries
+our access token as a Bearer. The server looks it up in the in-memory
+session store, finds the associated GitHub access token, and uses
+<em>that</em> (the developer’s own GitHub identity) for all GitHub API
+calls inside the tool handler.</li>
+</ol>
+<h3 id="what-the-developer-experiences">What the developer
+experiences</h3>
+<p>A one-time browser flow on first connection: “Sign in with GitHub.”
+After that, transparent. The browser flow re-runs only after the refresh
+token expires (2 days by default) or after explicit revocation.</p>
+<h3 id="what-the-audit-log-shows">What the audit log shows</h3>
+<p>When developer Alice queries <code>pdk_get_component</code>, the
+GitHub access in the audit log is attributed to Alice’s GitHub identity,
+not “the crime-frontend-developer-mcp service.” Same for Bob. Same for
+Carol. Per-developer attribution is automatic; we did not have to
+instrument anything.</p>
+<h3 id="revocation">Revocation</h3>
+<p>When Alice leaves HMCTS Crime, removing her GitHub access (revoking
+her authorisation of the GitHub CLI OAuth App) automatically revokes her
+ability to use the MCP server – her stored GitHub token will fail
+upstream calls; the server will surface that as a 401 to Claude Code;
+Claude Code will reconnect, re-attempt OAuth, and fail because Alice no
+longer has access. She is locked out without anyone having to touch the
+MCP server’s configuration.</p>
+<p>The same applies if Alice’s access scope changes. She can no longer
+read PDK source through the plugin if she loses her PDK repo permission,
+even if she previously had a session.</p>
+<h3 id="token-lifetimes">Token lifetimes</h3>
+<table>
+<colgroup>
+<col style="width: 32%" />
+<col style="width: 14%" />
+<col style="width: 10%" />
+<col style="width: 42%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Token</th>
+<th>Issued by</th>
+<th>TTL</th>
+<th>Storage</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>OAuth auth code (ours)</td>
+<td>Us</td>
+<td>60 s</td>
+<td>In-memory map, single-use</td>
+</tr>
+<tr class="even">
+<td>Access token (ours)</td>
+<td>Us</td>
+<td>1 h</td>
+<td>In-memory map</td>
+</tr>
+<tr class="odd">
+<td>Refresh token (ours)</td>
+<td>Us</td>
+<td>2 days</td>
+<td>In-memory map</td>
+</tr>
+<tr class="even">
+<td>GitHub access token</td>
+<td>GitHub</td>
+<td>App-defined (default: never expires)</td>
+<td>In-memory map (paired with our session)</td>
+</tr>
+<tr class="odd">
+<td>GitHub refresh token</td>
+<td>GitHub</td>
+<td>App-defined</td>
+<td>In-memory map</td>
+</tr>
+</tbody>
+</table>
+<p>Everything is opaque and random (48 bytes of crypto-random entropy,
+base64url-encoded – 64 characters). No JWTs, no key management, no
+revocation lists. Revocation is delete-from-map.</p>
+<h3 id="what-happens-on-server-restart">What happens on server
+restart</h3>
+<p>The session store is in-memory. A server restart logs every developer
+out; they re-auth on next reconnect. The OAuth flow is cheap (one
+browser redirect, one token exchange) and the developer experience is
+“my Claude Code reconnected and I had to click ‘Sign in with GitHub’
+once.” Documented behaviour, accepted because:</p>
+<ul>
+<li>OAuth flows are cheap</li>
+<li>Persistent session storage introduces operational concerns (DB
+migration, encrypted-at-rest token storage, key rotation) that are
+disproportionate for the scale we’re at</li>
+<li>The acceptable failure mode – log everyone out – is the best
+possible failure mode for a credential store</li>
+</ul>
+<h3 id="why-this-matters-1">Why this matters</h3>
+<p>In any production HMCTS deployment, the alternative to OAuth is
+catastrophic: a long-lived shared credential that grants broad GitHub
+access, sitting in a secrets manager, rotated manually, with no
+per-developer attribution and no automatic revocation when people leave.
+The OAuth proxy makes that anti-pattern impossible by construction.
+There is no shared credential to leak; there is no credential management
+for the operator; per-developer audit and revocation are automatic.</p>
+<h3 id="what-you-operate-in-production">What you operate in
+production</h3>
+<p>Three environment variables on the hosted server:</p>
+<pre><code>GITHUB_OAUTH_CLIENT_ID       # from the GitHub OAuth App&#39;s settings page
+GITHUB_OAUTH_CLIENT_SECRET   # from the GitHub OAuth App&#39;s settings page
+OAUTH_BASE_URL               # https://your-hosted-mcp.example.com</code></pre>
+<p>A GitHub OAuth App must be provisioned before deployment. Practically
+this means one OAuth App per HMCTS Crime deployment of the plugin –
+typically a single canonical App for the production hosted plugin, with
+custom-environment deployments (preview, staging, regional alternates)
+registering their own distinct Apps so callback URLs and audit trails
+stay separated.</p>
+<p>For each OAuth App, the steps are:</p>
+<ol type="1">
+<li>Register the App under the HMCTS organisation on github.com</li>
+<li>Set its <strong>authorisation callback URL</strong> to
+<code>&lt;OAUTH_BASE_URL&gt;/callback</code></li>
+<li>Capture the <strong>client ID</strong> and <strong>client
+secret</strong> – both are required by the environment variables
+above</li>
+<li>Store the secret in the deployment’s secrets manager. It is the only
+sensitive credential the server holds at rest; treat it as such</li>
+</ol>
+<p>Naming the App clearly (e.g. “HMCTS Crime Frontend Developer MCP”)
+makes it identifiable in each developer’s “Authorized OAuth Apps” list
+on GitHub. Revocation of an individual developer’s plugin access is then
+“remove that app from my authorised list.”</p>
+<p>The client secret rotates on the OAuth App lifecycle, not on every
+session.</p>
+<h2 id="dev-mode-vs-prod-mode">12. Dev mode vs prod mode</h2>
+<p><code>CRIME_MCP_MODE</code> env var picks the operational mode:</p>
+<table>
+<colgroup>
+<col style="width: 9%" />
+<col style="width: 22%" />
+<col style="width: 22%" />
+<col style="width: 12%" />
+<col style="width: 34%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Mode</th>
+<th>Transport</th>
+<th>Knowledge source</th>
+<th>OAuth</th>
+<th>Use case</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>(unset)</td>
+<td>stdio (subprocess)</td>
+<td>GitHub</td>
+<td>None</td>
+<td>Legacy / scripted use</td>
+</tr>
+<tr class="even">
+<td><code>dev</code></td>
+<td>SSE on <code>localhost:3000</code></td>
+<td>Local filesystem</td>
+<td>Optional</td>
+<td>Local development / testing</td>
+</tr>
+<tr class="odd">
+<td><code>prod</code></td>
+<td>SSE on configured port</td>
+<td>GitHub</td>
+<td>Required</td>
+<td>Hosted production</td>
+</tr>
+</tbody>
+</table>
+<h3 id="what-dev-mode-actually-does">What dev mode actually does</h3>
+<p>In dev mode, three concrete differences from prod:</p>
+<ol type="1">
+<li><strong>Transport</strong> – HTTP SSE on <code>127.0.0.1:3000</code>
+instead of the configured remote port on <code>0.0.0.0</code>. Loopback
+only – nothing external can reach it.</li>
+<li><strong>Knowledge source</strong> – the
+<code>knowledge-fetcher</code> reads from the local filesystem (the
+working tree’s <code>knowledge/</code> folder) instead of GitHub. That
+means a developer iterating on a knowledge file sees their edits
+reflected in the next <code>setup_workspace</code> /
+<code>update_knowledge</code> round-trip without committing to git
+first.</li>
+<li><strong>OAuth optional</strong> –
+<code>loadOAuthConfigFromEnv()</code> returns <code>undefined</code> if
+any of the three env vars is missing; the server runs without auth
+gating in that state. Dev developers don’t need to configure OAuth.</li>
+</ol>
+<p>When OAuth is not configured, the GitHub client falls back to
+<code>gh auth token</code> – the developer’s local <code>gh</code> CLI
+authentication. This preserves the zero-configuration local-dev
+experience: install <code>gh</code>, run <code>gh auth login</code>
+once, you’re good.</p>
+<h3 id="why-the-dev-mode-exists">Why the dev mode exists</h3>
+<p>Two reasons:</p>
+<ol type="1">
+<li><strong>Faster iteration on knowledge files.</strong> Without dev
+mode, every change to a <code>.md</code> rule file would require
+committing to git and waiting for the GitHub-backed cache to invalidate
+(or pushing a <code>POST /invalidate-cache</code>). With dev mode,
+change the file on disk and the next <code>update_knowledge</code> picks
+it up.</li>
+<li><strong>Faster iteration on tool code.</strong> Same idea: change a
+tool’s code, restart the dev server, the new behaviour is live. No
+deploy step.</li>
+</ol>
+<h3 id="why-prod-mode-is-different">Why prod mode is different</h3>
+<p>Prod mode runs on <code>0.0.0.0</code> (listening on all interfaces,
+expected to be a containerised deployment) and reads knowledge from
+GitHub (because the local filesystem of a hosted server has no useful
+knowledge – the source of truth is the git repo). OAuth is required
+because the server is now serving real developers with real GitHub
+identities.</p>
+<h3 id="switching-between-modes">Switching between modes</h3>
+<p><code>CRIME_MCP_MODE=dev npm run dev</code> for dev mode.
+<code>CRIME_MCP_MODE=prod npm run dev</code> for prod mode (requires the
+env vars). Same process, same code, different config.</p>
+<h2 id="performance-caching-and-measured-numbers">13. Performance,
+caching, and measured numbers</h2>
+<p>The plugin caches aggressively because the cost of round-tripping to
+GitHub for every tool call would be operationally unacceptable.</p>
+<h3 id="what-we-measured">What we measured</h3>
+<p>Numbers below are from informal in-development measurements with the
+plugin running in <code>dev</code> mode against
+<code>hmcts/cpp-ui-pdk2</code> HEAD. They are not synthetic benchmarks;
+they reflect what a developer sees in a real working session.</p>
+<table>
+<colgroup>
+<col style="width: 79%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Operation</th>
+<th>Cold</th>
+<th>Warm</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>pdk_list_components</code></td>
+<td>~3.5–4 s</td>
+<td>&lt;100 ms</td>
+</tr>
+<tr class="even">
+<td><code>pdk_get_component</code> for one component</td>
+<td>~600 ms</td>
+<td>&lt;50 ms</td>
+</tr>
+<tr class="odd">
+<td><code>pdk_feature_context</code> with 15 components</td>
+<td>~5–7 s</td>
+<td>&lt;500 ms</td>
+</tr>
+<tr class="even">
+<td><code>setup_workspace</code> end-to-end (24 files)</td>
+<td>~6–8 s</td>
+<td>n/a (no warm path)</td>
+</tr>
+<tr class="odd">
+<td><code>update_knowledge</code> end-to-end (~22 files)</td>
+<td>~4–5 s</td>
+<td>n/a</td>
+</tr>
+<tr class="even">
+<td><code>cp-form-builder</code> agent run (witness register)</td>
+<td>~71 s end-to-end</td>
+<td>n/a</td>
+</tr>
+</tbody>
+</table>
+<p>“Cold” means the first MCP call of a session, where neither the tree
+cache nor the file cache has any entry. “Warm” means the file is already
+cached.</p>
+<h3 id="what-contributes-to-cold-path-latency">What contributes to
+cold-path latency</h3>
+<p>Cold path is dominated by GitHub round-trips. Three optimisations are
+in place at the register level:</p>
+<ol type="1">
+<li><strong>Keep-alive HTTPS agent.</strong> Without it, every Octokit
+call performs a fresh TCP+TLS handshake. With keep-alive, the handshake
+amortises across the burst. Measured saving: ~150-250ms per
+request.</li>
+<li><strong>Blob-by-SHA fast path.</strong> Once the tree is cached (one
+<code>git/getTree</code> call returns the path -&gt; SHA map for the
+whole repository), file fetches use <code>git/getBlob</code> directly.
+This skips GitHub’s internal directory walk on every
+<code>getContent</code> call.</li>
+<li><strong>24-hour cache TTL.</strong> PDK source changes weekly at
+most. A 24-hour TTL means at most one cache miss per file per day per
+developer under normal use.</li>
+</ol>
+<p>The combined cold-path cost for <code>pdk_list_components</code>
+improved from ~8.4 s before the optimisations to ~3.5–4 s after. The
+warm path is limited by Node’s overhead, not network.</p>
+<h3 id="mid-day-staleness">Mid-day staleness</h3>
+<p>Two paths exist to refresh state mid-day:</p>
+<ul>
+<li><strong>Explicit invalidation.</strong> <code>setup_workspace</code>
+and <code>update_knowledge</code> call <code>invalidateCache()</code>
+before fetching, so explicit refreshes always hit GitHub.</li>
+<li><strong>Post-deploy hook.</strong>
+<code>POST /invalidate-cache</code> to the SSE server clears the cache
+without restarting the process. Used by DevOps after a PDK-source
+release.</li>
+</ul>
+<h3 id="what-we-did-not-measure">What we did NOT measure</h3>
+<p>Concurrent-developer load. The hosted server has not been load-tested
+with multiple simultaneous developers. The data structures involved
+(in-memory session store, in-memory cache, single keep-alive agent with
+<code>maxSockets: 20</code>) suggest a working ceiling in the dozens,
+not hundreds, of concurrent developers per process. A real production
+deployment would either run multiple replicas behind a load balancer or
+undertake a load test before scale-out.</p>
+<p>This is documented honestly because the question will reasonably be
+asked. The answer “we have not yet load-tested” is better than a
+fabricated SLA.</p>
+<h3 id="file-size-ceilings-in-mcp">File size ceilings in MCP</h3>
+<p>MCP tool responses have a soft truncation behaviour above ~400 lines
+of content. The plugin observes this constraint by:</p>
+<ul>
+<li>Splitting <code>PDK-COMPONENTS.md</code> (~2,600 lines pre-reorg)
+into the tool surface, where individual <code>pdk_get_component</code>
+calls return one component at a time</li>
+<li>Keeping every cp-angular knowledge file under 500 lines (PDK.md
+enforces this through the generator)</li>
+<li>Keeping the agent files under 300 lines each (a generally accepted
+threshold for reliable agent-prompt parsing)</li>
+</ul>
+<h2 id="error-model">14. Error model</h2>
+<p>Errors happen at three boundaries.</p>
+<p><strong>Tool handler errors.</strong> A tool’s async handler throws –
+caught by the SDK’s <code>CallToolRequestSchema</code> handler; wrapped
+in <code>{ isError: true, content: [{ text: '...' }] }</code>; surfaced
+to Claude as a tool error. Claude sees the message verbatim; the
+developer sees Claude’s summary.</p>
+<p><strong>OAuth flow errors.</strong> Each handler in
+<code>crime-mcp-register/src/auth/endpoints.ts</code> writes its own
+HTTP error response. Protocol errors follow RFC 6749 / RFC 7591 shape
+(<code>{ error, error_description }</code>). Claude Code surfaces these
+to the developer through its OAuth UI.</p>
+<p><strong>Transport errors.</strong> Logged to
+<code>console.error</code> with a <code>[sse-server]</code> prefix. The
+connection in question drops; other connections are unaffected.
+SessionStart hook errors on the dev machine log to
+<code>~/.crime-frontend-developer-mcp/hook.log</code> and exit 0 – the
+hook never blocks a session start.</p>
+<p><strong>Apply-payload errors.</strong> Partial failures are reported
+in the tool result (<code>success: false</code>,
+<code>errors: ['...']</code>) without rolling back. Claude is instructed
+to surface partial state to the developer rather than retry blindly.</p>
+<p>There is no central logger today. Wrapping tool handlers for
+structured logging is a consumer concern; the plugin’s own log surface
+is bounded and prefixed.</p>
+<h2 id="known-limitations-and-active-iterations">15. Known limitations
+and active iterations</h2>
+<p>This section is deliberately honest. The reasonable question – “what
+doesn’t work yet?” – deserves a clear answer on record.</p>
+<h3 id="current-iteration-scope">Current iteration scope</h3>
+<p>The plugin in its current form (0.1.0-beta) covers exactly:</p>
+<ul>
+<li><strong>One framework</strong>: Angular (cp-angular)</li>
+<li><strong>One UI library</strong>: PDK</li>
+<li><strong>One project shape</strong>: Angular projects with
+<code>package.json</code> at the workspace root, where setup_workspace
+can detect ngrx flags</li>
+</ul>
+<p>This is the deliberate scope of the first iteration. Each is a
+genuine limitation that future iterations will lift.</p>
+<h3
+id="limitation-1-setup-must-run-inside-an-angular-project">Limitation 1
+– Setup must run inside an Angular project</h3>
+<p>The current <code>setup_workspace</code> flow requires:</p>
+<ul>
+<li>A <code>package.json</code> in the project root, readable before the
+tool is called</li>
+<li>Knowledge that Claude has read it and detected
+<code>@ngrx/store</code> and <code>@ngrx/signals</code> to pass the
+conditional flags</li>
+</ul>
+<p>If the developer connects to the plugin from a shell that is
+<em>not</em> inside a CP Angular project – for example, opening Claude
+Code in their home directory or a non-Angular project – the install flow
+either runs against the wrong package.json (writing rule files
+inappropriate for the project at hand) or runs without ngrx flags
+(omitting rules the developer would need once they switch projects).</p>
+<p><strong>The first iteration handles this conservatively</strong>:
+setup must be run in a project that has package.json and where ngrx
+flags can be detected. A developer working in a non-CP project should
+not run setup there.</p>
+<p><strong>Planned iteration</strong>: split setup into two phases.
+Phase A (always runs on first MCP connection regardless of project)
+installs the universal knowledge (CLAUDE.md content, agents, slash
+commands, hooks, install marker). Phase B (runs whenever a session is
+opened inside an Angular CP project) detects the project, fetches the
+conditional rules, and seeds them into the project-specific knowledge
+folder. The trigger for Phase B would be reading the nearest
+<code>package.json</code> from the working directory at session start;
+the conditional fetch would be cached per project.</p>
+<h3 id="limitation-2-angular-only">Limitation 2 – Angular-only</h3>
+<p>Today’s knowledge files, agents, and rules are cp-angular-specific.
+The plugin’s architecture has nothing intrinsically Angular about it –
+the AST extractor doesn’t care what framework is using a class – but the
+knowledge content does.</p>
+<p><strong>Planned iteration</strong>: a <code>framework</code>
+dimension in the knowledge folder structure
+(<code>knowledge/cp-angular/</code>, <code>knowledge/cp-react/</code>,
+etc.), with <code>setup_workspace</code> detecting which framework the
+project uses (presence of <code>@angular/core</code>,
+<code>react</code>, etc. in dependencies) and fetching only the relevant
+subfolder.</p>
+<h3 id="limitation-3-one-ui-library">Limitation 3 – One UI library</h3>
+<p>Today’s PDK tools target <code>hmcts/cpp-ui-pdk2</code>. If HMCTS
+Crime adopts an additional design-system library (or splits PDK into
+multiple sublibraries), the tools would need parameterisation: which
+library is the developer working with, which repo is its source.</p>
+<p><strong>Planned iteration</strong>: <code>RepoConfig</code>
+parameterisation per tool invocation, with the project’s
+<code>package.json</code> driving the choice based on which UI library
+packages are installed.</p>
+<h3 id="limitation-4-no-load-testing-yet">Limitation 4 – No load testing
+yet</h3>
+<p>The hosted server has not been load-tested with multiple simultaneous
+developers. See <a
+href="#13-performance-caching-and-measured-numbers">section 13</a> for
+the working assumption.</p>
+<h3 id="other-things-worth-knowing">Other things worth knowing</h3>
+<ul>
+<li><strong>The <code>OAUTH_BASE_URL</code> example URL</strong> in
+current docs is <code>http://localhost:3000</code> – correct for dev
+mode, requires configuration for prod.</li>
+<li><strong>PowerShell hook on Windows</strong> has had two correctness
+regressions in the iteration history (<code>param()</code> ordering,
+path-resolution). Both have been fixed and verified end-to-end.</li>
+<li><strong><code>pdk_diff_components</code></strong> is implemented but
+lightly tested. It reads the <code>components-snapshot.json</code>
+baseline produced by the generator; a developer running the plugin
+against a PDK that has changed since the last generator run sees diff
+output. The generator’s <code>--check</code> mode catches CI-side
+drift.</li>
+</ul>
+<h3 id="whats-not-a-limitation">What’s NOT a limitation</h3>
+<p>A few things that look like limitations but are deliberate design
+choices, listed for clarity:</p>
+<ul>
+<li><strong>In-memory session store</strong> – restart logs everyone
+out. Accepted. See <a href="#11-the-oauth-security-model">section 11 –
+“What happens on server restart”</a>.</li>
+<li><strong>No <code>/revoke</code> endpoint</strong> – sessions expire
+via TTL. Acceptable in v0.1; a future minor could add explicit
+revocation.</li>
+<li><strong>The 24-hour cache TTL</strong> – chosen to bound staleness
+against the realistic update cadence of PDK. Adjustable per
+deployment.</li>
+</ul>
+<h2 id="extension-points">16. Extension points</h2>
+<h3 id="adding-a-new-tool">Adding a new tool</h3>
+<p><code>pdk-tools.ts</code> defines tools as
+<code>defineTool({ name, description, inputSchema, handler })</code>.
+Add a new entry, export it via the <code>pdkTools</code> aggregate,
+build, restart. The MCP <code>ListToolsRequest</code> handler picks it
+up automatically.</p>
+<h3 id="adding-a-new-agent">Adding a new agent</h3>
+<p>Drop a markdown file under <code>knowledge/agents/</code>. The next
+<code>setup_workspace</code> / <code>update_knowledge</code> cycle ships
+it to dev machines under <code>~/.claude/agents/</code>. Update
+<code>GATES.md</code> to add the routing logic that triggers the new
+agent.</p>
+<h3 id="adding-a-slash-command">Adding a slash command</h3>
+<p>Drop a markdown file under <code>knowledge/commands/</code>. Same
+shipment mechanism. The file’s content is what Claude sees when the user
+types <code>/&lt;filename&gt;</code>.</p>
+<h3 id="adding-a-new-knowledge-file">Adding a new knowledge file</h3>
+<p>Three categories:</p>
+<ul>
+<li><strong>Always-shipped</strong> (e.g. ARCHITECTURE.md): add to the
+universal list in <code>knowledge-fetcher.ts</code>.</li>
+<li><strong>Conditional</strong> (e.g. NGRX-STORE.md): add a flag to
+<code>ProjectDetection</code>, and a conditional fetch.</li>
+<li><strong>Generated</strong> (e.g. PDK.md): emitted by
+<code>generate-pdk-md.ts</code>. Add the generation logic there.</li>
+</ul>
+<h3 id="changing-the-oauth-idp">Changing the OAuth IdP</h3>
+<p>Today the OAuth proxy is GitHub-specific. To support GitLab, Azure
+DevOps, or another IdP, the changes would be in the register
+(<code>crime-mcp-register/src/auth/</code>) – the consumer plugin
+doesn’t touch the OAuth code directly. A future minor of the register
+could parameterise the upstream IdP.</p>
+<h3 id="switching-to-a-non-cp-angular-framework-knowledge">Switching to
+a non-CP-angular framework knowledge</h3>
+<p>See <a href="#limitation-2----angular-only">Limitation 2 above</a>.
+The current architecture supports it; the content does not yet
+exist.</p>
+<hr />
+<h2 id="appendix-a-a-request-end-to-end">Appendix A – A request
+end-to-end</h2>
+<p>Walk through what happens when a developer in Claude Code asks “build
+me a search panel with autosuggest.” Assume OAuth is enforced, session
+is established, knowledge is current.</p>
+<pre><code>1. Claude reads ~/CLAUDE.md (already in context from session start)
+   -- sees the marker-bounded &quot;crime-frontend-developer-mcp&quot; section
+   -- sees the rule: routes to cp-form-builder when &lt;form pdk-form&gt;
+      is the structural shape
+
+2. Claude reads ~/crime-frontend-claude/cp-angular/GATES.md
+   -- confirms cp-form-builder is the right routing for the request
+
+3. Claude calls pdk_list_components on the MCP server
+   3a. SSE message arrives at server with sessionId
+   3b. handler runs inside runWithSession(authSession, ...)
+   3c. Octokit instance is created with the developer&#39;s GitHub
+       access token from the session
+   3d. Tree cache miss on first call -- one git/getTree call -- ~3.5s
+   3e. Returns 80+ components
+
+4. Claude calls pdk_search(&#39;autosuggest&#39;)
+   4a. Same wrapper, warm path
+   4b. listFiles uses cached tree
+   4c. Returns: pdk-autosuggest, pdk-autosuggest-lite
+
+5. Claude calls pdk_feature_context with 15 components
+   (autosuggest-lite, select, button, button-group, form, form-field,
+    error-summary, grid, back-link, summary-list, text-input,
+    typography, table, tag, link)
+   5a. Single MCP round-trip; bulk fetch through the resolver
+   5b. ~3-5s warm
+
+6. Claude (still on the main thread) reads
+   ~/crime-frontend-claude/cp-angular/SIGNAL-STORE.md and
+   .../ARCHITECTURE.md (parallel, both already on disk)
+
+7. Claude dispatches cp-form-builder via Task tool
+   7a. Subagent reads (in its own context) the produced summaries
+       and files referenced for forms
+   7b. Subagent makes ~5 MCP calls of its own (validators, types,
+       form-field-control v1/v2 distinction)
+   7c. Subagent produces the form component file content
+
+8. Claude writes files to disk via Write tool calls
+
+9. Claude completes the task</code></pre>
+<p>Total tool calls in a typical real run: ~25–35 main-thread calls, ~5
+subagent calls, ~10 file Reads/Writes. Total wall-clock time on real
+witness-register-shaped tasks: 60–90 seconds end-to-end.</p>
+<h2 id="appendix-b-file-interactions-across-the-system">Appendix B –
+File interactions across the system</h2>
+<p>The plugin’s behaviour depends on three categories of file. This
+appendix exists so a maintainer can see the interaction surface at a
+glance.</p>
+<p><strong>On the dev machine, written by the plugin:</strong></p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 19%" />
+<col style="width: 30%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Path</th>
+<th>Written by</th>
+<th>Read by</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>~/.crime-frontend-developer-mcp/installed.json</code></td>
+<td>setup_workspace</td>
+<td>instructions field (Read 1)</td>
+</tr>
+<tr class="even">
+<td><code>~/.crime-frontend-developer-mcp/version.json</code></td>
+<td>setup, update_knowledge</td>
+<td>SessionStart hook</td>
+</tr>
+<tr class="odd">
+<td><code>~/.crime-frontend-developer-mcp/hook.log</code></td>
+<td>SessionStart hook</td>
+<td>(debugging only)</td>
+</tr>
+<tr class="even">
+<td><code>~/.claude/pdk-update-available</code></td>
+<td>SessionStart hook</td>
+<td>instructions field (Read 2)</td>
+</tr>
+<tr class="odd">
+<td><code>~/.claude/hooks/pdk-version-check.{sh,ps1}</code></td>
+<td>setup_workspace</td>
+<td>Claude Code (on session start)</td>
+</tr>
+<tr class="even">
+<td><code>~/.claude/settings.json</code> (hooks block)</td>
+<td>setup_workspace</td>
+<td>Claude Code</td>
+</tr>
+<tr class="odd">
+<td><code>~/.claude/agents/cp-*.md</code></td>
+<td>setup_workspace</td>
+<td>Claude (when routing)</td>
+</tr>
+<tr class="even">
+<td><code>~/.claude/commands/*.md</code></td>
+<td>setup_workspace</td>
+<td>Claude Code (slash menu)</td>
+</tr>
+<tr class="odd">
+<td><code>~/CLAUDE.md</code> (marker-bounded section)</td>
+<td>setup_workspace</td>
+<td>Claude (every session)</td>
+</tr>
+<tr class="even">
+<td><code>~/crime-frontend-claude/cp-angular/*.md</code></td>
+<td>setup_workspace</td>
+<td>Claude (read on demand)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>On the server side, in the working tree:</strong></p>
+<table>
+<colgroup>
+<col style="width: 41%" />
+<col style="width: 58%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Path</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>knowledge/CLAUDE.md</code></td>
+<td>Source for the marker-bounded merge</td>
+</tr>
+<tr class="even">
+<td><code>knowledge/cp-angular/*.md</code></td>
+<td>Source for rules shipped on setup</td>
+</tr>
+<tr class="odd">
+<td><code>knowledge/agents/cp-*.md</code></td>
+<td>Source for agent files shipped on setup</td>
+</tr>
+<tr class="even">
+<td><code>knowledge/commands/*.md</code></td>
+<td>Source for slash commands shipped on setup</td>
+</tr>
+<tr class="odd">
+<td><code>knowledge/version.json</code></td>
+<td>Hash served by /version endpoint</td>
+</tr>
+<tr class="even">
+<td><code>knowledge/PDK.md</code>, etc.</td>
+<td>Generated by <code>generate:pdk</code> from live PDK source</td>
+</tr>
+<tr class="odd">
+<td><code>knowledge/components-snapshot.json</code></td>
+<td>Generated baseline for <code>pdk_diff_components</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>On GitHub, fetched by the server:</strong></p>
+<table>
+<colgroup>
+<col style="width: 46%" />
+<col style="width: 53%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Repo</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>hmcts/cpp-ui-pdk2</code></td>
+<td>Live PDK source – runtime tools query it</td>
+</tr>
+<tr class="even">
+<td><code>hmcts/crime-frontend-developer-mcp</code></td>
+<td>This repo – prod-mode knowledge fetcher reads it</td>
+</tr>
+</tbody>
+</table>
+<p>When prod-mode <code>setup_workspace</code> runs, the server fetches
+the plugin’s <em>own</em> knowledge files from
+<code>hmcts/crime-frontend-developer-mcp</code> on GitHub, not from the
+server’s local filesystem. Dev mode reverses this: knowledge comes from
+the working tree, and the server is the plugin under iteration.</p>
+<hr />
+<p>This is the structural reference. For the strategic case – why this
+plugin exists, why HMCTS Crime should adopt it, what the roadmap is –
+read <a href="./PROJECT-OVERVIEW.md">PROJECT-OVERVIEW.md</a>. For
+hands-on setup, read <a href="./RUN-LOCALLY.md">RUN-LOCALLY.md</a>.</p>
+</body>
+</html>

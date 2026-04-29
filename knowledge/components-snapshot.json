@@ -1,0 +1,2044 @@
+{
+  "components": [
+    {
+      "selector": "pdk-accordion",
+      "className": "PdkAccordionComponent",
+      "file": "projects/pdk/src/accordion/accordion.component.ts",
+      "angularType": "component",
+      "inputNames": [
+        "controls",
+        "open"
+      ],
+      "outputNames": [
+        "openChange"
+      ],
+      "cvaValueType": null
+    },
+    {
+      "selector": "pdk-accordion-item",
+      "className": "PdkAccordionItemComponent",
+      "file": "projects/pdk/src/accordion/accordion.component.ts",
+      "angularType": "component",
+      "inputNames": [
+        "collapseLabel",
+        "expandLabel",
+        "summary",
+        "title"
+      ],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "pdk-action-button, [pdk-action-button]",
+      "className": "PdkActionButtonComponent",
+      "file": "projects/pdk/src/action/action-button.component.ts",
+      "angularType": "component",
+      "inputNames": [
+        "disabled",
+        "error",
+        "inverted",
+        "role"
+      ],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "pdk-action-details",
+      "className": "PdkActionDetailsComponent",
+      "file": "projects/pdk/src/action/action-details.component.ts",
+      "angularType": "component",
+      "inputNames": [
+        "highlighted",
+        "highlightedLabel"
+      ],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "pdk-action-body, pdk-action-title, pdk-action-options",
+      "className": "PdkActionDetailsSelectorsDirective",
+      "file": "projects/pdk/src/action/action-details.component.ts",
+      "angularType": "directive",
+      "inputNames": [],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "pdk-activity-indicator",
+      "className": "PdkActivityIndicatorComponent",
+      "file": "projects/pdk/src/activity-indicator/activity-indicator.component.ts",
+      "angularType": "component",
+      "inputNames": [],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "[addressLine]",
+      "className": "PdkAddressLineValidatorDirective",
+      "file": "projects/pdk/src/text-input/text-input.validators.ts",
+      "angularType": "directive",
+      "inputNames": [],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "pdk-alert",
+      "className": "PdkAlertComponent",
+      "file": "projects/pdk/src/alert/alert.component.ts",
+      "angularType": "component",
+      "inputNames": [
+        "container",
+        "icon",
+        "type"
+      ],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "pdk-arrow-link",
+      "className": "PdkArrowLinkComponent",
+      "file": "projects/pdk/src/arrow-link/arrow-link.component.ts",
+      "angularType": "component",
+      "inputNames": [
+        "title",
+        "type"
+      ],
+      "outputNames": [
+        "linkClick"
+      ],
+      "cvaValueType": null
+    },
+    {
+      "selector": "pdk-arrow-navigation",
+      "className": "PdkArrowLinksComponent",
+      "file": "projects/pdk/src/arrow-link/arrow-link.component.ts",
+      "angularType": "component",
+      "inputNames": [],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "pdk-autosuggest",
+      "className": "PdkAutosuggestComponent",
+      "file": "projects/pdk/src/autosuggest/autosuggest.component.ts",
+      "angularType": "component",
+      "inputNames": [
+        "ariaDescribedBy",
+        "ariaLabel",
+        "ariaLabelledBy",
+        "disabled",
+        "hasError",
+        "highlightColor",
+        "highlightFirstSuggestion",
+        "id",
+        "inputType",
+        "inputWidth",
+        "mapSuggestionToKey",
+        "mapSuggestionToLabel",
+        "sectionTitleTemplateRef",
+        "sections",
+        "showActivityIndicator",
+        "suggestionTemplateRef",
+        "suggestions"
+      ],
+      "outputNames": [
+        "inputText"
+      ],
+      "cvaValueType": "T"
+    },
+    {
+      "selector": "pdk-autosuggest-lite",
+      "className": "PdkAutosuggestLiteComponent",
+      "file": "projects/pdk/src/autosuggest/autosuggest-lite.component.ts",
+      "angularType": "component",
+      "inputNames": [
+        "ariaDescribedBy",
+        "ariaLabel",
+        "ariaLabelledBy",
+        "disabled",
+        "hasError",
+        "highlightFirstSuggestion",
+        "highlightMatchedText",
+        "id",
+        "inputType",
+        "inputWidth",
+        "mapSuggestionToKey",
+        "mapSuggestionToSubtitle",
+        "mapSuggestionToTitle",
+        "suggestionKey",
+        "suggestionSubtitle",
+        "suggestionTitle",
+        "suggestions"
+      ],
+      "outputNames": [
+        "inputText"
+      ],
+      "cvaValueType": "T"
+    },
+    {
+      "selector": "pdk-autosuggest-option",
+      "className": "PdkAutosuggestOptionComponent",
+      "file": "projects/pdk/src/autosuggest/autosuggest-option.component.ts",
+      "angularType": "component",
+      "inputNames": [
+        "highlightColor",
+        "highlighted",
+        "matchText",
+        "suggestion",
+        "templateRef"
+      ],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "pdk-autosuggest-section-title",
+      "className": "PdkAutosuggestSectionTitleComponent",
+      "file": "projects/pdk/src/autosuggest/autosuggest-section-title.component.ts",
+      "angularType": "component",
+      "inputNames": [
+        "section",
+        "templateRef"
+      ],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "[pdk-back-link]",
+      "className": "PdkBackLinkComponent",
+      "file": "projects/pdk/src/back-link/back-link.ts",
+      "angularType": "component",
+      "inputNames": [],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "pdk-badge, [pdk-badge]",
+      "className": "PdkBadgeComponent",
+      "file": "projects/pdk/src/badge/badge.ts",
+      "angularType": "component",
+      "inputNames": [],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "[pdk-border-colour]",
+      "className": "PdkBorderColorDirective",
+      "file": "projects/pdk/src/core/colour.ts",
+      "angularType": "directive",
+      "inputNames": [
+        "tint",
+        "type"
+      ],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "[pdk-breadcrumb]",
+      "className": "PdkBreadcrumbDirective",
+      "file": "projects/pdk/src/breadcrumbs/breadcrumbs.ts",
+      "angularType": "directive",
+      "inputNames": [
+        "active"
+      ],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "ol[pdk-breadcrumb-list]",
+      "className": "PdkBreadcrumbListComponent",
+      "file": "projects/pdk/src/breadcrumbs/breadcrumbs.ts",
+      "angularType": "component",
+      "inputNames": [],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "li[pdk-breadcrumb-list-item]",
+      "className": "PdkBreadcrumbListItemDirective",
+      "file": "projects/pdk/src/breadcrumbs/breadcrumbs.ts",
+      "angularType": "directive",
+      "inputNames": [],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "[pdk-button]",
+      "className": "PdkButtonComponent",
+      "file": "projects/pdk/src/button/button.ts",
+      "angularType": "component",
+      "inputNames": [
+        "disabled",
+        "type"
+      ],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "pdk-button-group",
+      "className": "PdkButtonGroupComponent",
+      "file": "projects/pdk/src/button/button-group.ts",
+      "angularType": "component",
+      "inputNames": [],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "pdk-character-count",
+      "className": "PdkCharacterCountComponent",
+      "file": "projects/pdk/src/character-count/character-count.component.ts",
+      "angularType": "component",
+      "inputNames": [
+        "limit",
+        "value"
+      ],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "pdk-checkbox",
+      "className": "PdkCheckboxComponent",
+      "file": "projects/pdk/src/checkbox/checkbox.component.ts",
+      "angularType": "component",
+      "inputNames": [
+        "ariaDescribedBy",
+        "checkboxType",
+        "disabled",
+        "hintText",
+        "id",
+        "name",
+        "required",
+        "value",
+        "valueChecked",
+        "valueUnchecked"
+      ],
+      "outputNames": [
+        "change"
+      ],
+      "cvaValueType": "any"
+    },
+    {
+      "selector": "pdk-checkbox-conditional",
+      "className": "PdkCheckboxConditionalComponent",
+      "file": "projects/pdk/src/checkbox/checkbox.component.ts",
+      "angularType": "component",
+      "inputNames": [
+        "checkboxType"
+      ],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "pdk-checkbox-group",
+      "className": "PdkCheckboxGroupComponent",
+      "file": "projects/pdk/src/checkbox/checkbox.component.ts",
+      "angularType": "component",
+      "inputNames": [
+        "ariaDescribedBy",
+        "checkboxType",
+        "disabled",
+        "id",
+        "options"
+      ],
+      "outputNames": [
+        "change"
+      ],
+      "cvaValueType": "T[]"
+    },
+    {
+      "selector": "pdk-collapsable",
+      "className": "PdkCollapsableComponent",
+      "file": "projects/pdk/src/collapsable/collapsable.component.ts",
+      "angularType": "component",
+      "inputNames": [
+        "ariaLabel",
+        "collapsed",
+        "collapsedLabel",
+        "expandedLabel"
+      ],
+      "outputNames": [
+        "collapseChange"
+      ],
+      "cvaValueType": null
+    },
+    {
+      "selector": "pdk-collapse, [pdk-collapse]",
+      "className": "PdkCollapseComponent",
+      "file": "projects/pdk/src/collapsable/collapsable.component.ts",
+      "angularType": "component",
+      "inputNames": [
+        "collapsed"
+      ],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "pdk-container, [pdk-container]",
+      "className": "PdkContainerStyleDirective",
+      "file": "projects/pdk/src/core/main.ts",
+      "angularType": "directive",
+      "inputNames": [],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "pdk-context-panel",
+      "className": "PdkContextPanelComponent",
+      "file": "projects/pdk/src/context-panel/context-panel.component.ts",
+      "angularType": "component",
+      "inputNames": [
+        "icon",
+        "title",
+        "type"
+      ],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "pdk-cookie-banner",
+      "className": "PdkCookieBannerComponent",
+      "file": "projects/pdk/src/cookie-banner/cookie-banner.ts",
+      "angularType": "component",
+      "inputNames": [
+        "heading"
+      ],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "pdk-cookie-banner-content",
+      "className": "PdkCookieBannerContentComponent",
+      "file": "projects/pdk/src/cookie-banner/cookie-banner.ts",
+      "angularType": "component",
+      "inputNames": [],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "pdk-cookie-message",
+      "className": "PdkCookieMessageComponent",
+      "file": "projects/pdk/src/cookie-message/cookie-message.component.ts",
+      "angularType": "component",
+      "inputNames": [],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "pdk-currency-input",
+      "className": "PdkCurrencyInputComponent",
+      "file": "projects/pdk/src/currency-input/currency-input.component.ts",
+      "angularType": "component",
+      "inputNames": [
+        "ariaDescribedBy",
+        "disabled",
+        "hasError",
+        "id",
+        "inputWidth",
+        "max",
+        "min",
+        "name"
+      ],
+      "outputNames": [
+        "blur",
+        "focus"
+      ],
+      "cvaValueType": "number | string"
+    },
+    {
+      "selector": "pdk-date-input",
+      "className": "PdkDateInputComponent",
+      "file": "projects/pdk/src/date-input/date-input.component.ts",
+      "angularType": "component",
+      "inputNames": [
+        "ariaDescribedBy",
+        "disableWeekend",
+        "futureDate",
+        "hasError",
+        "id",
+        "maxDate",
+        "minDate",
+        "pastDate",
+        "picker"
+      ],
+      "outputNames": [
+        "blur",
+        "focus"
+      ],
+      "cvaValueType": "string | undefined"
+    },
+    {
+      "selector": "pdk-date-picker",
+      "className": "PdkDatePickerComponent",
+      "file": "projects/pdk/src/date-picker/date-picker.component.ts",
+      "angularType": "component",
+      "inputNames": [
+        "ariaLabel",
+        "disableWeekend",
+        "futureDate",
+        "isDateDisabled",
+        "isDateHighlighted",
+        "isDateSelected",
+        "isYearDisabled",
+        "maxDate",
+        "minDate",
+        "pastDate",
+        "value"
+      ],
+      "outputNames": [
+        "blur",
+        "change"
+      ],
+      "cvaValueType": null
+    },
+    {
+      "selector": "pdk-date-picker-day",
+      "className": "PdkDatePickerDayComponent",
+      "file": "projects/pdk/src/date-picker/date-picker-day.component.ts",
+      "angularType": "component",
+      "inputNames": [
+        "ariaLabel",
+        "date",
+        "disabled",
+        "focused",
+        "highlighted",
+        "selected",
+        "tabIndex"
+      ],
+      "outputNames": [
+        "focus",
+        "select"
+      ],
+      "cvaValueType": null
+    },
+    {
+      "selector": "pdk-date-picker-filter",
+      "className": "PdkDatePickerFilterComponent",
+      "file": "projects/pdk/src/date-picker/date-picker-filter.component.ts",
+      "angularType": "component",
+      "inputNames": [
+        "ariaDescribedBy",
+        "ariaLabel",
+        "futureDate",
+        "maxDate",
+        "minDate",
+        "pastDate",
+        "value"
+      ],
+      "outputNames": [
+        "change"
+      ],
+      "cvaValueType": null
+    },
+    {
+      "selector": "pdk-date-picker-grid",
+      "className": "PdkDatePickerGridComponent",
+      "file": "projects/pdk/src/date-picker/date-picker-grid.component.ts",
+      "angularType": "component",
+      "inputNames": [
+        "focusedDate",
+        "isDateDisabled",
+        "isDateHighlighted",
+        "isDateSelected",
+        "visibleDate"
+      ],
+      "outputNames": [
+        "focusedDateChange",
+        "select"
+      ],
+      "cvaValueType": null
+    },
+    {
+      "selector": "pdk-date-picker-icon",
+      "className": "PdkDatePickerIconComponent",
+      "file": "projects/pdk/src/date-picker/date-picker-icon.component.ts",
+      "angularType": "component",
+      "inputNames": [
+        "color",
+        "size"
+      ],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "pdk-date-picker-input",
+      "className": "PdkDatePickerInputComponent",
+      "file": "projects/pdk/src/date-picker/date-picker-input.component.ts",
+      "angularType": "component",
+      "inputNames": [
+        "align",
+        "ariaDescribedBy",
+        "formatDisplayText",
+        "futureDate",
+        "hasError",
+        "id",
+        "isDateDisabled",
+        "isDateHighlighted",
+        "isDateSelected",
+        "maxDate",
+        "minDate",
+        "openOnFocus",
+        "pastDate",
+        "placeholder"
+      ],
+      "outputNames": [],
+      "cvaValueType": "string"
+    },
+    {
+      "selector": "pdk-date-picker-navigation",
+      "className": "PdkDatePickerNavigationComponent",
+      "file": "projects/pdk/src/date-picker/date-picker-navigation.component.ts",
+      "angularType": "component",
+      "inputNames": [
+        "inYearView",
+        "nextDisabled",
+        "prevDisabled",
+        "visibleDate"
+      ],
+      "outputNames": [
+        "nextMonth",
+        "prevMonth",
+        "toggleYear"
+      ],
+      "cvaValueType": null
+    },
+    {
+      "selector": "pdk-date-picker-toggle",
+      "className": "PdkDatePickerToggleComponent",
+      "file": "projects/pdk/src/date-picker/date-picker-toggle.component.ts",
+      "angularType": "component",
+      "inputNames": [
+        "ariaLabel",
+        "disableWeekend",
+        "disabled",
+        "futureDate",
+        "maxDate",
+        "minDate",
+        "pastDate",
+        "value"
+      ],
+      "outputNames": [
+        "change"
+      ],
+      "cvaValueType": null
+    },
+    {
+      "selector": "pdk-date-picker-year",
+      "className": "PdkDatePickerYearComponent",
+      "file": "projects/pdk/src/date-picker/date-picker-year.component.ts",
+      "angularType": "component",
+      "inputNames": [
+        "ariaLabel",
+        "disabled",
+        "focused",
+        "highlighted",
+        "selected",
+        "tabIndex",
+        "year"
+      ],
+      "outputNames": [
+        "focus",
+        "keydownPress",
+        "select"
+      ],
+      "cvaValueType": null
+    },
+    {
+      "selector": "pdk-date-picker-year-grid",
+      "className": "PdkDatePickerYearGridComponent",
+      "file": "projects/pdk/src/date-picker/date-picker-year-grid.component.ts",
+      "angularType": "component",
+      "inputNames": [
+        "currentYear",
+        "isYearDisabled"
+      ],
+      "outputNames": [
+        "select"
+      ],
+      "cvaValueType": null
+    },
+    {
+      "selector": "details[pdk-details]",
+      "className": "PdkDetailsComponent",
+      "file": "projects/pdk/src/details/details.ts",
+      "angularType": "component",
+      "inputNames": [],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "summary",
+      "className": "PdkDetailsSummaryComponent",
+      "file": "projects/pdk/src/details/details.ts",
+      "angularType": "component",
+      "inputNames": [],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "pdk-details-text, pdk-details-content",
+      "className": "PdkDetailsTextDirective",
+      "file": "projects/pdk/src/details/details.ts",
+      "angularType": "directive",
+      "inputNames": [],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "pdk-divider",
+      "className": "PdkDividerComponent",
+      "file": "projects/pdk/src/divider/divider.component.ts",
+      "angularType": "component",
+      "inputNames": [
+        "dark",
+        "hero"
+      ],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "pdk-document-icon",
+      "className": "PdkDocumentIconComponent",
+      "file": "projects/pdk/src/icon/document.ts",
+      "angularType": "component",
+      "inputNames": [
+        "size"
+      ],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "pdk-dropdown",
+      "className": "PdkDropdownComponent",
+      "file": "projects/pdk/src/dropdown/dropdown.component.ts",
+      "angularType": "component",
+      "inputNames": [
+        "menuAlignment",
+        "name"
+      ],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "pdk-dropdown-nav-item",
+      "className": "PdkDropdownItemDirective",
+      "file": "projects/pdk/src/dropdown/dropdown.component.ts",
+      "angularType": "directive",
+      "inputNames": [],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "[email]",
+      "className": "PdkEmailValidatorDirective",
+      "file": "projects/pdk/src/text-input/text-input.validators.ts",
+      "angularType": "directive",
+      "inputNames": [],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "[pdk-error-message], pdk-error-message",
+      "className": "PdkErrorMessageComponent",
+      "file": "projects/pdk/src/error-message/error-message.component.ts",
+      "angularType": "component",
+      "inputNames": [
+        "errorMessages",
+        "errors"
+      ],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "pdk-error-summary",
+      "className": "PdkErrorSummaryComponent",
+      "file": "projects/pdk/src/error-summary/error-summary.component.ts",
+      "angularType": "component",
+      "inputNames": [
+        "errors",
+        "focusOnChange",
+        "title"
+      ],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "button[pdk-faux-details]",
+      "className": "PdkFauxDetailsComponent",
+      "file": "projects/pdk/src/details/faux-details.ts",
+      "angularType": "component",
+      "inputNames": [
+        "expanded",
+        "targetId"
+      ],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "fieldset[pdk-fieldset]",
+      "className": "PdkFieldsetComponent",
+      "file": "projects/pdk/src/input/input-fieldset.directive.ts",
+      "angularType": "component",
+      "inputNames": [],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "legend[pdk-legend]",
+      "className": "PdkFieldsetLegendDirective",
+      "file": "projects/pdk/src/input/input-fieldset.directive.ts",
+      "angularType": "directive",
+      "inputNames": [
+        "type"
+      ],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "pdk-file-download-icon",
+      "className": "PdkFileDownloadIconComponent",
+      "file": "projects/pdk/src/icon/file-download.ts",
+      "angularType": "component",
+      "inputNames": [
+        "color",
+        "size"
+      ],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "[pdk-file-input]",
+      "className": "PdkFileInputComponent",
+      "file": "projects/pdk/src/file-input/file-input.ts",
+      "angularType": "component",
+      "inputNames": [
+        "ariaDescribedBy",
+        "id"
+      ],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "[pdk-fill-colour], [pdk-fill-hover-colour]",
+      "className": "PdkFillColorDirective",
+      "file": "projects/pdk/src/core/colour.ts",
+      "angularType": "directive",
+      "inputNames": [
+        "hover",
+        "tint",
+        "type"
+      ],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "button[pdk-filter-button]",
+      "className": "PdkFilterButtonComponent",
+      "file": "projects/pdk/src/button/filter-button.ts",
+      "angularType": "component",
+      "inputNames": [
+        "description"
+      ],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "[pdk-focusable]",
+      "className": "PdkFocusableDirective",
+      "file": "projects/pdk/src/core/focusable.ts",
+      "angularType": "directive",
+      "inputNames": [],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "[pdk-focused]",
+      "className": "PdkFocusedDirective",
+      "file": "projects/pdk/src/core/focusable.ts",
+      "angularType": "directive",
+      "inputNames": [
+        "focused"
+      ],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "pdk-focus-trap, [pdk-focus-trap]",
+      "className": "PdkFocusTrapComponent",
+      "file": "projects/pdk/src/core/focus-trap.ts",
+      "angularType": "component",
+      "inputNames": [],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "pdk-foldable-text, [pdk-foldable-text]",
+      "className": "PdkFoldableTextComponent",
+      "file": "projects/pdk/src/foldable-text/foldable-text.component.ts",
+      "angularType": "component",
+      "inputNames": [
+        "ariaLessLabel",
+        "ariaMoreLabel",
+        "expanded",
+        "lineClamp"
+      ],
+      "outputNames": [
+        "expandedChange",
+        "overflow"
+      ],
+      "cvaValueType": null
+    },
+    {
+      "selector": "pdk-footer",
+      "className": "PdkFooterComponent",
+      "file": "projects/pdk/src/footer/footer.component.ts",
+      "angularType": "component",
+      "inputNames": [],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "a[pdk-footer-link]",
+      "className": "PdkFooterLinkDirective",
+      "file": "projects/pdk/src/footer/footer.component.ts",
+      "angularType": "directive",
+      "inputNames": [],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "pdk-footer-list",
+      "className": "PdkFooterListComponent",
+      "file": "projects/pdk/src/footer/footer.component.ts",
+      "angularType": "component",
+      "inputNames": [],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "pdk-footer-list-item",
+      "className": "PdkFooterListItemComponent",
+      "file": "projects/pdk/src/footer/footer.component.ts",
+      "angularType": "component",
+      "inputNames": [],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "pdk-footer-meta",
+      "className": "PdkFooterMetaComponent",
+      "file": "projects/pdk/src/footer/footer.component.ts",
+      "angularType": "component",
+      "inputNames": [],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "form[pdk-form], [formGroup][pdk-form]",
+      "className": "PdkFormComponent",
+      "file": "projects/pdk/src/form/form.component.ts",
+      "angularType": "component",
+      "inputNames": [
+        "errorFormat"
+      ],
+      "outputNames": [
+        "errors",
+        "validSubmit"
+      ],
+      "cvaValueType": null
+    },
+    {
+      "selector": "pdk-form-field",
+      "className": "PdkFormFieldComponent",
+      "file": "projects/pdk/src/form/form-field.component.ts",
+      "angularType": "component",
+      "inputNames": [
+        "errorMessages",
+        "errors",
+        "hint",
+        "hintText",
+        "label",
+        "labelForErrorSummary",
+        "labelType"
+      ],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "pdk-form-group",
+      "className": "PdkFormGroupComponent",
+      "file": "projects/pdk/src/form/form-group.component.ts",
+      "angularType": "component",
+      "inputNames": [
+        "hasError"
+      ],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "[futureDate]",
+      "className": "PdkFutureDateValidatorDirective",
+      "file": "projects/pdk/src/date-input/date-input.validators.ts",
+      "angularType": "directive",
+      "inputNames": [],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "pdk-grid, [pdk-grid]",
+      "className": "PdkGridComponent",
+      "file": "projects/pdk/src/grid/grid.component.ts",
+      "angularType": "component",
+      "inputNames": [
+        "container",
+        "full",
+        "offsetOneHalf",
+        "offsetOneQuarter",
+        "offsetOneThird",
+        "offsetThreeQuarters",
+        "offsetTwoThirds",
+        "oneHalf",
+        "oneQuarter",
+        "oneThird",
+        "threeQuarters",
+        "twoThirds"
+      ],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "pdk-header",
+      "className": "PdkHeaderComponent",
+      "file": "projects/pdk/src/header/header.component.ts",
+      "angularType": "component",
+      "inputNames": [],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "a[pdk-header-link]",
+      "className": "PdkHeaderLinkDirective",
+      "file": "projects/pdk/src/header/header.component.ts",
+      "angularType": "directive",
+      "inputNames": [],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "pdk-header-nav",
+      "className": "PdkHeaderNavComponent",
+      "file": "projects/pdk/src/header/header.component.ts",
+      "angularType": "component",
+      "inputNames": [],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "pdk-header-nav-item",
+      "className": "PdkHeaderNavItemDirective",
+      "file": "projects/pdk/src/header/header.component.ts",
+      "angularType": "directive",
+      "inputNames": [],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "[pdk-header-title]",
+      "className": "PdkHeaderTitleComponent",
+      "file": "projects/pdk/src/header/header.component.ts",
+      "angularType": "component",
+      "inputNames": [],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "[pdk-hint], pdk-hint",
+      "className": "PdkHintComponent",
+      "file": "projects/pdk/src/hint/hint.component.ts",
+      "angularType": "component",
+      "inputNames": [
+        "hint"
+      ],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "[pdk-input]",
+      "className": "PdkInputComponent",
+      "file": "projects/pdk/src/input/input.directive.ts",
+      "angularType": "component",
+      "inputNames": [],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "[pdk-input], [pdk-input-width]",
+      "className": "PdkInputDirective",
+      "file": "projects/pdk/src/input/input.directive.ts",
+      "angularType": "directive",
+      "inputNames": [
+        "hasError",
+        "pdkInputWidth",
+        "width"
+      ],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "pdk-inset-text",
+      "className": "PdkInsetTextComponent",
+      "file": "projects/pdk/src/inset-text/inset-text.component.ts",
+      "angularType": "component",
+      "inputNames": [
+        "compound"
+      ],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "pdk-interaction-container",
+      "className": "PdkInteractionContainerComponent",
+      "file": "projects/pdk/src/core/interaction.ts",
+      "angularType": "component",
+      "inputNames": [],
+      "outputNames": [
+        "blur",
+        "focus"
+      ],
+      "cvaValueType": null
+    },
+    {
+      "selector": "[pdk-label]",
+      "className": "PdkLabelComponent",
+      "file": "projects/pdk/src/input/input-label.directive.ts",
+      "angularType": "component",
+      "inputNames": [],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "label[pdk-label]",
+      "className": "PdkLabelDirective",
+      "file": "projects/pdk/src/input/input-label.directive.ts",
+      "angularType": "directive",
+      "inputNames": [
+        "type"
+      ],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "[pdk-link]",
+      "className": "PdkLinkDirective",
+      "file": "projects/pdk/src/core/links.ts",
+      "angularType": "directive",
+      "inputNames": [
+        "muted",
+        "noUnderline",
+        "outlined",
+        "text",
+        "unvisited"
+      ],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "[pdk-list]",
+      "className": "PdkListDirective",
+      "file": "projects/pdk/src/core/lists.ts",
+      "angularType": "directive",
+      "inputNames": [
+        "type"
+      ],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "pdk-main",
+      "className": "PdkMainComponent",
+      "file": "projects/pdk/src/core/main.ts",
+      "angularType": "component",
+      "inputNames": [
+        "contentId"
+      ],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "[pdk-margin], [pdk-margin-top], [pdk-margin-right], [pdk-margin-bottom], [pdk-margin-left], [pdk-margin-vertical], [pdk-margin-horizontal]",
+      "className": "PdkMarginDirective",
+      "file": "projects/pdk/src/core/spacing.ts",
+      "angularType": "directive",
+      "inputNames": [
+        "bottom",
+        "horizontal",
+        "left",
+        "margin",
+        "right",
+        "top",
+        "vertical"
+      ],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "pdk-masthead",
+      "className": "PdkMastheadComponent",
+      "file": "projects/pdk/src/masthead/masthead.component.ts",
+      "angularType": "component",
+      "inputNames": [],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "[maxCount]",
+      "className": "PdkMaxCountValidatorDirective",
+      "file": "projects/pdk/src/input/input.validators.ts",
+      "angularType": "directive",
+      "inputNames": [
+        "validator"
+      ],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "[maxDate]",
+      "className": "PdkMaxDateValidatorDirective",
+      "file": "projects/pdk/src/date-input/date-input.validators.ts",
+      "angularType": "directive",
+      "inputNames": [
+        "validator"
+      ],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "[maximumLength]",
+      "className": "PdkMaximumLengthValidatorDirective",
+      "file": "projects/pdk/src/input/input.validators.ts",
+      "angularType": "directive",
+      "inputNames": [
+        "validator"
+      ],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "[maxValue]",
+      "className": "PdkMaxValueValidatorDirective",
+      "file": "projects/pdk/src/input/input.validators.ts",
+      "angularType": "directive",
+      "inputNames": [
+        "validator"
+      ],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "[minCount]",
+      "className": "PdkMinCountValidatorDirective",
+      "file": "projects/pdk/src/input/input.validators.ts",
+      "angularType": "directive",
+      "inputNames": [
+        "validator"
+      ],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "[minDate]",
+      "className": "PdkMinDateValidatorDirective",
+      "file": "projects/pdk/src/date-input/date-input.validators.ts",
+      "angularType": "directive",
+      "inputNames": [
+        "validator"
+      ],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "[minValue]",
+      "className": "PdkMinValueValidatorDirective",
+      "file": "projects/pdk/src/input/input.validators.ts",
+      "angularType": "directive",
+      "inputNames": [
+        "validator"
+      ],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "[pdk-mobile]",
+      "className": "PdkMobileDirective",
+      "file": "projects/pdk/src/core/media.ts",
+      "angularType": "directive",
+      "inputNames": [
+        "mobile"
+      ],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "pdk-multi-select",
+      "className": "PdkMultiSelectComponent",
+      "file": "projects/pdk/src/multi-select/multi-select.component.ts",
+      "angularType": "component",
+      "inputNames": [
+        "ariaDescribedBy",
+        "ariaLabel",
+        "canClear",
+        "canSearch",
+        "collapseOnSelect",
+        "disabled",
+        "hasError",
+        "id",
+        "inputWidth",
+        "justified",
+        "labelTemplate",
+        "optionTemplate",
+        "options",
+        "placeholder",
+        "required",
+        "selectionBindLabel",
+        "selectionBindValue",
+        "tagColor"
+      ],
+      "outputNames": [
+        "change"
+      ],
+      "cvaValueType": "any"
+    },
+    {
+      "selector": "pdk-notification-banner",
+      "className": "PdkNotificationBannerComponent",
+      "file": "projects/pdk/src/notification-banner/notification-banner.component.ts",
+      "angularType": "component",
+      "inputNames": [
+        "role",
+        "title",
+        "titleId",
+        "type"
+      ],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "a[pdk-notification-banner-link]",
+      "className": "PdkNotificationBannerLinkDirective",
+      "file": "projects/pdk/src/notification-banner/notification-banner.component.ts",
+      "angularType": "directive",
+      "inputNames": [],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "[number]",
+      "className": "PdkNumberValidatorDirective",
+      "file": "projects/pdk/src/text-input/text-input.validators.ts",
+      "angularType": "directive",
+      "inputNames": [],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "[pdk-padding], [pdk-padding-top], [pdk-padding-right], [pdk-padding-bottom], [pdk-padding-left], [pdk-padding-vertical], [pdk-padding-horizontal]",
+      "className": "PdkPaddingDirective",
+      "file": "projects/pdk/src/core/spacing.ts",
+      "angularType": "directive",
+      "inputNames": [
+        "bottom",
+        "horizontal",
+        "left",
+        "margin",
+        "right",
+        "top",
+        "vertical"
+      ],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "pdk-page-header, [pdk-page-header]",
+      "className": "PdkPageHeaderComponent",
+      "file": "projects/pdk/src/page-header/page-header.ts",
+      "angularType": "component",
+      "inputNames": [],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "pdk-page-header-content, [pdk-page-header-content]",
+      "className": "PdkPageHeaderContentComponent",
+      "file": "projects/pdk/src/page-header/page-header.ts",
+      "angularType": "component",
+      "inputNames": [
+        "marker",
+        "reference"
+      ],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "pdk-page-header-nav, [pdk-page-header-nav]",
+      "className": "PdkPageHeaderNavDirective",
+      "file": "projects/pdk/src/page-header/page-header.ts",
+      "angularType": "directive",
+      "inputNames": [],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "pdk-page-header-nav-item, [pdk-page-header-nav-item]",
+      "className": "PdkPageHeaderNavItemDirective",
+      "file": "projects/pdk/src/page-header/page-header.ts",
+      "angularType": "directive",
+      "inputNames": [],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "pdk-pager",
+      "className": "PdkPagerComponent",
+      "file": "projects/pdk/src/pager/pager.ts",
+      "angularType": "component",
+      "inputNames": [
+        "currentPage",
+        "totalPages"
+      ],
+      "outputNames": [
+        "pageChange"
+      ],
+      "cvaValueType": null
+    },
+    {
+      "selector": "pdk-pagination",
+      "className": "PdkPaginationComponent",
+      "file": "projects/pdk/src/pagination/pagination.ts",
+      "angularType": "component",
+      "inputNames": [
+        "currentPage",
+        "maxPages",
+        "pageSize",
+        "totalResults"
+      ],
+      "outputNames": [
+        "pageChange"
+      ],
+      "cvaValueType": null
+    },
+    {
+      "selector": "pdk-panel",
+      "className": "PdkPanelComponent",
+      "file": "projects/pdk/src/panel/panel.component.ts",
+      "angularType": "component",
+      "inputNames": [
+        "title",
+        "type"
+      ],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "pdk-password-input, [pdk-password-input]",
+      "className": "PdkPasswordInputComponent",
+      "file": "projects/pdk/src/password-input/password-input.ts",
+      "angularType": "component",
+      "inputNames": [
+        "ariaDescribedBy",
+        "disabled",
+        "hasError",
+        "id",
+        "inputWidth",
+        "required"
+      ],
+      "outputNames": [
+        "blur",
+        "focus"
+      ],
+      "cvaValueType": "string"
+    },
+    {
+      "selector": "[pastDate]",
+      "className": "PdkPastDateValidatorDirective",
+      "file": "projects/pdk/src/date-input/date-input.validators.ts",
+      "angularType": "directive",
+      "inputNames": [],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "pdk-phase-banner",
+      "className": "PdkPhaseBannerComponent",
+      "file": "projects/pdk/src/phase-banner/phase-banner.component.ts",
+      "angularType": "component",
+      "inputNames": [
+        "type"
+      ],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "[postcode]",
+      "className": "PdkPostcodeValidatorDirective",
+      "file": "projects/pdk/src/text-input/text-input.validators.ts",
+      "angularType": "directive",
+      "inputNames": [],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "pdk-provider",
+      "className": "PdkProviderComponent",
+      "file": "projects/pdk/src/core/provider.component.ts",
+      "angularType": "component",
+      "inputNames": [
+        "wide"
+      ],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "pdk-radio-button",
+      "className": "PdkRadioButtonComponent",
+      "file": "projects/pdk/src/radio/radio.component.ts",
+      "angularType": "component",
+      "inputNames": [
+        "ariaDescribedBy",
+        "disabled",
+        "value"
+      ],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "pdk-radio-conditional",
+      "className": "PdkRadioConditionalComponent",
+      "file": "projects/pdk/src/radio/radio.component.ts",
+      "angularType": "component",
+      "inputNames": [],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "pdk-radio-group",
+      "className": "PdkRadioGroupComponent",
+      "file": "projects/pdk/src/radio/radio.component.ts",
+      "angularType": "component",
+      "inputNames": [
+        "ariaDescribedBy",
+        "disabled",
+        "id",
+        "inline",
+        "options",
+        "required",
+        "small"
+      ],
+      "outputNames": [
+        "change"
+      ],
+      "cvaValueType": "any"
+    },
+    {
+      "selector": "pdk-related",
+      "className": "PdkRelatedComponent",
+      "file": "projects/pdk/src/related/related.component.ts",
+      "angularType": "component",
+      "inputNames": [],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "textarea[pdk-resize]",
+      "className": "PdkResizeDirective",
+      "file": "projects/pdk/src/textarea/textarea-resize.directive.ts",
+      "angularType": "directive",
+      "inputNames": [
+        "maxRows",
+        "minRows"
+      ],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "pdk-rich-text-input",
+      "className": "PdkRichTextInputComponent",
+      "file": "projects/pdk/src/rich-text-input/rich-text-input.component.ts",
+      "angularType": "component",
+      "inputNames": [
+        "alignments",
+        "ariaDescribedBy",
+        "hasError",
+        "id",
+        "indentations",
+        "listTypes",
+        "overrideConfig",
+        "styles"
+      ],
+      "outputNames": [
+        "change"
+      ],
+      "cvaValueType": "string | undefined"
+    },
+    {
+      "selector": null,
+      "className": "PdkSanitizePipe",
+      "file": "projects/pdk/src/core/sanitize.pipe.ts",
+      "angularType": "pipe",
+      "inputNames": [],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "pdk-searchbar",
+      "className": "PdkSearchbarComponent",
+      "file": "projects/pdk/src/searchbar/searchbar.component.ts",
+      "angularType": "component",
+      "inputNames": [
+        "ariaDescribedBy",
+        "ariaLabel",
+        "ariaLabelledBy",
+        "borderless",
+        "hasError",
+        "id",
+        "invert",
+        "placeholder",
+        "required"
+      ],
+      "outputNames": [],
+      "cvaValueType": "any"
+    },
+    {
+      "selector": "pdk-search-icon",
+      "className": "PdkSearchIconComponent",
+      "file": "projects/pdk/src/searchbar/search-icon.component.ts",
+      "angularType": "component",
+      "inputNames": [
+        "color",
+        "size"
+      ],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "[pdk-section]",
+      "className": "PdkSectionBreakDirective",
+      "file": "projects/pdk/src/core/section-break.ts",
+      "angularType": "directive",
+      "inputNames": [
+        "type"
+      ],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "pdk-select",
+      "className": "PdkSelectComponent",
+      "file": "projects/pdk/src/select/select.component.ts",
+      "angularType": "component",
+      "inputNames": [
+        "ariaDescribedBy",
+        "ariaLabel",
+        "disabled",
+        "hasError",
+        "id",
+        "inputWidth",
+        "justified",
+        "name",
+        "options",
+        "placeholder",
+        "required"
+      ],
+      "outputNames": [
+        "change"
+      ],
+      "cvaValueType": "any"
+    },
+    {
+      "selector": "nav[pdk-service-nav]",
+      "className": "PdkServiceNavigationComponent",
+      "file": "projects/pdk/src/service-navigation/service-navigation.component.ts",
+      "angularType": "component",
+      "inputNames": [
+        "ariaLabel",
+        "clear"
+      ],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "ul[pdk-service-nav-list]",
+      "className": "PdkServiceNavigationListDirective",
+      "file": "projects/pdk/src/service-navigation/service-navigation.component.ts",
+      "angularType": "directive",
+      "inputNames": [],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "li[pdk-service-nav-list-item]",
+      "className": "PdkServiceNavigationListItemDirective",
+      "file": "projects/pdk/src/service-navigation/service-navigation.component.ts",
+      "angularType": "directive",
+      "inputNames": [
+        "selected"
+      ],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "a[pdk-service-nav-list-link]",
+      "className": "PdkServiceNavigationListLinkDirective",
+      "file": "projects/pdk/src/service-navigation/service-navigation.component.ts",
+      "angularType": "directive",
+      "inputNames": [],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "pdk-skip-link",
+      "className": "PdkSkipLinkComponent",
+      "file": "projects/pdk/src/skip-link/skip-link.component.ts",
+      "angularType": "component",
+      "inputNames": [
+        "target"
+      ],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "pdk-sortable-header, [pdk-sortable-header]",
+      "className": "PdkSortableHeaderComponent",
+      "file": "projects/pdk/src/table/sort.ts",
+      "angularType": "component",
+      "inputNames": [
+        "direction"
+      ],
+      "outputNames": [
+        "directionChange"
+      ],
+      "cvaValueType": null
+    },
+    {
+      "selector": "pdk-summary-item",
+      "className": "PdkSummaryItemComponent",
+      "file": "projects/pdk/src/summary-item/summary-item.component.ts",
+      "angularType": "component",
+      "inputNames": [
+        "count",
+        "hero",
+        "inline",
+        "label"
+      ],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "dd[pdk-summary-list-action], dd[pdk-summary-list-actions]",
+      "className": "PdkSummaryListActionsDirective",
+      "file": "projects/pdk/src/summary-list/summary-list.ts",
+      "angularType": "directive",
+      "inputNames": [],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "dl[pdk-summary-list]",
+      "className": "PdkSummaryListComponent",
+      "file": "projects/pdk/src/summary-list/summary-list.ts",
+      "angularType": "component",
+      "inputNames": [],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "div[pdk-summary-list-item]",
+      "className": "PdkSummaryListItemDirective",
+      "file": "projects/pdk/src/summary-list/summary-list.ts",
+      "angularType": "directive",
+      "inputNames": [
+        "borderless"
+      ],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "dt[pdk-summary-list-key]",
+      "className": "PdkSummaryListKeyDirective",
+      "file": "projects/pdk/src/summary-list/summary-list.ts",
+      "angularType": "directive",
+      "inputNames": [],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "dd[pdk-summary-list-value]",
+      "className": "PdkSummaryListValueDirective",
+      "file": "projects/pdk/src/summary-list/summary-list.ts",
+      "angularType": "directive",
+      "inputNames": [],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "pdk-tab",
+      "className": "PdkTabComponent",
+      "file": "projects/pdk/src/tabs/tab.component.ts",
+      "angularType": "component",
+      "inputNames": [
+        "heading",
+        "id",
+        "selected"
+      ],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "pdk-tab-heading",
+      "className": "PdkTabHeadingComponent",
+      "file": "projects/pdk/src/tabs/tab-heading.component.ts",
+      "angularType": "component",
+      "inputNames": [],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "tbody[pdk-table-body]",
+      "className": "PdkTableBodyDirective",
+      "file": "projects/pdk/src/table/table.ts",
+      "angularType": "directive",
+      "inputNames": [],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "caption[pdk-table-caption]",
+      "className": "PdkTableCaptionDirective",
+      "file": "projects/pdk/src/table/table.ts",
+      "angularType": "directive",
+      "inputNames": [],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "td[pdk-table-cell]",
+      "className": "PdkTableCellDirective",
+      "file": "projects/pdk/src/table/table.ts",
+      "angularType": "directive",
+      "inputNames": [],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "table[pdk-table]",
+      "className": "PdkTableComponent",
+      "file": "projects/pdk/src/table/table.ts",
+      "angularType": "component",
+      "inputNames": [],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "thead[pdk-table-head]",
+      "className": "PdkTableHeadDirective",
+      "file": "projects/pdk/src/table/table.ts",
+      "angularType": "directive",
+      "inputNames": [],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "th[pdk-table-header]",
+      "className": "PdkTableHeaderDirective",
+      "file": "projects/pdk/src/table/table.ts",
+      "angularType": "directive",
+      "inputNames": [
+        "row"
+      ],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "tr[pdk-table-row]",
+      "className": "PdkTableRowDirective",
+      "file": "projects/pdk/src/table/table.ts",
+      "angularType": "directive",
+      "inputNames": [
+        "highlightOnHover",
+        "interactive"
+      ],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "pdk-tabs-container",
+      "className": "PdkTabsContainerComponent",
+      "file": "projects/pdk/src/tabs/tabs-container.component.ts",
+      "angularType": "component",
+      "inputNames": [
+        "vertical"
+      ],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "pdk-tabs",
+      "className": "PdkTabsetComponent",
+      "file": "projects/pdk/src/tabs/tabs.component.ts",
+      "angularType": "component",
+      "inputNames": [
+        "selectedTabId",
+        "selectedTabIndex",
+        "vertical"
+      ],
+      "outputNames": [
+        "selectedTabChange"
+      ],
+      "cvaValueType": null
+    },
+    {
+      "selector": "a[pdk-tabs-link]",
+      "className": "PdkTabsLinkDirective",
+      "file": "projects/pdk/src/tabs/tabs-navigation.component.ts",
+      "angularType": "directive",
+      "inputNames": [
+        "selected"
+      ],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "pdk-tabs-navigation",
+      "className": "PdkTabsNavigationComponent",
+      "file": "projects/pdk/src/tabs/tabs-navigation.component.ts",
+      "angularType": "component",
+      "inputNames": [
+        "vertical"
+      ],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "pdk-tabs-nav-item",
+      "className": "PdkTabsNavItemDirective",
+      "file": "projects/pdk/src/tabs/tabs-navigation.component.ts",
+      "angularType": "directive",
+      "inputNames": [
+        "selected"
+      ],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "pdk-tag",
+      "className": "PdkTagComponent",
+      "file": "projects/pdk/src/tag/tag.component.ts",
+      "angularType": "component",
+      "inputNames": [
+        "color",
+        "condensed"
+      ],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "[pdk-text-colour], [pdk-text-hover-colour]",
+      "className": "PdkTextColorDirective",
+      "file": "projects/pdk/src/core/colour.ts",
+      "angularType": "directive",
+      "inputNames": [
+        "hover",
+        "tint",
+        "type"
+      ],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "[pdk-text-input]",
+      "className": "PdkTextInputDirective",
+      "file": "projects/pdk/src/text-input/text-input.directive.ts",
+      "angularType": "directive",
+      "inputNames": [
+        "ariaDescribedBy",
+        "email",
+        "format",
+        "hasError",
+        "id",
+        "number",
+        "postcode"
+      ],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "pdk-time-input",
+      "className": "PdkTimeInputComponent",
+      "file": "projects/pdk/src/time-input/time-input.component.ts",
+      "angularType": "component",
+      "inputNames": [
+        "ariaDescribedBy",
+        "autoShift",
+        "disabled",
+        "hasError",
+        "labelHidden",
+        "required"
+      ],
+      "outputNames": [
+        "blur",
+        "focus"
+      ],
+      "cvaValueType": "string"
+    },
+    {
+      "selector": "[pdk-typography]",
+      "className": "PdkTypographyDirective",
+      "file": "projects/pdk/src/core/typography.ts",
+      "angularType": "directive",
+      "inputNames": [
+        "type"
+      ],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "[validator]",
+      "className": "PdkValidatorDirective",
+      "file": "projects/pdk/src/input/input.validators.ts",
+      "angularType": "directive",
+      "inputNames": [
+        "validator"
+      ],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "[pdk-visually-hidden]",
+      "className": "PdkVisuallyHiddenDirective",
+      "file": "projects/pdk/src/core/accessibility.ts",
+      "angularType": "directive",
+      "inputNames": [
+        "hidden"
+      ],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "pdk-warning-text",
+      "className": "PdkWarningTextComponent",
+      "file": "projects/pdk/src/warning-text/warning-text.component.ts",
+      "angularType": "component",
+      "inputNames": [
+        "error"
+      ],
+      "outputNames": [],
+      "cvaValueType": null
+    },
+    {
+      "selector": "[weekDate]",
+      "className": "PdkWeekDateValidatorDirective",
+      "file": "projects/pdk/src/date-input/date-input.validators.ts",
+      "angularType": "directive",
+      "inputNames": [],
+      "outputNames": [],
+      "cvaValueType": null
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "name": "@hmcts/crime-frontend-developer-mcp",
+  "version": "0.1.0-beta.0",
+  "description": "MCP server connecting Claude Code to live HMCTS Crime Platform Design Kit source. Sixteen tools for AST-extracted PDK component, validator, type, and example queries; per-developer GitHub OAuth; SessionStart-driven knowledge updates. Built on @hmcts/crime-mcp-register.",
+  "main": "dist/src/index.js",
+  "types": "dist/src/index.d.ts",
+  "files": [
+    "dist/",
+    "knowledge/",
+    "scripts/",
+    "README.md",
+    "PROJECT-OVERVIEW.md",
+    "PROJECT-OVERVIEW.html",
+    "ARCHITECTURE.md",
+    "ARCHITECTURE.html",
+    "RUN-LOCALLY.md",
+    "EXERCISE-WITNESS-REGISTER.md",
+    "EXERCISE-WITNESS-REGISTER.html",
+    "GENERATOR.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "dev": "npm run build && node dist/src/index.js",
+    "watch": "tsc --watch",
+    "clean": "rimraf dist",
+    "generate:pdk": "ts-node scripts/generate-pdk-md.ts",
+    "dev:watch": "tsc --watch"
+  },
+  "dependencies": {
+    "@hmcts/crime-mcp-register": "file:../crime-mcp-register",
+    "typescript": "^5.0.0",
+    "zod": "^3.22.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "rimraf": "^5.0.0",
+    "ts-node": "^10.9.0"
+  },
+  "bin": {
+    "crime-frontend-developer-mcp": "./dist/src/index.js"
+  }
+}

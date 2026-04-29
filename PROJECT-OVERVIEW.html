@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>PROJECT-OVERVIEW</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">PROJECT-OVERVIEW</h1>
+</header>
+<h1 id="project-overview-hmctscrime-frontend-developer-mcp">Project
+Overview – <code>@hmcts/crime-frontend-developer-mcp</code></h1>
+<p>This document explains what
+<code>@hmcts/crime-frontend-developer-mcp</code> is, what problem it
+solves, and why HMCTS Crime should adopt it. It is the
+case-for-the-plugin document.</p>
+<p>For the technical structure (every tool, every file, every flow),
+read <a href="./ARCHITECTURE.md">ARCHITECTURE.md</a>. For hands-on local
+setup, read <a href="./RUN-LOCALLY.md">RUN-LOCALLY.md</a>. To see the
+plugin produce a real feature end-to-end, work through <a
+href="./EXERCISE-WITNESS-REGISTER.md">EXERCISE-WITNESS-REGISTER.md</a>.</p>
+<h2 id="contents">Contents</h2>
+<ol type="1">
+<li><a href="#1-the-problem-this-solves">The problem this
+solves</a></li>
+<li><a href="#2-what-this-plugin-does">What this plugin does</a></li>
+<li><a href="#3-why-this-matters-strategically">Why this matters
+strategically</a></li>
+<li><a href="#4-the-oauth-security-position">The OAuth security
+position</a></li>
+<li><a
+href="#5-the-ast-extraction-pipeline----our-defining-technical-claim">The
+AST extraction pipeline – our defining technical claim</a></li>
+<li><a href="#6-the-knowledge-update-lifecycle">The knowledge update
+lifecycle</a></li>
+<li><a href="#7-the-dev-machine-seeding-model">The dev-machine seeding
+model</a></li>
+<li><a href="#8-self-contained-no-third-party-plugins">Self-contained,
+no third-party plugins</a></li>
+<li><a
+href="#9-concrete-proof-point-the-witness-register-exercise">Concrete
+proof point: the witness register exercise</a></li>
+<li><a href="#10-iteration-roadmap">Iteration roadmap</a></li>
+<li><a href="#11-operational-requirements">Operational
+requirements</a></li>
+<li><a href="#12-honest-limitations">Honest limitations</a></li>
+<li><a href="#13-the-decision-in-front-of-hmcts">The decision in front
+of HMCTS</a></li>
+</ol>
+<hr />
+<h2 id="the-problem-this-solves">1. The problem this solves</h2>
+<p>HMCTS Crime Frontend developers using Claude Code today face a
+recurring correctness problem when building UI work against the CP
+Platform Design Kit (<code>hmcts/cpp-ui-pdk2</code>).</p>
+<p>The model’s training data was current up to a point in time. PDK
+evolves continuously: new components, renamed validators, changed input
+shapes, new const-array exports, retired patterns. The longer the gap
+between training cut-off and the current PDK source, the more often
+Claude produces code that compiles against “a-PDK-that-existed-in-2024”
+but not against the PDK the developer is actually using.</p>
+<p>The failure mode is not “Claude doesn’t know about PDK.” The failure
+mode is “Claude knows about a <em>previous version</em> of PDK and can’t
+tell when it’s wrong.” Concretely, in pre-plugin testing:</p>
+<ul>
+<li>The model invented validator names that don’t exist in current PDK
+(<code>PdkValidators.email</code> – the real name is
+<code>PdkTextInputValidators.email</code>)</li>
+<li>It used selectors that have been renamed (<code>pdk-input</code> for
+what is now <code>pdk-text-input</code>)</li>
+<li>It imported components from paths that no longer exist</li>
+<li>It assumed <code>@Input()</code> signatures that have since become
+signal inputs</li>
+<li>It put bare props on components that now require attribute
+aliases</li>
+</ul>
+<p>A developer who is themselves expert in PDK catches these. A
+developer new to PDK does not, and ships subtle bugs that only surface
+in QA – if they surface at all.</p>
+<p>The cost is not a single bug. The cost is the <em>trust gap</em>.
+Every piece of UI code Claude produces has to be reviewed against PDK
+manually. The productivity multiplier from using the model is gated by
+the time the senior developer spends auditing every output for “is this
+an actual PDK pattern, or is this a hallucination of one?”</p>
+<h2 id="what-this-plugin-does">2. What this plugin does</h2>
+<p>In one sentence: it removes the trust gap by making PDK part of
+Claude’s context every turn, sourced live from the canonical PDK
+repository.</p>
+<p>In detail:</p>
+<p><strong>Sixteen MCP tools surface every fact about PDK.</strong> When
+Claude needs to know about a component, validator, type, template, or
+example, it queries the live source through the plugin instead of
+relying on training data. The query path is: GitHub source -&gt; AST
+extraction -&gt; structured response -&gt; Claude’s context. There is no
+curated cache of “what we think PDK looks like” – the source is the
+source.</p>
+<p><strong>A knowledge base seeds the developer’s machine.</strong> On
+first connection to the plugin, <code>setup_workspace</code> writes ~24
+files to the developer’s home directory. The shipped content falls into
+two distinct categories.</p>
+<p>The rule files (architecture, gates, routing, signals, forms, layout)
+are deliberately <em>orientation only</em>. They tell Claude HOW to
+think about the codebase – the architectural patterns, the gates that
+route work to the right agent, the routing conventions, the
+signal-vs-store decision rules, the layout primitives – but they do NOT
+contain a frozen catalogue of PDK component facts. The actual
+component-by-component reference material lives in the live MCP tools
+and is queried fresh every turn from the current PDK source. The rule
+files are conventions; the tools are truth.</p>
+<p>Alongside the rule files, the same setup ships seven task-specific
+agents (form-builder, layout, image-analyser, PDK checker, test agent,
+app-setup, component-selector), seven slash commands, and a SessionStart
+hook. From <code>setup_workspace</code> onward, every Claude Code
+session in any HMCTS Crime project automatically has the right
+conventions, agents, and commands loaded.</p>
+<p><strong>A SessionStart hook keeps that knowledge fresh.</strong> When
+PDK source moves upstream (new component, breaking change, validator
+rename), a DevOps-runnable script regenerates the plugin’s
+combined-hash. The SessionStart hook on each developer’s machine notices
+the hash mismatch and sets a flag. On the next session start, Claude
+tells the developer “an update is available” and asks whether to
+apply.</p>
+<p><strong>An OAuth proxy ensures per-developer GitHub identity in
+production.</strong> Each developer authenticates once via the standard
+GitHub OAuth flow (browser-based, no PATs), and from that point every
+GitHub call inside a tool handler uses <em>that developer’s</em> GitHub
+access token. Audit trails attribute reads to identifiable developers
+automatically. Revocation is automatic when a developer leaves.</p>
+<h2 id="why-this-matters-strategically">3. Why this matters
+strategically</h2>
+<p>The HMCTS Crime Frontend developer experience improves
+measurably:</p>
+<ul>
+<li><strong>Time to first working feature drops.</strong> A developer
+new to PDK who uses Claude Code with this plugin produces correct PDK
+code on the first attempt instead of the third or fourth iteration.</li>
+<li><strong>Senior-developer review burden drops.</strong> “Is this a
+hallucinated PDK pattern?” stops being a question because Claude saw the
+actual PDK pattern in this turn’s context.</li>
+<li><strong>Onboarding time for new HMCTS Crime Frontend developers
+compresses.</strong> The rules, gates, and agents that ship via
+<code>setup_workspace</code> encode conventions a new developer would
+otherwise learn over months.</li>
+</ul>
+<p>The plugin is also infrastructurally significant for HMCTS Crime
+beyond just-this-tool:</p>
+<ul>
+<li><strong>It establishes a pattern for Crime MCP plugins.</strong>
+Future framework-specific plugins (cp-react, cp-be, etc.) can build on
+the same <code>crime-mcp-register</code> foundation.</li>
+<li><strong>It demonstrates a model for connecting Claude Code to
+domain-specific source repositories.</strong> The pattern is not
+specific to PDK – any HMCTS Crime team that has authoritative source
+code the model needs to see live can apply the same architecture.</li>
+<li><strong>It validates the OAuth-per-developer model for HMCTS hosted
+AI tooling.</strong> The audit and revocation properties are reusable
+for any future HMCTS Crime AI service that needs GitHub access.</li>
+</ul>
+<h2 id="the-oauth-security-position">4. The OAuth security position</h2>
+<p>This is the section to read closely if security review is the gating
+concern.</p>
+<h3 id="what-the-plugin-avoids">What the plugin avoids</h3>
+<p>The default failure mode for an MCP server that needs GitHub access
+is to share a service-account credential – a long-lived PAT or GitHub
+App installation token sitting in environment variables on the hosted
+server. That pattern is bad for three reasons:</p>
+<ol type="1">
+<li><strong>No per-developer attribution.</strong> Audit logs show “the
+system” accessing GitHub. There’s no way to ask “which developer pulled
+this file last Tuesday?”</li>
+<li><strong>No automatic revocation.</strong> A developer leaving HMCTS
+Crime doesn’t lose plugin access until someone goes and removes them
+from the access list manually. That manual step is forgotten in real
+organisations.</li>
+<li><strong>Broad blast radius from credential leakage.</strong> A
+leaked PAT grants whoever has it access to everything the service
+account can see – across all developers, all repos in scope.</li>
+</ol>
+<p>HMCTS policy explicitly forbids manually-generated PATs. The plugin
+does not use any.</p>
+<h3 id="what-the-plugin-does-instead">What the plugin does instead</h3>
+<p>The hosted server runs a full OAuth 2.1 + PKCE proxy in front of
+GitHub. The first time a developer connects from their Claude Code
+install:</p>
+<ol type="1">
+<li>Their browser is redirected through the standard GitHub OAuth
+flow.</li>
+<li>They authorise the <strong>GitHub CLI OAuth App</strong> – GitHub’s
+first-party OAuth application, not a manually-created PAT. Authorisation
+is visible in the developer’s GitHub settings under “Authorized OAuth
+Apps.”</li>
+<li>Our server exchanges the GitHub code for a real GitHub access token,
+captures the developer’s GitHub <code>login</code>, and issues an opaque
+short-lived (1-hour) Bearer token to Claude Code.</li>
+</ol>
+<p>From then on, every MCP request from that developer’s Claude Code
+carries the Bearer. The server looks it up, finds the associated GitHub
+access token, and uses it for all upstream GitHub calls.</p>
+<h3 id="what-this-gets-you">What this gets you</h3>
+<table>
+<colgroup>
+<col style="width: 32%" />
+<col style="width: 67%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Per-developer audit</td>
+<td>Every GitHub call attributed to the developer’s GitHub identity</td>
+</tr>
+<tr class="even">
+<td>Automatic revocation</td>
+<td>Developer leaves -&gt; their GitHub auth on the OAuth App revoked
+-&gt; their MCP access stops working without operator intervention</td>
+</tr>
+<tr class="odd">
+<td>Scope inheritance</td>
+<td>If their GitHub access to PDK changes, their plugin access changes
+automatically</td>
+</tr>
+<tr class="even">
+<td>No shared credential to leak</td>
+<td>There is no shared credential – nothing to rotate, nothing to
+vault</td>
+</tr>
+<tr class="odd">
+<td>No PAT visible to anyone</td>
+<td>Tokens are server-side; opaque bearers to Claude Code</td>
+</tr>
+</tbody>
+</table>
+<h3 id="token-lifetimes">Token lifetimes</h3>
+<p>All tokens are crypto-random, opaque, base64url. None are JWTs –
+verification is by lookup, not signature. Revocation is
+delete-from-map.</p>
+<table>
+<colgroup>
+<col style="width: 45%" />
+<col style="width: 15%" />
+<col style="width: 38%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Token</th>
+<th>TTL</th>
+<th>Storage</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Auth code (ours)</td>
+<td>60 s</td>
+<td>In-memory, single-use</td>
+</tr>
+<tr class="even">
+<td>Access (ours)</td>
+<td>1 h</td>
+<td>In-memory</td>
+</tr>
+<tr class="odd">
+<td>Refresh (ours)</td>
+<td>2 days</td>
+<td>In-memory</td>
+</tr>
+<tr class="even">
+<td>GitHub access</td>
+<td>App-defined</td>
+<td>In-memory, paired with our session</td>
+</tr>
+</tbody>
+</table>
+<h3 id="what-you-operate">What you operate</h3>
+<p>Three environment variables on the hosted server – the OAuth client
+ID, the client secret, the public base URL of the server. The OAuth App
+is registered once on github.com under the HMCTS organisation. The
+client secret rotates on the OAuth App’s lifecycle, not on every
+session.</p>
+<h3 id="what-developers-experience">What developers experience</h3>
+<p>A one-time browser flow on first connection: “Sign in with GitHub.”
+After that, transparent. Re-runs only when the refresh token expires
+(two days) or the developer explicitly revokes. The same authentication
+the developer already has with GitHub becomes the authentication for the
+plugin. Nothing new to remember.</p>
+<h2 id="the-ast-extraction-pipeline-our-defining-technical-claim">5. The
+AST extraction pipeline – our defining technical claim</h2>
+<p>The plugin’s central technical claim: every fact about PDK that
+Claude sees is extracted from the live source by walking the TypeScript
+AST. There is no hand-curated component catalogue, no parallel regex
+code that drifts, no description database that goes stale.</p>
+<h3 id="why-this-is-the-right-architecture">Why this is the right
+architecture</h3>
+<p>PDK is a TypeScript codebase. Components are TypeScript classes
+decorated with <code>@Component(...)</code>, with inputs declared as
+<code>@Input()</code> properties or <code>input()</code> factory calls.
+Validators are static members on classes whose first-parameter type
+distinguishes “validator-method” from “factory.”</p>
+<p>A regex extractor over this kind of source is a constant maintenance
+burden. Every new pattern PDK introduces – signal inputs, model inputs,
+getter/setter inputs, definite-assignment forms, base-class inheritance,
+generic types, union types with nested generics, mixin patterns, host
+bindings – requires another regex. Each regex tweak has its own
+off-by-one bugs, its own corner cases, its own moments where it silently
+produces a wrong answer.</p>
+<p>An AST walk is free of these. Every supported pattern works the same
+way: read the AST node, extract the fields, return a typed structure.
+When a future PDK introduces a pattern we haven’t seen, the AST walk
+keeps working – the new pattern is just unfamiliar TypeScript syntax
+that the compiler still parses correctly.</p>
+<h3 id="why-we-used-the-raw-compiler-api">Why we used the raw compiler
+API</h3>
+<p><code>ts-morph</code> is a popular convenience wrapper. We considered
+it. We chose the raw <code>typescript</code> package’s compiler API for
+two reasons:</p>
+<ol type="1">
+<li><strong>The TypeScript compiler is already a dependency.</strong>
+Adding <code>ts-morph</code> would mean a parallel layer that does the
+same job. ~30 MB extra disk and a small layer of indirection that
+doesn’t add capability.</li>
+<li><strong>The code reads closer to what the TypeScript language
+service is actually doing.</strong> Maintaining the AST walk is the same
+skill as reading any compiler-API code. There’s one thing to learn, not
+two.</li>
+</ol>
+<p>The cost is verbosity – the AST walk is more code than the ts-morph
+equivalent would be. The benefit is fewer dependencies and a closer
+match to the underlying behaviour.</p>
+<h3 id="what-the-ast-extractor-does">What the AST extractor does</h3>
+<p>For each PDK component file, <code>summariseFile</code> produces zero
+or more <code>ComponentSummary</code> records. Per summary:</p>
+<ul>
+<li>Selector, class name, file path, framework type</li>
+<li>Inputs: every <code>@Input()</code> decorated property and every
+signal <code>input()</code> / <code>input.required()</code> /
+<code>model()</code> factory call – including inherited inputs (one
+extends-level deep, in the same file)</li>
+<li>Outputs: <code>@Output()</code> <code>EventEmitter&lt;T&gt;</code>
+and signal <code>output&lt;T&gt;()</code></li>
+<li>ControlValueAccessor <code>writeValue</code> parameter type, when
+implemented</li>
+<li>FormFieldControl V1 vs V2 detection via providers metadata</li>
+<li>Const-array vs direct-export resolution from
+<code>public_api.ts</code></li>
+<li>Self-reported confidence: <code>inputsComplete: false</code> and
+human-readable warnings when the extractor knows it couldn’t see
+something (e.g. base class is in a separate file)</li>
+</ul>
+<p>Cross-file type resolution is a separate pass. When a component input
+has a type like <code>PdkColor</code> declared elsewhere, the extractor
+consults a project-wide map and substitutes the resolved value (e.g. the
+literal union members) into the summary. This means the model sees
+<em>what values the input accepts</em>, not just <em>the type name it
+has</em>.</p>
+<h3 id="why-this-matters-operationally">Why this matters
+operationally</h3>
+<p>The same extractor runs in two places:</p>
+<ul>
+<li><strong>At runtime</strong>, when Claude calls
+<code>pdk_get_component</code>, we fetch the file and run the extractor
+live.</li>
+<li><strong>At generation time</strong>, when DevOps runs
+<code>npm run generate:pdk</code>, the same extractor runs over every
+PDK file and the results are rendered into the knowledge files that ship
+to dev machines.</li>
+</ul>
+<p>There is no second extractor. No drift between “what the runtime tool
+says” and “what the static knowledge says.” Updates to PDK flow through
+a single code path; bugs in the extractor are fixed in one place; the
+AST walk is the source of truth.</p>
+<h3 id="self-owned">Self-owned</h3>
+<p>The extractor is in this repository, written by HMCTS Crime
+engineers. It is not a third-party Angular-AST library or a
+general-purpose component-cataloguer wrapped for our use case. It
+targets the patterns PDK actually uses, surfaces the warnings PDK
+actually needs to surface, and evolves with PDK source – not with
+someone else’s release schedule.</p>
+<h2 id="the-knowledge-update-lifecycle">6. The knowledge update
+lifecycle</h2>
+<p>The plugin keeps developer machines in step with PDK without anyone
+having to remember to refresh.</p>
+<h3 id="how-the-loop-works">How the loop works</h3>
+<pre><code>PDK source moves
+  -&gt; DevOps runs `npm run generate:pdk` against the latest PDK
+     - Regenerates knowledge/PDK.md, PDK-FORMS.md, components-snapshot.json
+     - Computes a fresh combined hash, writes to knowledge/version.json
+     - Commits and merges to the plugin repo&#39;s main branch
+     - The hosted server&#39;s /version endpoint now serves the new hash
+  -&gt; Developer starts a new Claude Code session
+     - SessionStart hook fires, hits /version, sees hash mismatch
+     - Touches ~/.claude/pdk-update-available
+  -&gt; Claude Code initialises, instructions field reaches Claude
+  -&gt; Claude reads installed.json (succeeds) and pdk-update-available
+     (succeeds), is in the &quot;update pending&quot; branch
+  -&gt; Claude tells the developer &quot;knowledge update available, apply
+     now or defer?&quot;
+  -&gt; Developer chooses
+     - Apply now: Claude calls update_knowledge, the server bundles
+       the refreshed knowledge into a single-use download tarball and
+       returns the URL. Claude curls + tar-extracts it on the
+       developer&#39;s machine, applies the CLAUDE.md merge with Read+Write,
+       deletes the update flag, asks for restart.
+     - Defer: Claude proceeds normally with the developer&#39;s request,
+       stops checking the flag this session</code></pre>
+<h3 id="why-ask-before-applying">Why “ask before applying”</h3>
+<p>An earlier iteration had Claude auto-apply the update on seeing the
+flag. Field testing surfaced the failure mode: developers were mid-task
+when the update fired, lost in-progress work to the restart, and
+sometimes didn’t realise the update had happened (continuing on a
+session whose rule files were partly the old set, partly the new
+set).</p>
+<p>The current ASK-first behaviour lets the developer choose when to
+take the disruption. Defer is always an option. The flag stays set until
+they confirm.</p>
+<h3 id="why-a-flag-file-and-not-a-banner">Why a flag file and not a
+banner</h3>
+<p>The earlier iteration also tried emitting a banner to stderr from a
+<code>PreToolUse</code> hook on every tool call – the idea being that
+Claude would see “PDK update available” in its context. Empirical
+testing established that Claude Code does not surface PreToolUse stderr
+to the model’s reasoning context. The banner was visible only in the
+developer’s own terminal, not to Claude. The PreToolUse hook was
+removed; the SessionStart hook + flag file is the only Claude-observable
+channel.</p>
+<p>This negative finding is documented because it is the kind of detail
+a careful reviewer will reasonably ask about. We tried two channels; one
+didn’t work; we removed it; we don’t pretend it works.</p>
+<h2 id="the-dev-machine-seeding-model">7. The dev-machine seeding
+model</h2>
+<p>Each developer’s first connection to the plugin establishes the local
+state Claude Code uses for every subsequent session. After
+<code>setup_workspace</code> runs, the developer’s home directory
+contains:</p>
+<ul>
+<li><strong>An install marker</strong> at
+<code>~/.crime-frontend-developer-mcp/installed.json</code> that the
+plugin reads at every session start to know setup is done.</li>
+<li><strong>A version cache</strong> at
+<code>~/.crime-frontend-developer-mcp/version.json</code> that the
+SessionStart hook compares against the remote.</li>
+<li><strong>A merged section in <code>~/CLAUDE.md</code></strong> –
+bounded by markers, so the developer’s own custom rules above and below
+are preserved. The merge replaces the marker-bounded section in place;
+it does not append.</li>
+<li><strong>Rule files in
+<code>~/crime-frontend-claude/cp-angular/</code></strong> – the
+always-shipped ones (ARCHITECTURE, GATES, ROUTING, SIGNALS, PDK,
+PDK-FORMS, PDK-LAYOUT) plus conditionals (NGRX-STORE if the project has
+<span class="citation" data-cites="ngrx/store">@ngrx/store</span>,
+SIGNAL-STORE if it has <span class="citation"
+data-cites="ngrx/signals">@ngrx/signals</span>).</li>
+<li><strong>Seven task-specific agents in
+<code>~/.claude/agents/</code></strong> – the gating rules for routing
+live in GATES.md.</li>
+<li><strong>Seven slash commands in
+<code>~/.claude/commands/</code></strong> – shortcuts surfaced in Claude
+Code’s slash menu.</li>
+<li><strong>The SessionStart hook scripts in
+<code>~/.claude/hooks/</code></strong> – bash for macOS / Linux / WSL,
+PowerShell for Windows.</li>
+<li><strong>A registration in
+<code>~/.claude/settings.json</code></strong> that runs the hook on
+every session start.</li>
+</ul>
+<h3 id="idempotent">Idempotent</h3>
+<p><code>setup_workspace</code> is safe to re-run. Existing files are
+overwritten, the CLAUDE.md merge replaces in place, and stale hook
+entries from older installs are cleaned up automatically. A developer
+who runs setup twice produces the same state as a developer who runs it
+once.</p>
+<h3 id="conditional-rules-detected-from-the-project">Conditional rules
+detected from the project</h3>
+<p>Before calling <code>setup_workspace</code>, Claude reads the
+developer’s <code>package.json</code> and detects
+<code>@ngrx/store</code> and <code>@ngrx/signals</code>. The flags are
+passed as <code>"true"</code>/<code>"false"</code> strings; the server
+uses them to decide which conditional rule files to ship. A project that
+uses neither gets neither rule file, avoiding the situation where Claude
+applies “use signal stores” to a project that doesn’t have the
+package.</p>
+<h3 id="cleanup-of-older-install-state">Cleanup of older install
+state</h3>
+<p>When <code>setup_workspace</code> runs against a developer machine
+that has older plugin state (e.g. from a previous install where
+PreToolUse hooks were registered, or where the SessionStart command had
+a now-removed mode argument), the apply step actively removes those
+stale entries from <code>settings.json</code>. User-added hooks
+unrelated to the plugin are preserved. Stale throttle markers are
+deleted. The developer ends up with the current canonical state
+regardless of where they started.</p>
+<h2 id="self-contained-no-third-party-plugins">8. Self-contained, no
+third-party plugins</h2>
+<p>A real concern with adopting any AI tool inside HMCTS is supply-chain
+exposure. Every dependency is a vector. Every third-party package is
+something that can be compromised, abandoned, or relicensed.</p>
+<p>The plugin’s runtime dependency surface is minimised:</p>
+<ul>
+<li><code>@hmcts/crime-mcp-register</code> – our own runtime foundation,
+in HMCTS Crime ownership</li>
+<li><code>@modelcontextprotocol/sdk</code> – the MCP SDK from Anthropic.
+First-party to the protocol; unavoidable.</li>
+<li><code>@octokit/rest</code> – GitHub’s official Node SDK. First-party
+from GitHub.</li>
+<li><code>zod</code> – schema validation. Widely-used, MIT licensed,
+stable.</li>
+<li><code>typescript</code> – compiler. Used both for build and at
+runtime by the AST extractor.</li>
+</ul>
+<p>Total: 5 runtime dependencies, all from first-party or
+extensively-vetted sources. No “AI assistant orchestration framework”
+packages, no third-party Angular component catalogues, no proprietary
+SDKs.</p>
+<p>The AST extraction work, the OAuth proxy, the SessionStart hook
+scripts, the rule files, the task-specific agents, the slash commands –
+all of this is HMCTS Crime engineering. We own the surface that
+matters.</p>
+<h2 id="concrete-proof-point-the-witness-register-exercise">9. Concrete
+proof point: the witness register exercise</h2>
+<p>The repository ships an exercise prompt at <a
+href="./EXERCISE-WITNESS-REGISTER.md">EXERCISE-WITNESS-REGISTER.md</a>.
+It asks Claude Code to build a small but realistic feature: a witness
+register with two views, a search panel with autosuggest disambiguated
+by date of birth, paginated results, and shared store state.</p>
+<p>The exercise has been run multiple times during plugin development
+and the most recent run produced:</p>
+<ul>
+<li><strong>27 files</strong> written by <code>setup_workspace</code> on
+a clean install</li>
+<li><strong>5 tool calls</strong> by the <code>cp-form-builder</code>
+subagent for the search form, taking 71 seconds end-to-end</li>
+<li><strong><code>pdk-autosuggest-lite</code></strong> chosen over
+<code>pdk-autosuggest</code> because it natively supports
+<code>mapSuggestionToSubtitle</code> for the date-of-birth
+disambiguation – a decision driven by the MCP returning the feature’s
+input on the lighter component</li>
+<li><strong><code>cpp-intelligence-*</code></strong> as the selector
+prefix, read from the project’s <code>angular.json</code> – never
+<code>app-</code></li>
+<li><strong>6 honest gaps</strong> flagged by Claude in the
+post-implementation review: a computed-vs-stored semantics question on
+the filtered set, an imperative validation pattern that works but isn’t
+declarative, a multiline address rendering workaround, a missing
+not-found-state for invalid IDs, search-form state not round-tripping
+through navigation, an autosuggest event-timing assumption – all genuine
+engineering concerns, none of them pretending the produced code was
+perfect.</li>
+</ul>
+<p>This is what the plugin actually does, end-to-end, today. The
+exercise is included so reviewers can run it themselves.</p>
+<h2 id="iteration-roadmap">10. Iteration roadmap</h2>
+<p>The current release is <code>0.1.0-beta.0</code>. The roadmap below
+describes the planned trajectory toward <code>1.0</code>.</p>
+<h3 id="v0.1.x-consolidation-current">v0.1.x – consolidation
+(current)</h3>
+<ul>
+<li>Iteration on the witness-register exercise findings</li>
+<li>Better behaviour around computed-vs-stored state semantics in
+SIGNAL-STORE.md</li>
+<li>Documentation of any further mid-plugin findings as they emerge</li>
+</ul>
+<h3 id="v0.2.0-project-flexibility">v0.2.0 – project-flexibility</h3>
+<ul>
+<li>Setup splits into universal Phase A (always ships) and Crime-Angular
+Phase B (ships when a session opens inside a CP Angular project). Today,
+setup must be run inside a project where <code>package.json</code>
+exists and ngrx flags can be detected. v0.2 lifts that constraint.</li>
+<li>Per-project knowledge isolation: rules conditional on detection
+flags are loaded only when the developer’s session is in a project
+matching the conditions.</li>
+</ul>
+<h3 id="v0.3.0-multi-framework">v0.3.0 – multi-framework</h3>
+<ul>
+<li><code>framework</code> dimension in the knowledge folder structure
+(<code>knowledge/cp-angular/</code>, <code>knowledge/cp-react/</code>,
+etc.)</li>
+<li>Detection of which framework the project uses based on installed npm
+packages</li>
+<li>Per-framework agents and slash commands</li>
+</ul>
+<h3 id="v0.4.0-multi-library">v0.4.0 – multi-library</h3>
+<ul>
+<li><code>RepoConfig</code> parameterisation per tool invocation</li>
+<li>Project’s <code>package.json</code> drives the choice of which UI
+library source to query</li>
+</ul>
+<h3 id="v0.5.0-production-hardening">v0.5.0 – production hardening</h3>
+<ul>
+<li>Load testing under realistic concurrent-developer workloads</li>
+<li>Persistent session store option (today’s in-memory store is
+acceptable for v0.x; a hosted production deployment that needs to
+survive restarts without re-auth will want persistence)</li>
+<li>Custom HTTP route extension point for consumers that need endpoints
+beyond the built-in set</li>
+</ul>
+<h3 id="v1.0.0-semver-lock">v1.0.0 – semver lock</h3>
+<ul>
+<li>API surface stabilised after at least one external consumer has
+integrated against the v0.x line</li>
+<li>Public commitment to semver discipline</li>
+</ul>
+<h2 id="operational-requirements">11. Operational requirements</h2>
+<p>For a hosted production deployment of the plugin, the operational
+checklist:</p>
+<p><strong>Infrastructure:</strong></p>
+<ul>
+<li>A long-running process able to serve HTTP SSE on a public URL</li>
+<li>Outbound HTTPS to api.github.com and github.com</li>
+<li>Persistent disk for the working tree (read-only at runtime)</li>
+</ul>
+<p><strong>Configuration:</strong></p>
+<ul>
+<li><code>CRIME_MCP_MODE=prod</code></li>
+<li><code>PORT=&lt;port&gt;</code> (default 8080 if unset)</li>
+<li><code>GITHUB_OAUTH_CLIENT_ID=&lt;value&gt;</code> from the GitHub
+OAuth App</li>
+<li><code>GITHUB_OAUTH_CLIENT_SECRET=&lt;value&gt;</code> from the
+GitHub OAuth App</li>
+<li><code>OAUTH_BASE_URL=https://your-public-mcp-url.example.com</code></li>
+</ul>
+<p><strong>One-time GitHub OAuth App provisioning:</strong></p>
+<p>A GitHub OAuth App must be registered for the deployment. Typical
+practice is one OAuth App per HMCTS Crime deployment – a single App for
+the canonical hosted plugin. Custom-environment deployments (preview,
+staging, regional alternates) may register their own distinct Apps to
+keep their callback URLs and audit trails separate.</p>
+<p>For each OAuth App:</p>
+<ul>
+<li>Register the App under the HMCTS organisation on github.com</li>
+<li>Set its callback URL to
+<code>&lt;OAUTH_BASE_URL&gt;/callback</code></li>
+<li>Capture the client ID and secret – both are required by the server’s
+environment variables above</li>
+<li>Store the secret in your secrets manager (it is the only sensitive
+credential the server needs at rest; treat it as such)</li>
+</ul>
+<p>The OAuth App’s identity governs which GitHub OAuth Apps developers
+see in their GitHub account’s “Authorized OAuth Apps” list when they
+authorise the plugin. Naming the App clearly (e.g. “HMCTS Crime Frontend
+Developer MCP”) makes revocation straightforward when a developer
+leaves.</p>
+<p><strong>For Crime Frontend developers:</strong></p>
+<ul>
+<li>Claude Code installed</li>
+<li>Outbound HTTPS to the OAUTH_BASE_URL</li>
+<li>A GitHub account with read access to PDK</li>
+<li>One-time browser authentication: “Sign in with GitHub” through the
+Claude Code OAuth flow</li>
+</ul>
+<p><strong>For build scripts (DevOps):</strong></p>
+<ul>
+<li><code>gh</code> CLI installed and authenticated, OR
+<code>GH_TOKEN</code> set in the CI environment from a service-account
+or GitHub-App token</li>
+<li>Node 20+</li>
+<li>The plugin source tree</li>
+</ul>
+<p><code>gh</code> CLI is used only for <code>generate:pdk</code> and
+any other build-time script that runs outside an MCP request lifecycle.
+It is <em>not</em> the production runtime auth path. Production runtime
+auth is OAuth.</p>
+<h2 id="honest-limitations">12. Honest limitations</h2>
+<p>For a plugin shipping into HMCTS, the right list to surface is “what
+this doesn’t do yet,” not “everything is great.” This section.</p>
+<h3 id="the-first-iteration-is-angular-pdk-only">The first iteration is
+Angular + PDK only</h3>
+<p>Today’s knowledge files, agents, and rules target cp-angular and PDK
+exclusively. A developer working in a non-Angular project would get
+rules they can’t apply. A developer working in an Angular project that
+doesn’t use PDK gets rules that don’t fit their context. The plugin’s
+tool layer is parameterised over <code>RepoConfig</code> – the extension
+is straightforward in code – but the knowledge content to support other
+framework-and-library combinations does not yet exist.</p>
+<h3 id="setup-must-run-inside-a-project-with-a-package.json">Setup must
+run inside a project with a package.json</h3>
+<p>The first-action check Claude does before calling
+<code>setup_workspace</code> includes reading the project’s
+<code>package.json</code> to detect ngrx flags. A developer who connects
+to the plugin without a package.json in the working directory cannot
+complete setup correctly. v0.2 lifts this by splitting setup into
+universal-vs-project phases.</p>
+<h3 id="the-hosted-server-has-not-been-load-tested">The hosted server
+has not been load-tested</h3>
+<p>We have not run a production-shaped load test with multiple
+simultaneous developers. The operative assumption based on the in-memory
+data structures is that one process can comfortably handle in the dozens
+of concurrent developers. Before any rollout that expects substantially
+more than that, a load test is required.</p>
+<h3 id="session-store-is-in-memory">Session store is in-memory</h3>
+<p>A server restart logs every developer out; they re-auth on next
+reconnect. This is documented and accepted: OAuth flows are cheap, and
+persistent session storage introduces operational complexity
+disproportionate to the v0.1 deployment scale. v0.5 includes persistent
+storage as an option.</p>
+<h3
+id="pdk_diff_components-is-implemented-but-lightly-tested"><code>pdk_diff_components</code>
+is implemented but lightly tested</h3>
+<p>The mechanism (snapshot baseline produced by the generator, compared
+against live source at query time) works in development. Production
+behaviour with a real HMCTS-scale change history has not been
+exercised.</p>
+<h3 id="what-is-not-a-limitation-in-case-it-looks-like-one">What is NOT
+a limitation, in case it looks like one</h3>
+<ul>
+<li><strong>The 24-hour cache TTL.</strong> This is a deliberate
+operational choice, not a bug. PDK source changes weekly at most under
+normal conditions; a longer TTL with explicit-invalidation paths is the
+right shape.</li>
+<li><strong>No <code>/revoke</code> OAuth endpoint.</strong> Sessions
+expire via TTL. Acceptable in v0.1; addable in a future minor.</li>
+<li><strong>The OAuth proxy is GitHub-specific.</strong> A future minor
+of <code>crime-mcp-register</code> could parameterise the upstream IdP.
+The consumer plugin doesn’t have to change.</li>
+</ul>
+<h2 id="what-adopting-the-plugin-involves">13. What adopting the plugin
+involves</h2>
+<p>Adopting this plugin commits HMCTS Crime to:</p>
+<ul>
+<li>A specific runtime architecture (<code>crime-mcp-register</code>
+foundation, this consumer plugin on top)</li>
+<li>A specific operational mode (hosted SSE service with OAuth proxy in
+front of GitHub)</li>
+<li>A specific developer experience (Claude Code with knowledge files
+installed automatically; per-developer GitHub authentication via browser
+flow)</li>
+<li>A specific iteration cadence (small-version releases tracking PDK
+source changes; planned trajectory toward v1.0)</li>
+</ul>
+<p>Risks worth naming explicitly:</p>
+<ul>
+<li><strong>Lock-in to MCP and Anthropic.</strong> The plugin runs on
+MCP. If Anthropic deprecates MCP or fundamentally changes its semantics,
+the plugin would need migration. Mitigation: MCP is an open protocol
+with multiple implementing clients; even if Claude changed, the same
+plugin could potentially serve other MCP-aware tools.</li>
+<li><strong>Lock-in to GitHub.</strong> The plugin’s data source is
+GitHub. If HMCTS migrated PDK to a different code host, the GitHub
+client in the register would need an equivalent for the new host.</li>
+<li><strong>Operational ownership.</strong> The hosted plugin needs an
+owner – someone deploying, monitoring, refreshing, and updating. The
+ownership question is not a code question and is out of scope for this
+document.</li>
+</ul>
+<p>Mitigations the plugin already has in place:</p>
+<ul>
+<li><strong>Scoped surface area.</strong> The plugin doesn’t touch
+developer productivity outside Claude Code, doesn’t replace any existing
+HMCTS tooling, doesn’t ingest or store sensitive HMCTS data. The data it
+sees is PDK source code – already accessible to every Crime Frontend
+developer through their normal GitHub access.</li>
+<li><strong>Audit-first design.</strong> The OAuth proxy makes
+per-developer attribution automatic. No after-the-fact instrumentation
+needed.</li>
+<li><strong>No runtime persistence.</strong> No database, no
+encrypted-at-rest secrets, no migration burden. Server restarts cost
+nothing meaningful.</li>
+<li><strong>Open architecture.</strong> Every layer is documented, in
+this and the ARCHITECTURE document, in code that lives in HMCTS Crime
+ownership.</li>
+</ul>
+<p>This is what we have. The plugin is operational, has been tested
+end-to-end on the witness register exercise, and is shipped for
+review.</p>
+<p>We’re confident in the architecture and we’re honest about what’s not
+finished. If anything in this document changes the picture, raise it –
+we can address most concerns; some genuinely require an architectural
+pivot. We’d rather know now than after rollout.</p>
+</body>
+</html>
