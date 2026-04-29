@@ -28,12 +28,18 @@ section at the bottom covers the failure modes seen so far.
 You need:
 
 - **Node.js 20** or later. Verify with `node --version`.
-- **`gh` CLI** installed and authenticated. The plugin uses `gh auth
-  token` as the GitHub credential source in dev mode. Install via
+- **`gh` CLI** installed and authenticated. Required regardless of how
+  you run the server: `npm run generate:pdk` (section 4) is a build-
+  time script that runs outside the server and uses `gh auth token`
+  to fetch PDK source from `hmcts/cpp-ui-pdk2`. That requirement holds
+  whether or not you run the server itself with OAuth. Install via
   `brew install gh` (macOS), `apt install gh` (Linux), or download
   from cli.github.com (Windows). Then run `gh auth login` once.
 - **Read access to `hmcts/cpp-ui-pdk2`** through your GitHub identity.
-  The plugin will fetch PDK source through your `gh` token.
+  The `gh` CLI must be authenticated as an account with this access
+  for the generator to work. If you also run dev mode WITH OAuth (5a),
+  the GitHub account you authorise the OAuth App with also needs read
+  access -- typically the same account.
 - **Claude Code** installed. Available from
   https://claude.com/claude-code.
 - **Git** with reasonable command-line familiarity.
@@ -41,11 +47,35 @@ You need:
 You do **not** need:
 
 - Docker
-- Any GitHub OAuth App credentials (those are only for hosted prod;
-  dev mode runs without OAuth)
 - Any HMCTS-internal infrastructure access
-- A pre-existing CP Angular project (you'll be running the witness
-  register exercise inside one, but you can make a fresh one)
+- NgRx Store or Signal Store installed in the target project (these
+  are conditional -- the plugin detects what's there and ships
+  matching rule files; an Angular + PDK project with neither still
+  works)
+
+You DO need a target project for running the plugin against. Until
+v0.2.0 introduces project-agnostic setup, the plugin's gates and
+rule files assume a CP Angular project -- meaning an Angular
+codebase that uses (or is about to use) the PDK. In practice this
+is one of:
+
+- An existing CP Angular project at HMCTS Crime, OR
+- A fresh Angular workspace with `@cpp/pdk` installed (or being
+  installed as part of the work you'll do in the session)
+
+A fresh Angular workspace WITHOUT PDK will technically connect to
+the server, but the gates won't fire (the PDK Mandatory Gate skips
+when `@cpp/pdk` is absent in `package.json`) and the witness
+register exercise won't exercise PDK-specific routing. So if you're
+spinning up a project just to test the plugin, install `@cpp/pdk`
+into it before running the exercise -- otherwise you're testing the
+no-PDK path, which is the trivial case.
+
+OAuth credentials are optional in dev mode. Section 5 covers running
+the server WITH OAuth (5a, recommended -- exercises the same auth
+code as production) and WITHOUT OAuth (5b, quickest -- the server
+falls back to your `gh` token for runtime fetches). Either way, `gh`
+must be authenticated for `npm run generate:pdk`.
 
 ## 2. The register dependency
 
@@ -173,11 +203,131 @@ in to github.com." If not, `gh auth login`. See
 
 ## 5. Start the server in dev mode
 
+Dev mode supports **two authentication paths**, both running locally
+on `localhost:3000`. Pick the one that matches your situation. They
+are functionally identical from the developer's perspective once
+running -- the difference is who provides the GitHub token the
+server uses to fetch PDK source.
+
+| Path | When to use | What you need |
+|------|-------------|---------------|
+| **5a. Dev mode with OAuth** (recommended) | You have a GitHub OAuth App for this plugin and want to exercise the same auth code that runs in production. Per-developer GitHub identity is preserved. | A GitHub OAuth App and its credentials. |
+| **5b. Dev mode without OAuth** (quickest) | You don't have an OAuth App, or you want to start as fast as possible. The server falls back to your `gh` CLI token for all GitHub fetches. | `gh auth login` already run. |
+
+Both modes serve SSE on `http://localhost:3000/sse`, expose the same
+endpoints (`/health`, `/version`, `/payload/:id`), and behave
+identically toward Claude Code.
+
+### 5a. Dev mode with OAuth (preferred)
+
+This is the recommended path: you exercise the full OAuth handshake
+that runs in production, surface real authorisation errors during
+development, and the server uses YOUR OAuth-issued GitHub token for
+runtime fetches (not `gh`, not a shared service account). This is
+identical to how the hosted production server works -- per-developer
+identity, per-developer audit trail.
+
+#### Provision the OAuth App (one-time)
+
+In GitHub, create an OAuth App for this plugin:
+
+1. Go to https://github.com/settings/developers (personal) or your
+   org's Developer Settings if the App should belong to the org.
+2. Click **OAuth Apps -> New OAuth App**.
+3. Fill in:
+   - **Application name**: e.g. `crime-frontend-developer-mcp (local dev)`
+   - **Homepage URL**: `http://localhost:3000`
+   - **Authorisation callback URL**: `http://localhost:3000/callback`
+4. Register. Note the **Client ID**.
+5. **Generate a new client secret** and copy it immediately -- GitHub
+   only shows it once.
+
+You can reuse the same OAuth App across local dev sessions; you only
+need to redo this if you lose the secret or change your callback URL.
+
+#### Run with OAuth credentials
+
+Set the three required environment variables and start the server:
+
+```bash
+export CRIME_MCP_MODE=dev
+export GITHUB_OAUTH_CLIENT_ID=Iv1.xxxxxxxxxxxxxxxx
+export GITHUB_OAUTH_CLIENT_SECRET=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+export OAUTH_BASE_URL=http://localhost:3000
+
+npm run dev
+```
+
+On Windows PowerShell:
+
+```powershell
+$env:CRIME_MCP_MODE = 'dev'
+$env:GITHUB_OAUTH_CLIENT_ID = 'Iv1.xxxxxxxxxxxxxxxx'
+$env:GITHUB_OAUTH_CLIENT_SECRET = 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+$env:OAUTH_BASE_URL = 'http://localhost:3000'
+
+npm run dev
+```
+
+You should see:
+
+```
+[crime-frontend-developer-mcp] OAuth enabled -- base URL: http://localhost:3000
+[sse-server] listening on http://127.0.0.1:3000/sse
+[crime-frontend-developer-mcp] v1.0.0 running
+```
+
+The first time Claude Code connects, your browser opens to GitHub
+asking you to authorise the App. Approve once; the session persists
+for as long as the dev server runs.
+
+A few notes about the env vars:
+
+- **`CRIME_MCP_MODE=dev`** is what makes the plugin's
+  knowledge-fetcher read from your local filesystem instead of
+  GitHub. Without it, the server tries to fetch knowledge files from
+  the live `crime-frontend-developer-mcp` repo on GitHub -- which is
+  prod behaviour, not what you want for development.
+- **`OAUTH_BASE_URL`** must match exactly what you set as the
+  GitHub OAuth App's authorisation callback URL's base. For dev
+  this is always `http://localhost:3000` (no trailing slash).
+- **The secrets must NOT be committed to git.** Either keep them in
+  your shell history only (the export approach above), or put them
+  in a `.env` file that is gitignored.
+
+If you put them in a `.env` file:
+
+```bash
+# .env (gitignored)
+CRIME_MCP_MODE=dev
+GITHUB_OAUTH_CLIENT_ID=Iv1.xxxxxxxxxxxxxxxx
+GITHUB_OAUTH_CLIENT_SECRET=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+OAUTH_BASE_URL=http://localhost:3000
+```
+
+Then load it before `npm run dev`. On Unix-like shells: `set -a;
+source .env; set +a; npm run dev`. On PowerShell, install a `.env`
+loader (e.g. `dotenv-cli`) and prefix the dev script.
+
+### 5b. Dev mode without OAuth
+
+The quickest path. The server detects no OAuth env vars and falls
+back to using your `gh` CLI's token for every GitHub fetch. Useful
+if you don't have an OAuth App yet, or you want to start the server
+in 10 seconds without provisioning credentials.
+
 ```bash
 CRIME_MCP_MODE=dev npm run dev
 ```
 
-You should see something like:
+On Windows PowerShell:
+
+```powershell
+$env:CRIME_MCP_MODE = 'dev'
+npm run dev
+```
+
+You should see:
 
 ```
 [crime-frontend-developer-mcp] OAuth disabled -- set GITHUB_OAUTH_CLIENT_ID, GITHUB_OAUTH_CLIENT_SECRET, OAUTH_BASE_URL to enable
@@ -185,17 +335,16 @@ You should see something like:
 [crime-frontend-developer-mcp] v1.0.0 running
 ```
 
-Three things are happening:
+In this mode the plugin uses `gh auth token` (your locally-cached
+GitHub CLI token) for all GitHub API calls. Claude Code connects
+without any OAuth handshake -- it just opens the SSE channel.
 
-1. The server detected that no OAuth env vars are set, so it's running
-   in unauthenticated dev mode.
-2. SSE is listening on port 3000, loopback-only.
-3. The server is ready for Claude Code to connect.
+Confirm `gh auth status` shows you logged in to github.com before
+starting, otherwise GitHub fetches will 401.
 
-Leave this running. From here on, every Claude Code session connects
-to your local server.
+### 5c. Verify the server (both modes)
 
-In a separate terminal, verify with `curl`:
+In a separate terminal:
 
 ```bash
 curl http://localhost:3000/health
@@ -204,6 +353,15 @@ curl http://localhost:3000/health
 curl http://localhost:3000/version
 # the version.json you generated in step 4
 ```
+
+If both respond cleanly, the server is up. Leave it running. From
+here on, every Claude Code session connects to your local server.
+
+### Switching between modes
+
+If you started in mode 5b (no OAuth) and want to switch to 5a:
+stop the server (Ctrl-C), set the OAuth env vars, restart. No state
+to clean up. Vice versa: unset the env vars and restart.
 
 ## 6. Connect Claude Code to the server
 
@@ -253,10 +411,27 @@ your Claude Code configuration manually.
 Save the file, restart Claude Code completely (close all windows,
 reopen).
 
-When Claude Code reconnects, you should see the plugin's instructions
-field reach Claude (the developer doesn't see this directly, but on
-the next assistant turn, Claude will execute the first-action sequence:
-read the install marker, decide whether to set up the workspace).
+When Claude Code reconnects, the plugin's instructions field reaches
+Claude. On your next message in any top-level conversation, Claude
+will run the first-action sequence: read the install marker, decide
+whether the workspace needs setting up, and (on a fresh machine) call
+`setup_workspace` automatically.
+
+You can simply tell Claude **"set up my workspace"** to make this
+explicit, but you don't have to -- any first message in a top-level
+conversation triggers the same check. If the workspace isn't installed
+yet, Claude will:
+
+1. Read your `package.json` to detect NgRx flags
+2. Run `uname -s` (Mac/Linux) or recognise Windows for `clientPlatform`
+3. Call `setup_workspace`
+4. Curl + extract the bundle, apply the CLAUDE.md merge, register the
+   SessionStart hook, delete legacy throttle markers
+5. Tell you setup is complete and to restart Claude Code
+
+After the restart, the workspace is installed and Claude has access to
+GATES.md, the agents, the commands, the PDK rules. You're ready to run
+the exercise (section 7).
 
 ## 7. Run the witness register exercise
 
@@ -265,10 +440,17 @@ The repository ships an exercise prompt at
 the canonical demo prompt for verifying the plugin works end-to-end.
 
 **Prerequisite:** open Claude Code in a working directory that is a
-CP Angular project where PDK is used. If you don't have one, the
-recommended path is to clone an existing CP Angular project; a
-fresh-from-scratch Angular workspace will work but won't exercise
-PDK-specific rules.
+CP Angular project where PDK is used (i.e. `@cpp/pdk` appears in
+`package.json`). If you don't have one, you have two options:
+
+- Clone an existing CP Angular project at HMCTS Crime (recommended
+  -- exercises real PDK usage)
+- Spin up a fresh Angular workspace and install `@cpp/pdk` into it
+  before running the exercise
+
+A fresh Angular workspace WITHOUT `@cpp/pdk` will not exercise the
+PDK Mandatory Gate or the named-element rule -- the plugin will
+connect, but its core enforcement is dormant in non-PDK projects.
 
 The exercise spec is written so the same prompt can be run against any
 suitable project. You won't have to modify it -- just paste the prompt
@@ -278,11 +460,13 @@ In Claude Code:
 
 1. Open the project where you want the exercise built (`cd
    <your-cp-angular-project>` then start Claude Code there)
-2. On first message, Claude will read the install marker -- it
-   doesn't exist yet, so Claude will detect "workspace not installed"
-   and call `setup_workspace`
-3. After ~5--8 seconds, ~24 files will be written to your home
-   directory and `~/.claude/...`
+2. If the workspace isn't installed yet, send any first message --
+   `"set up my workspace"` is the most explicit, but anything works
+   (including the exercise prompt itself; Claude will install before
+   running it). Claude reads the install marker, sees it's absent,
+   calls `setup_workspace`, applies the bundle, asks you to restart.
+3. After the apply, ~24 files will be written to your home directory
+   and `~/.claude/...`
 4. Claude tells you to restart Claude Code
 5. Restart Claude Code
 6. Paste the contents of `EXERCISE-WITNESS-REGISTER.md` (everything

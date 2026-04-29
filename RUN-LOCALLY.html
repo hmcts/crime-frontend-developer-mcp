@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>RUN-LOCALLY</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">RUN-LOCALLY</h1>
+</header>
+<h1 id="run-locally-hmctscrime-frontend-developer-mcp">Run Locally –
+<code>@hmcts/crime-frontend-developer-mcp</code></h1>
+<p>This document walks you through setting up the plugin on your local
+machine for testing or contributing. After completing it you will have a
+working dev-mode MCP server listening on <code>localhost:3000</code>,
+your Claude Code installation connected to it, and a worked example (the
+witness register) ready to run.</p>
+<p>If something goes wrong at any step, the <a
+href="#troubleshooting">Troubleshooting</a> section at the bottom covers
+the failure modes seen so far.</p>
+<h2 id="contents">Contents</h2>
+<ol type="1">
+<li><a href="#1-prerequisites">Prerequisites</a></li>
+<li><a href="#2-install-the-register-first">Install the register
+first</a></li>
+<li><a href="#3-clone-and-install-this-plugin">Clone and install this
+plugin</a></li>
+<li><a href="#4-generate-the-pdk-knowledge">Generate the PDK
+knowledge</a></li>
+<li><a href="#5-start-the-server-in-dev-mode">Start the server in dev
+mode</a></li>
+<li><a href="#6-connect-claude-code-to-the-server">Connect Claude Code
+to the server</a></li>
+<li><a href="#7-run-the-witness-register-exercise">Run the witness
+register exercise</a></li>
+<li><a href="#8-iterate-on-rules-and-tools">Iterate on rules and
+tools</a></li>
+<li><a href="#9-troubleshooting">Troubleshooting</a></li>
+</ol>
+<hr />
+<h2 id="prerequisites">1. Prerequisites</h2>
+<p>You need:</p>
+<ul>
+<li><strong>Node.js 20</strong> or later. Verify with
+<code>node --version</code>.</li>
+<li><strong><code>gh</code> CLI</strong> installed and authenticated.
+Required regardless of how you run the server:
+<code>npm run generate:pdk</code> (section 4) is a build- time script
+that runs outside the server and uses <code>gh auth token</code> to
+fetch PDK source from <code>hmcts/cpp-ui-pdk2</code>. That requirement
+holds whether or not you run the server itself with OAuth. Install via
+<code>brew install gh</code> (macOS), <code>apt install gh</code>
+(Linux), or download from cli.github.com (Windows). Then run
+<code>gh auth login</code> once.</li>
+<li><strong>Read access to <code>hmcts/cpp-ui-pdk2</code></strong>
+through your GitHub identity. The <code>gh</code> CLI must be
+authenticated as an account with this access for the generator to work.
+If you also run dev mode WITH OAuth (5a), the GitHub account you
+authorise the OAuth App with also needs read access – typically the same
+account.</li>
+<li><strong>Claude Code</strong> installed. Available from
+https://claude.com/claude-code.</li>
+<li><strong>Git</strong> with reasonable command-line familiarity.</li>
+</ul>
+<p>You do <strong>not</strong> need:</p>
+<ul>
+<li>Docker</li>
+<li>Any HMCTS-internal infrastructure access</li>
+<li>NgRx Store or Signal Store installed in the target project (these
+are conditional – the plugin detects what’s there and ships matching
+rule files; an Angular + PDK project with neither still works)</li>
+</ul>
+<p>You DO need a target project for running the plugin against. Until
+v0.2.0 introduces project-agnostic setup, the plugin’s gates and rule
+files assume a CP Angular project – meaning an Angular codebase that
+uses (or is about to use) the PDK. In practice this is one of:</p>
+<ul>
+<li>An existing CP Angular project at HMCTS Crime, OR</li>
+<li>A fresh Angular workspace with <code>@cpp/pdk</code> installed (or
+being installed as part of the work you’ll do in the session)</li>
+</ul>
+<p>A fresh Angular workspace WITHOUT PDK will technically connect to the
+server, but the gates won’t fire (the PDK Mandatory Gate skips when
+<code>@cpp/pdk</code> is absent in <code>package.json</code>) and the
+witness register exercise won’t exercise PDK-specific routing. So if
+you’re spinning up a project just to test the plugin, install
+<code>@cpp/pdk</code> into it before running the exercise – otherwise
+you’re testing the no-PDK path, which is the trivial case.</p>
+<p>OAuth credentials are optional in dev mode. Section 5 covers running
+the server WITH OAuth (5a, recommended – exercises the same auth code as
+production) and WITHOUT OAuth (5b, quickest – the server falls back to
+your <code>gh</code> token for runtime fetches). Either way,
+<code>gh</code> must be authenticated for
+<code>npm run generate:pdk</code>.</p>
+<h2 id="the-register-dependency">2. The register dependency</h2>
+<p>The plugin depends on <code>@hmcts/crime-mcp-register</code>. For
+this initial release the register is shipped <strong>bundled as a
+tarball alongside this plugin</strong>, so you do NOT need to clone or
+build the register separately for normal use. Future iterations will
+publish the register to npm under the <code>@hmcts</code> scope, at
+which point this dependency becomes a regular npm install with no manual
+handling.</p>
+<p>For most local-development use, skip to section 3 – the plugin’s
+<code>npm install</code> resolves the register from the bundled tarball
+automatically.</p>
+<h3 id="alternative-build-the-register-from-source">Alternative: build
+the register from source</h3>
+<p>If you want to inspect, modify, or contribute to the register, you
+can clone and build it locally instead of using the bundled tarball. Two
+ways:</p>
+<p><strong>Option A – pack and install:</strong></p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> ~/work/crime-mcp</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/work/crime-mcp</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/hmcts/crime-mcp-register.git</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> crime-mcp-register</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> install</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> run build</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> pack                            <span class="co"># produces hmcts-crime-mcp-register-&lt;version&gt;.tgz</span></span></code></pre></div>
+<p>Then point the plugin’s <code>package.json</code> at that
+tarball:</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode json"><code class="sourceCode json"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="er">&quot;crime-mcp-register&quot;:</span> <span class="er">&quot;file:/absolute/path/to/hmcts-crime-mcp-register-0.1.0-beta.0.tgz&quot;</span></span></code></pre></div>
+<p><strong>Option B – point at the dist folder directly:</strong></p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> ~/work/crime-mcp</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/work/crime-mcp</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/hmcts/crime-mcp-register.git</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> crime-mcp-register</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> install</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> run build</span></code></pre></div>
+<p>Then in the plugin’s <code>package.json</code>:</p>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode json"><code class="sourceCode json"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="er">&quot;crime-mcp-register&quot;:</span> <span class="er">&quot;file:../crime-mcp-register&quot;</span></span></code></pre></div>
+<p>(This is what <code>package.json</code> ships with by default for
+sibling development. Both repos must live in sibling directories for
+this to work.)</p>
+<p>If you don’t have access to the register’s source repository, the
+bundled tarball is the recommended path – you don’t need register source
+to run the plugin.</p>
+<h2 id="clone-and-install-this-plugin">3. Clone and install this
+plugin</h2>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> ~/work/crime-mcp</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/work/crime-mcp</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/hmcts/crime-frontend-developer-mcp.git</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> crime-frontend-developer-mcp</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> install</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> run build</span></code></pre></div>
+<p>The build runs the TypeScript compiler. You’ll see <code>dist/</code>
+populate with the compiled JavaScript and type declarations. There may
+be one unrelated TypeScript warning about <code>pdk-tools.ts</code> line
+493 – it is a known pre-existing warning that does not affect
+functionality and will be fixed in a near-term release. Other errors are
+real; ask if you see one not listed in <a
+href="#9-troubleshooting">Troubleshooting</a>.</p>
+<p>Verify:</p>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> dist/src/index.js                <span class="co"># should exist</span></span></code></pre></div>
+<h2 id="generate-the-pdk-knowledge">4. Generate the PDK knowledge</h2>
+<p>The plugin’s <code>knowledge/</code> folder contains both
+committed-to-git rule files (CLAUDE.md, ARCHITECTURE.md, GATES.md, etc.)
+and auto-generated PDK reference content (PDK.md, PDK-FORMS.md,
+components-snapshot.json). The auto-generated files come from a script
+that walks live PDK source through the same AST extractors the runtime
+tools use.</p>
+<p>Run the generator now:</p>
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> run generate:pdk</span></code></pre></div>
+<p>This:</p>
+<ul>
+<li>Fetches the latest PDK source from
+<code>hmcts/cpp-ui-pdk2</code></li>
+<li>Walks every component, validator, and type through the AST
+extractors</li>
+<li>Writes <code>knowledge/PDK.md</code>,
+<code>knowledge/PDK-FORMS.md</code>,
+<code>knowledge/PDK-COMPONENTS.md</code>,
+<code>knowledge/version.json</code>, and
+<code>knowledge/components-snapshot.json</code></li>
+<li>Reports anything that changed</li>
+</ul>
+<p>It takes ~5–10 seconds. The first run may be slower as the GitHub
+client warms its tree cache.</p>
+<p>Verify the result:</p>
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> knowledge/version.json          <span class="co"># should show a hash and a recent generated timestamp</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> knowledge/cp-angular/            <span class="co"># PDK.md, PDK-FORMS.md, etc. should be there</span></span></code></pre></div>
+<p>If <code>npm run generate:pdk</code> errors out, your <code>gh</code>
+CLI authentication is the most likely cause. Run
+<code>gh auth status</code> – you should see “Logged in to github.com.”
+If not, <code>gh auth login</code>. See <a
+href="#9-troubleshooting">Troubleshooting</a> for other failure
+modes.</p>
+<h2 id="start-the-server-in-dev-mode">5. Start the server in dev
+mode</h2>
+<p>Dev mode supports <strong>two authentication paths</strong>, both
+running locally on <code>localhost:3000</code>. Pick the one that
+matches your situation. They are functionally identical from the
+developer’s perspective once running – the difference is who provides
+the GitHub token the server uses to fetch PDK source.</p>
+<table>
+<colgroup>
+<col style="width: 17%" />
+<col style="width: 38%" />
+<col style="width: 44%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Path</th>
+<th>When to use</th>
+<th>What you need</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>5a. Dev mode with OAuth</strong> (recommended)</td>
+<td>You have a GitHub OAuth App for this plugin and want to exercise the
+same auth code that runs in production. Per-developer GitHub identity is
+preserved.</td>
+<td>A GitHub OAuth App and its credentials.</td>
+</tr>
+<tr class="even">
+<td><strong>5b. Dev mode without OAuth</strong> (quickest)</td>
+<td>You don’t have an OAuth App, or you want to start as fast as
+possible. The server falls back to your <code>gh</code> CLI token for
+all GitHub fetches.</td>
+<td><code>gh auth login</code> already run.</td>
+</tr>
+</tbody>
+</table>
+<p>Both modes serve SSE on <code>http://localhost:3000/sse</code>,
+expose the same endpoints (<code>/health</code>, <code>/version</code>,
+<code>/payload/:id</code>), and behave identically toward Claude
+Code.</p>
+<h3 id="a.-dev-mode-with-oauth-preferred">5a. Dev mode with OAuth
+(preferred)</h3>
+<p>This is the recommended path: you exercise the full OAuth handshake
+that runs in production, surface real authorisation errors during
+development, and the server uses YOUR OAuth-issued GitHub token for
+runtime fetches (not <code>gh</code>, not a shared service account).
+This is identical to how the hosted production server works –
+per-developer identity, per-developer audit trail.</p>
+<h4 id="provision-the-oauth-app-one-time">Provision the OAuth App
+(one-time)</h4>
+<p>In GitHub, create an OAuth App for this plugin:</p>
+<ol type="1">
+<li>Go to https://github.com/settings/developers (personal) or your
+org’s Developer Settings if the App should belong to the org.</li>
+<li>Click <strong>OAuth Apps -&gt; New OAuth App</strong>.</li>
+<li>Fill in:
+<ul>
+<li><strong>Application name</strong>:
+e.g. <code>crime-frontend-developer-mcp (local dev)</code></li>
+<li><strong>Homepage URL</strong>:
+<code>http://localhost:3000</code></li>
+<li><strong>Authorisation callback URL</strong>:
+<code>http://localhost:3000/callback</code></li>
+</ul></li>
+<li>Register. Note the <strong>Client ID</strong>.</li>
+<li><strong>Generate a new client secret</strong> and copy it
+immediately – GitHub only shows it once.</li>
+</ol>
+<p>You can reuse the same OAuth App across local dev sessions; you only
+need to redo this if you lose the secret or change your callback
+URL.</p>
+<h4 id="run-with-oauth-credentials">Run with OAuth credentials</h4>
+<p>Set the three required environment variables and start the
+server:</p>
+<div class="sourceCode" id="cb9"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">CRIME_MCP_MODE</span><span class="op">=</span>dev</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">GITHUB_OAUTH_CLIENT_ID</span><span class="op">=</span>Iv1.xxxxxxxxxxxxxxxx</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">GITHUB_OAUTH_CLIENT_SECRET</span><span class="op">=</span>xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">OAUTH_BASE_URL</span><span class="op">=</span>http://localhost:3000</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> run dev</span></code></pre></div>
+<p>On Windows PowerShell:</p>
+<div class="sourceCode" id="cb10"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="va">$env</span><span class="op">:</span>CRIME_MCP_MODE <span class="op">=</span> <span class="st">&#39;dev&#39;</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="va">$env</span><span class="op">:</span>GITHUB_OAUTH_CLIENT_ID <span class="op">=</span> <span class="st">&#39;Iv1.xxxxxxxxxxxxxxxx&#39;</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="va">$env</span><span class="op">:</span>GITHUB_OAUTH_CLIENT_SECRET <span class="op">=</span> <span class="st">&#39;xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx&#39;</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="va">$env</span><span class="op">:</span>OAUTH_BASE_URL <span class="op">=</span> <span class="st">&#39;http://localhost:3000&#39;</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>npm run dev</span></code></pre></div>
+<p>You should see:</p>
+<pre><code>[crime-frontend-developer-mcp] OAuth enabled -- base URL: http://localhost:3000
+[sse-server] listening on http://127.0.0.1:3000/sse
+[crime-frontend-developer-mcp] v1.0.0 running</code></pre>
+<p>The first time Claude Code connects, your browser opens to GitHub
+asking you to authorise the App. Approve once; the session persists for
+as long as the dev server runs.</p>
+<p>A few notes about the env vars:</p>
+<ul>
+<li><strong><code>CRIME_MCP_MODE=dev</code></strong> is what makes the
+plugin’s knowledge-fetcher read from your local filesystem instead of
+GitHub. Without it, the server tries to fetch knowledge files from the
+live <code>crime-frontend-developer-mcp</code> repo on GitHub – which is
+prod behaviour, not what you want for development.</li>
+<li><strong><code>OAUTH_BASE_URL</code></strong> must match exactly what
+you set as the GitHub OAuth App’s authorisation callback URL’s base. For
+dev this is always <code>http://localhost:3000</code> (no trailing
+slash).</li>
+<li><strong>The secrets must NOT be committed to git.</strong> Either
+keep them in your shell history only (the export approach above), or put
+them in a <code>.env</code> file that is gitignored.</li>
+</ul>
+<p>If you put them in a <code>.env</code> file:</p>
+<div class="sourceCode" id="cb12"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># .env (gitignored)</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="va">CRIME_MCP_MODE</span><span class="op">=</span>dev</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="va">GITHUB_OAUTH_CLIENT_ID</span><span class="op">=</span>Iv1.xxxxxxxxxxxxxxxx</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="va">GITHUB_OAUTH_CLIENT_SECRET</span><span class="op">=</span>xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="va">OAUTH_BASE_URL</span><span class="op">=</span>http://localhost:3000</span></code></pre></div>
+<p>Then load it before <code>npm run dev</code>. On Unix-like shells:
+<code>set -a; source .env; set +a; npm run dev</code>. On PowerShell,
+install a <code>.env</code> loader (e.g. <code>dotenv-cli</code>) and
+prefix the dev script.</p>
+<h3 id="b.-dev-mode-without-oauth">5b. Dev mode without OAuth</h3>
+<p>The quickest path. The server detects no OAuth env vars and falls
+back to using your <code>gh</code> CLI’s token for every GitHub fetch.
+Useful if you don’t have an OAuth App yet, or you want to start the
+server in 10 seconds without provisioning credentials.</p>
+<div class="sourceCode" id="cb13"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="va">CRIME_MCP_MODE</span><span class="op">=</span>dev <span class="ex">npm</span> run dev</span></code></pre></div>
+<p>On Windows PowerShell:</p>
+<div class="sourceCode" id="cb14"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="va">$env</span><span class="op">:</span>CRIME_MCP_MODE <span class="op">=</span> <span class="st">&#39;dev&#39;</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>npm run dev</span></code></pre></div>
+<p>You should see:</p>
+<pre><code>[crime-frontend-developer-mcp] OAuth disabled -- set GITHUB_OAUTH_CLIENT_ID, GITHUB_OAUTH_CLIENT_SECRET, OAUTH_BASE_URL to enable
+[sse-server] listening on http://127.0.0.1:3000/sse
+[crime-frontend-developer-mcp] v1.0.0 running</code></pre>
+<p>In this mode the plugin uses <code>gh auth token</code> (your
+locally-cached GitHub CLI token) for all GitHub API calls. Claude Code
+connects without any OAuth handshake – it just opens the SSE
+channel.</p>
+<p>Confirm <code>gh auth status</code> shows you logged in to github.com
+before starting, otherwise GitHub fetches will 401.</p>
+<h3 id="c.-verify-the-server-both-modes">5c. Verify the server (both
+modes)</h3>
+<p>In a separate terminal:</p>
+<div class="sourceCode" id="cb16"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> http://localhost:3000/health</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="co"># {&quot;status&quot;:&quot;ok&quot;,&quot;sessions&quot;:0}</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> http://localhost:3000/version</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="co"># the version.json you generated in step 4</span></span></code></pre></div>
+<p>If both respond cleanly, the server is up. Leave it running. From
+here on, every Claude Code session connects to your local server.</p>
+<h3 id="switching-between-modes">Switching between modes</h3>
+<p>If you started in mode 5b (no OAuth) and want to switch to 5a: stop
+the server (Ctrl-C), set the OAuth env vars, restart. No state to clean
+up. Vice versa: unset the env vars and restart.</p>
+<h2 id="connect-claude-code-to-the-server">6. Connect Claude Code to the
+server</h2>
+<p>The recommended way is the Claude Code CLI:</p>
+<div class="sourceCode" id="cb17"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="ex">claude</span> mcp add crime-frontend-developer-mcp <span class="dt">\</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">--scope</span> user <span class="dt">\</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">--transport</span> sse <span class="dt">\</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>  http://localhost:3000/sse</span></code></pre></div>
+<p><code>--scope user</code> registers the server in your user-level
+Claude Code configuration, so it is available across every project you
+open – not just the working directory you ran the command from. Without
+<code>--scope user</code>, the registration is project-local and won’t
+follow you into other projects, which is rarely what you want for an MCP
+server like this.</p>
+<p>If <code>claude mcp add</code> rejects your flags, your Claude Code
+version may use slightly different syntax. Run
+<code>claude mcp add --help</code> for your version’s exact form, or
+fall back to editing the config file directly (see below).</p>
+<h3 id="fallback-edit-the-config-file">Fallback: edit the config
+file</h3>
+<p>If you can’t or don’t want to use the CLI, add the server entry to
+your Claude Code configuration manually.</p>
+<p><strong>On macOS/Linux</strong> – edit
+<code>~/.claude/claude_desktop_config.json</code> (or the equivalent
+path for the Claude Code build you have installed):</p>
+<div class="sourceCode" id="cb18"><pre
+class="sourceCode json"><code class="sourceCode json"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;mcpServers&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;crime-frontend-developer-mcp&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;type&quot;</span><span class="fu">:</span> <span class="st">&quot;sse&quot;</span><span class="fu">,</span></span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;url&quot;</span><span class="fu">:</span> <span class="st">&quot;http://localhost:3000/sse&quot;</span></span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">}</span></span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<p><strong>On Windows</strong> – equivalent edit at
+<code>%APPDATA%\Claude\claude_desktop_config.json</code>.</p>
+<p>Save the file, restart Claude Code completely (close all windows,
+reopen).</p>
+<p>When Claude Code reconnects, the plugin’s instructions field reaches
+Claude. On your next message in any top-level conversation, Claude will
+run the first-action sequence: read the install marker, decide whether
+the workspace needs setting up, and (on a fresh machine) call
+<code>setup_workspace</code> automatically.</p>
+<p>You can simply tell Claude <strong>“set up my workspace”</strong> to
+make this explicit, but you don’t have to – any first message in a
+top-level conversation triggers the same check. If the workspace isn’t
+installed yet, Claude will:</p>
+<ol type="1">
+<li>Read your <code>package.json</code> to detect NgRx flags</li>
+<li>Run <code>uname -s</code> (Mac/Linux) or recognise Windows for
+<code>clientPlatform</code></li>
+<li>Call <code>setup_workspace</code></li>
+<li>Curl + extract the bundle, apply the CLAUDE.md merge, register the
+SessionStart hook, delete legacy throttle markers</li>
+<li>Tell you setup is complete and to restart Claude Code</li>
+</ol>
+<p>After the restart, the workspace is installed and Claude has access
+to GATES.md, the agents, the commands, the PDK rules. You’re ready to
+run the exercise (section 7).</p>
+<h2 id="run-the-witness-register-exercise">7. Run the witness register
+exercise</h2>
+<p>The repository ships an exercise prompt at <a
+href="./EXERCISE-WITNESS-REGISTER.md">EXERCISE-WITNESS-REGISTER.md</a>.
+It is the canonical demo prompt for verifying the plugin works
+end-to-end.</p>
+<p><strong>Prerequisite:</strong> open Claude Code in a working
+directory that is a CP Angular project where PDK is used
+(i.e. <code>@cpp/pdk</code> appears in <code>package.json</code>). If
+you don’t have one, you have two options:</p>
+<ul>
+<li>Clone an existing CP Angular project at HMCTS Crime (recommended –
+exercises real PDK usage)</li>
+<li>Spin up a fresh Angular workspace and install <code>@cpp/pdk</code>
+into it before running the exercise</li>
+</ul>
+<p>A fresh Angular workspace WITHOUT <code>@cpp/pdk</code> will not
+exercise the PDK Mandatory Gate or the named-element rule – the plugin
+will connect, but its core enforcement is dormant in non-PDK
+projects.</p>
+<p>The exercise spec is written so the same prompt can be run against
+any suitable project. You won’t have to modify it – just paste the
+prompt into a fresh Claude Code session in that project.</p>
+<p>In Claude Code:</p>
+<ol type="1">
+<li>Open the project where you want the exercise built
+(<code>cd    &lt;your-cp-angular-project&gt;</code> then start Claude
+Code there)</li>
+<li>If the workspace isn’t installed yet, send any first message –
+<code>"set up my workspace"</code> is the most explicit, but anything
+works (including the exercise prompt itself; Claude will install before
+running it). Claude reads the install marker, sees it’s absent, calls
+<code>setup_workspace</code>, applies the bundle, asks you to
+restart.</li>
+<li>After the apply, ~24 files will be written to your home directory
+and <code>~/.claude/...</code></li>
+<li>Claude tells you to restart Claude Code</li>
+<li>Restart Claude Code</li>
+<li>Paste the contents of <code>EXERCISE-WITNESS-REGISTER.md</code>
+(everything from “WITNESS REGISTER – FEATURE REQUEST” through the end of
+“Write both reports AFTER all code is written…”)</li>
+<li>Wait. The full exercise takes 60–90 seconds. Claude will:
+<ul>
+<li>Read GATES.md, ARCHITECTURE.md, the relevant signal-store rules</li>
+<li>Run the AST-extraction tools (<code>pdk_list_components</code>,
+<code>pdk_search</code>, <code>pdk_feature_context</code>) to query
+PDK</li>
+<li>Detect that the search panel needs a form, dispatch the
+<code>cp-form-builder</code> subagent</li>
+<li>Produce ~10–12 files (model, mock data, store, pipes, components,
+containers, routes)</li>
+<li>Write a structured report to your home directory describing every
+decision</li>
+</ul></li>
+</ol>
+<p>Open <code>~/WITNESS-REGISTER-REPORT-V3.md</code> to read what Claude
+did, what tools were called, what gaps it found, and which selector
+prefix it used (should match your <code>angular.json</code>’s prefix
+value).</p>
+<p>If the exercise produces a working feature on the first attempt with
+~6 honest gaps in the report, the plugin is working.</p>
+<h2 id="iterate-on-rules-and-tools">8. Iterate on rules and tools</h2>
+<p>In dev mode, the knowledge-fetcher reads from your local filesystem
+instead of GitHub. So:</p>
+<p><strong>To iterate on a rule file</strong>
+(e.g. <code>cp-angular/GATES.md</code>):</p>
+<ol type="1">
+<li>Edit the file in your local repo’s
+<code>knowledge/cp-angular/</code> folder</li>
+<li>Run <code>npm run generate:pdk</code> to recompute version.json
+(only needed if the change affects auto-generated files; pure rule edits
+don’t)</li>
+<li>In Claude Code, send any message in a session whose plugin install
+is older than your edit – the SessionStart hook will see the hash
+mismatch and Claude will offer to update</li>
+<li>Or run <code>update_knowledge</code> directly in Claude Code by
+typing <code>/</code> and selecting it</li>
+</ol>
+<p><strong>To iterate on a tool’s code:</strong></p>
+<ol type="1">
+<li>Edit the source under <code>src/</code></li>
+<li><code>npm run build</code></li>
+<li>Restart the dev server (Ctrl-C the running <code>npm run dev</code>,
+re-run it)</li>
+<li>Restart Claude Code so it gets the new tool definitions</li>
+</ol>
+<p><strong>To debug what the SessionStart hook is doing:</strong></p>
+<div class="sourceCode" id="cb19"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tail</span> <span class="at">-f</span> ~/.crime-frontend-developer-mcp/hook.log</span></code></pre></div>
+<p>Each session start logs an entry: which version it found locally,
+which version the server reports, whether the flag was set.</p>
+<h2 id="troubleshooting">9. Troubleshooting</h2>
+<h3
+id="npm-run-dev-errors-with-cannot-find-module-crime-mcp-register"><code>npm run dev</code>
+errors with “Cannot find module ‘crime-mcp-register’”</h3>
+<p><code>npm install</code> did not place the register where Node could
+find it.</p>
+<p>If you used the <strong>bundled tarball</strong> (default), check
+that the tarball file actually exists at the path the plugin’s
+<code>package.json</code> points at, and that <code>npm install</code>
+completed without errors:</p>
+<div class="sourceCode" id="cb20"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> node_modules/crime-mcp-register     <span class="co"># should exist</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> package.json <span class="kw">|</span> <span class="fu">grep</span> crime-mcp-register   <span class="co"># see what dependency form is in use</span></span></code></pre></div>
+<p>If the dependency line points at a tarball path that doesn’t exist,
+either the bundled tarball wasn’t shipped with your copy of the plugin,
+or the path drifted. Re-run <code>npm install</code> from a fresh clone,
+or fall back to the build-from-source path in section 2.</p>
+<p>If you used the <strong>build-from-source</strong> path with sibling
+directories, both repos must be cloned side-by-side:</p>
+<div class="sourceCode" id="cb21"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="op">&lt;</span>crime-mcp-register<span class="op">&gt;</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> dist/index.js                       <span class="co"># confirm it built</span></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="op">&lt;</span>crime-frontend-developer-mcp<span class="op">&gt;</span></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> node_modules/crime-mcp-register     <span class="co"># should be a symlink to ../crime-mcp-register</span></span></code></pre></div>
+<p>If <code>node_modules/crime-mcp-register</code> doesn’t exist, run
+<code>npm install</code> in the plugin again.</p>
+<h3
+id="npm-run-generatepdk-errors-with-github-authentication-required"><code>npm run generate:pdk</code>
+errors with “GitHub authentication required”</h3>
+<p><code>gh</code> is not authenticated. Run:</p>
+<div class="sourceCode" id="cb22"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> auth status</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> auth login                       <span class="co"># if status is &quot;not logged in&quot;</span></span></code></pre></div>
+<h3
+id="npm-run-generatepdk-runs-but-errors-on-a-specific-pdk-component"><code>npm run generate:pdk</code>
+runs but errors on a specific PDK component</h3>
+<p>The AST extractor encountered a PDK pattern it doesn’t yet handle.
+This is rare but real – new Angular features (e.g. an as-yet-unseen
+input form) can produce extractor failures. Open an issue with the
+component name and the file path. Workaround: skip that file by editing
+<code>src/angular/detect.ts</code> temporarily.</p>
+<h3
+id="claude-code-doesnt-see-the-server-after-i-add-it-to-the-config">Claude
+Code doesn’t see the server after I add it to the config</h3>
+<ul>
+<li><strong>Restart Claude Code completely.</strong> Closing the window
+isn’t enough on some platforms; the background process needs to
+terminate. On macOS, Cmd+Q. On Windows, exit from the system tray.</li>
+<li><strong>Verify the URL.</strong>
+<code>http://localhost:3000/sse</code> must exactly match the address
+the server logged. If your dev server logged
+<code>http://127.0.0.1:3000/sse</code>, use that instead – some Claude
+Code builds are strict.</li>
+<li><strong>Check the server is actually running.</strong>
+<code>curl   http://localhost:3000/health</code> should return
+JSON.</li>
+</ul>
+<h3
+id="claude-code-connects-but-doesnt-run-setup_workspace-on-first-message">Claude
+Code connects but doesn’t run setup_workspace on first message</h3>
+<ul>
+<li>Open <code>~/.claude/log/&lt;latest&gt;.log</code> (path varies by
+Claude Code build) and search for
+<code>crime-frontend-developer-mcp</code>. If you see initialization but
+no tool list, the server registration is reaching Claude Code but the
+tool surface isn’t.</li>
+<li>Run <code>curl http://localhost:3000/health</code> and confirm
+<code>sessions</code> goes up by 1 when Claude Code is connected. If
+not, the SSE connection is failing.</li>
+<li>Check the dev server’s terminal output – you should see SSE
+connection messages when Claude Code connects.</li>
+</ul>
+<h3
+id="setup_workspace-runs-but-doesnt-write-files-i-expect"><code>setup_workspace</code>
+runs but doesn’t write files I expect</h3>
+<p>Run the diagnostic prompt:</p>
+<pre><code>Read ~/.crime-frontend-developer-mcp/installed.json and tell me what&#39;s there. Then list the files under ~/.claude/agents/, ~/.claude/commands/, ~/.claude/hooks/, and ~/crime-frontend-claude/.</code></pre>
+<p>What’s missing is your evidence. The most common cause is a
+permissions issue on the home directory – if
+<code>~/.claude/agents/</code> isn’t writable, files won’t land. The
+tool returns <code>success: false</code> in that case with errors in the
+result.</p>
+<h3 id="the-sessionstart-hook-log-shows-version-fetch-failed">The
+SessionStart hook log shows “version fetch failed”</h3>
+<p>The hook is trying to reach the dev server but can’t.</p>
+<ul>
+<li>Confirm the server is running on port 3000</li>
+<li>Confirm <code>localhost:3000</code> is reachable from your shell:
+<code>curl http://localhost:3000/version</code></li>
+<li>On Windows, the hook script’s <code>$VersionUrl</code> is set at
+install time to <code>http://localhost:3000/version</code>. If you’ve
+changed ports for your dev server, re-run <code>setup_workspace</code>
+so the hook script gets re-written with the new URL.</li>
+</ul>
+<h3
+id="witness-register-exercise-produces-app--prefix-instead-of-projects-prefix">Witness
+register exercise produces “app-” prefix instead of project’s
+prefix</h3>
+<ul>
+<li>Open your project’s <code>angular.json</code> and find the
+<code>prefix</code> field on the relevant project entry. That’s the
+value the plugin should use.</li>
+<li>If Claude generated <code>app-</code> prefixes anyway, the GATES.md
+rule about selector prefix didn’t apply. This shouldn’t happen with
+current knowledge files – if it does, check that
+<code>~/crime-frontend-claude/cp-angular/GATES.md</code> exists and has
+been updated by your most recent <code>setup_workspace</code> or
+<code>update_knowledge</code>.</li>
+</ul>
+<h3 id="witness-register-exercise-dispatches-no-subagents">Witness
+register exercise dispatches no subagents</h3>
+<p>The cp-form-builder agent should fire when the search panel contains
+<code>&lt;form pdk-form&gt;</code>. If it doesn’t:</p>
+<ul>
+<li>Confirm <code>~/.claude/agents/cp-form-builder.md</code> exists</li>
+<li>Confirm <code>~/.claude/commands/new-form.md</code> exists<br />
+</li>
+<li>Confirm <code>~/CLAUDE.md</code> has the merged
+crime-frontend-developer-mcp section between the markers (look for
+<code>&lt;!-- crime-frontend-developer-mcp:start --&gt;</code>)</li>
+</ul>
+<p>If any of those are missing, run <code>setup_workspace</code> again –
+it overwrites them.</p>
+<h3 id="anything-else">Anything else</h3>
+<p>Open an issue or ask the maintainer. Document what you ran, what you
+expected, and what happened. The plugin is in active development and
+your specific failure mode might be one we haven’t seen yet.</p>
+</body>
+</html>
