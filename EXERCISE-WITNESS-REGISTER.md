@@ -296,6 +296,26 @@ review is complete, BEFORE you tell me you're done.
 
 Read the produced reports. The headline things to look for:
 
+- **Claude should have called `gate_intake` BEFORE writing any code.**
+  Look for it in Claude's tool-call sequence -- it should appear once
+  per Gate 1 sub-task (a witness register feature has at least one
+  container intake; if forms are extracted as their own components,
+  each gets its own presentation intake). If `gate_intake` is absent
+  from the tool-call sequence, the gate flow was skipped and the
+  classification is unconfirmed -- expect downstream issues.
+- **You should have seen either an interactive form or a Markdown
+  intake.** On CLI Claude Code 2.1.76+ a real form renders;
+  Claude Code's interface shows checkboxes, dropdowns, and text
+  inputs. On VS Code's MCP extension (which auto-declines
+  elicitation at the time of writing), Claude shows a structured
+  Markdown form in the chat and waits for your reply. Either is
+  correct; neither happening is wrong.
+- **The introspection step should have run before `gate_intake`.**
+  Claude's tool-call sequence should show reads of `package.json`
+  and `angular.json` plus globs of `**/*.store.ts` patterns and
+  route files BEFORE the first `gate_intake` call. If it didn't,
+  the form's defaults won't be helpful (`storeCandidatePaths` will
+  be empty even when stores exist) and you'll have to type more.
 - **Section 5 should name the selector prefix and its source.** It
   should be your `angular.json`'s `prefix` value (almost certainly
   not `app-`). If Claude says it used `app-` because it couldn't find

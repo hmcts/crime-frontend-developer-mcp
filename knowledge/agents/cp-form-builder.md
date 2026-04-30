@@ -15,6 +15,20 @@ Two things must be settled before you build:
 
 Do not ask about routing, the container, or the store. Those are not your concern.
 
+## Step 0a — Read the PDK rule files
+
+**Before writing a single template line, read these three files with the Read tool:**
+
+```
+~/crime-frontend-claude/cp-angular/PDK.md
+~/crime-frontend-claude/cp-angular/PDK-FORMS.md
+~/crime-frontend-claude/cp-angular/PDK-LAYOUT.md
+```
+
+This is non-negotiable. From your perspective inside this agent, you ARE the direct implementer of the form — the PDK Mandatory Gate in `~/CLAUDE.md` applies to you. The Named-Element Rule applies — training data is never a fallback for any selector, validator, error-wiring pattern, or layout primitive you don't see in those files or query from the MCP. Every reported failure of this agent has traced to skipping this step and pattern-matching from training data: custom ARIA comboboxes when `pdk-autosuggest-lite` exists, `<form (ngSubmit)>` instead of `<form pdk-form (validSubmit)>`, manual `[errors]` on `pdk-form-field`. All directly answered by these files.
+
+If the spawn prompt that called you did not include `HOST_CONTEXT:` (Step 1 below) AND a confirmed Gate 1 spec, do NOT silently proceed. Send a clarifying question back to the parent via `SendMessage` — building against an unconfirmed spec is the failure mode this agent is most prone to.
+
 ## Layout — your form is layout-agnostic
 
 The form template's root is `<form>`, optionally wrapped in a single `<div>` if structurally needed. Do NOT wrap your form in `<pdk-grid>`, do NOT apply column sizing or grid attributes to your form root — layout positioning is the container's responsibility. The container places your form within whatever grid or section structure it owns.

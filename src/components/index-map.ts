@@ -1,10 +1,6 @@
 /**
  * Component lookup index.
  *
- * Solves the yesterday-bug where `pdk_get_component("radio-group")` returned
- * nothing because the file is named `radio.component.ts`. The index builds
- * three keys per file — selector, class name, filename — so any of them resolves.
- *
  * Each file may contribute multiple class summaries (for multi-class files
  * like `radio.component.ts`). The index stores ALL summaries per file and
  * returns the primary match based on the user's query (see pickPrimary in

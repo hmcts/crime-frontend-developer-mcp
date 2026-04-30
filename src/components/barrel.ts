@@ -17,14 +17,6 @@
  *      When both a const-array membership and a direct re-export exist for the
  *      same class, we report the const-array route because that's the idiomatic
  *      consumer pattern.
- *
- * Why this was rewritten:
- *   Yesterday's regex-only barrel parser missed `export * from './foo.component'`
- *   entirely. `PdkErrorSummaryComponent` is re-exported via `export *`, so it
- *   came back `not-exported` even though it's publicly available. Claude spotted
- *   the inconsistency and escalated via `pdk_get_exports`, resolving it — but
- *   that's one extra round-trip we shouldn't need.
- *
  *   This version uses the TypeScript AST for import/export statements (which
  *   are structurally simple) and resolves `export *` by reading the target
  *   file and walking ITS exports. One level of wildcard resolution is enough

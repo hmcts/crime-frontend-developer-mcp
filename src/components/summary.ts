@@ -4,16 +4,6 @@
  * Uses the TypeScript compiler API directly (not ts-morph) to walk the source
  * AST of a PDK component/directive/pipe file and extract a structured summary.
  *
- * Why AST and not regex:
- *   Yesterday's regex extractor had two latent failures that the first real-world
- *   test surfaced: (1) inputs inherited from a base class were invisible,
- *   because the regex only walked the primary class body; (2) object-literal
- *   types truncated at embedded semicolons unless we added bespoke brace
- *   tracking. Both are free with an AST walk. More importantly, every *future*
- *   unusual pattern — getter/setter inputs, HostBindings, mixins, union types
- *   with nested generics, renamed imports — gets extracted correctly without
- *   having to hand-roll more regex.
- *
  * Why the raw compiler API and not ts-morph:
  *   ts-morph is a convenience wrapper around the same API. In environments
  *   where the compiler is already a dep (it is, for tsc), we avoid an extra

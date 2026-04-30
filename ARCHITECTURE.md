@@ -114,6 +114,12 @@ crime-frontend-developer-mcp/
 |   |   +-- pdk-tools.ts          14 tools: list/get/diff/search/feature_context/docs/app
 |   |   +-- setup-workspace.ts    Seed dev's machine on first connection
 |   |   +-- update-knowledge.ts   Refresh dev's machine when PDK source has moved
+|   |   +-- gate-intake.ts        Gate 1 structured intake -- elicits answers via the MCP
+|   |   |                         elicitation protocol with Markdown fallback for clients
+|   |   |                         that don't render the form. Single tool with discriminating
+|   |   |                         taskType arg covering all six Gate 1 sub-types.
+|   |   +-- _test-elicitation.ts  Diagnostic tool exercising the elicitOrFallback round-trip.
+|   |   |                         Underscore-prefixed for opt-in surface; safe to remove later.
 |   +-- prompts/
 |   |   +-- setup-pdk.ts          Slash-command prompts (setup, update_knowledge)
 |   +-- setup/
@@ -152,11 +158,12 @@ crime-frontend-developer-mcp/
 +-- GENERATOR.md                  DevOps notes for the generate-pdk-md script
 ```
 
-Total source: ~6,000 lines TypeScript across 17 files. The two heaviest
+Total source: ~6,400 lines TypeScript across 19 files. The two heaviest
 files are the AST extractors (`summary.ts` at 1,351 lines,
-`generate-pdk-md.ts` at 866). Everything else stays under 500 lines per
+`generate-pdk-md.ts` at 866). Everything else stays under 700 lines per
 file deliberately -- truncation risk in MCP responses goes up sharply
-above ~400 lines.
+above ~400 lines for INSTRUCTIONS-field content; tool descriptions and
+tool source files have more headroom but the discipline holds.
 
 ## 4. The AST extraction pipeline
 
@@ -350,19 +357,55 @@ second source.
 
 ## 5. The tool surface
 
-Sixteen tools total. Two manage the plugin lifecycle; fourteen are PDK
-queries.
+Eighteen tools total. Two manage the plugin lifecycle; one captures
+Gate 1 specs from the developer; one is an elicitation diagnostic;
+fourteen are PDK queries.
 
 ### Lifecycle tools
 
 | Tool                | Purpose                                                                |
 |---------------------|------------------------------------------------------------------------|
 | `setup_workspace`   | First-time install: writes ~24 files, registers SessionStart hook      |
-| `update_knowledge`  | Refresh: writes refreshed files, clears the update flag                |
+| `update_knowledge`  | Refresh: writes refreshed files (incl. updated hook scripts), clears the update flag |
 
 Both tools accept `hasNgrxStore` and `hasNgrxSignals` as `"true"`/`"false"`
 strings -- driving conditional fetch of `NGRX-STORE.md` and
 `SIGNAL-STORE.md`. Claude reads `package.json` before calling either.
+
+### Gate 1 intake tools
+
+| Tool                  | Purpose                                                              |
+|-----------------------|----------------------------------------------------------------------|
+| `gate_intake`         | Captures Gate 1 specs for any task type via elicitation + Markdown fallback |
+| `_test_elicitation`   | Diagnostic that exercises the elicitOrFallback round-trip            |
+
+`gate_intake` is the entry point for all creation tasks. Claude is
+instructed in `GATES.md` to:
+
+1. Declare the task type (one of: container, presentation, service,
+   guard, store, signal-store-feature)
+2. Run project introspection (read `package.json`, read `angular.json`,
+   glob common store and route file patterns)
+3. Call `gate_intake` with `taskType` plus the introspection results
+
+The tool then either elicits answers via the MCP elicitation protocol
+(Claude Code 2.1.76+ rendering an interactive form) or returns a
+Markdown intake form Claude shows the developer. On the fallback path,
+Claude parses the developer's reply and re-calls `gate_intake` with
+`submittedAnswers` populated for schema validation. Either path
+returns `{ source, taskType, confirmedAnswers }` -- the same Gate 1
+spec regardless of how it was captured.
+
+The internal switch on `taskType` keeps the elicit-or-fallback
+boilerplate in one place. Each task type's schema, defaults, and
+Markdown fallback live in a `specFor(taskType, introspection)` helper
+that builds them lazily based on detected packages and candidate paths.
+
+`_test_elicitation` is provided so a developer can verify their client
+environment renders elicitation correctly. It exercises every primitive
+schema type (boolean, enum string, multi-select array, plain string,
+integer with min/max) and reports back `meta.path` (`'elicitation' |
+'fallback'`), the action that came back, and any error captured.
 
 ### PDK query tools
 
@@ -695,6 +738,169 @@ read by Claude at request time).
 The ask-first behaviour is safer: the developer chooses when to
 take the restart. Defer is always an option. The flag stays set
 until they explicitly confirm.
+
+## 7b. The gate_intake lifecycle
+
+What happens when a developer asks Claude to create something:
+
+```
++-------------------+
+| Developer prompt: |
+| "build me a       |
+|  defendant        |
+|  details form"    |
++--------+----------+
+         |
+         | 1. Claude reads ~/CLAUDE.md (already in context)
+         |    -- sees the gate-first rule and the routing table
+         v
++-------------------+
+| Claude reads      |
+| GATES.md          |  -- in full, before any file write or tool call
++--------+----------+
+         |
+         | 2. Step 1.1: declare task type
+         |    -> "I'm treating this as a container creation task"
+         |
+         | 3. Step 1.2: confirm via detection rules
+         |    -> "form" + "feature" -> container creation
+         v
++-------------------+
+| Step 1.3:         |
+| project           |  Read package.json (ngrx flags)
+| introspection     |  Read angular.json (selector prefix)
+|                   |  Glob **/*.store.ts, **/*-store.ts,
+|                   |    **/*signal-store*.ts (store candidates)
+|                   |  Glob **/*.routes.ts, **/*-routes.ts,
+|                   |    app.routes.ts (route files)
++--------+----------+
+         |
+         | 4. Step 1.4: call gate_intake
+         v
++-------------------+
+| gate_intake({     |
+|   taskType:       |
+|     'container',  |
+|   hasNgrxStore,   |
+|   hasNgrxSignals, |
+|   selectorPrefix, |
+|   storeCandidate  |
+|     Paths,        |
+|   detectedRoute   |
+|     Files         |
+| })                |
++--------+----------+
+         |
+         | 5. Tool dispatches on taskType, builds spec:
+         |    schema (with detected paths as defaults),
+         |    defaults function, markdownIntake template
+         |
+         | 6. elicitOrFallback(message, schema, defaults)
+         |
+         |  +--- Path A: client supports + accepts ---+
+         |  |    return {                              |
+         |  |      source: 'elicitation',              |
+         |  |      taskType,                           |
+         |  |      confirmedAnswers: <user input>      |
+         |  |    }                                     |
+         |  +-----------------------------------------+
+         |
+         |  +--- Path B: client doesn't render -------+
+         |  |   (VS Code MCP extension auto-declines, |
+         |  |    or Claude Code older than 2.1.76)    |
+         |  |    return {                              |
+         |  |      source: 'fallback',                 |
+         |  |      taskType,                           |
+         |  |      markdownIntake: <rendered form>,    |
+         |  |      schema, defaults, action, error,    |
+         |  |      instruction: <how to re-call>       |
+         |  |    }                                     |
+         |  |                                          |
+         |  | Claude shows markdownIntake to user.    |
+         |  | User replies with answers in chat.       |
+         |  | Claude parses, calls gate_intake AGAIN  |
+         |  | with submittedAnswers populated.         |
+         |  |                                          |
+         |  | Tool validates required fields, returns: |
+         |  |    {                                     |
+         |  |      source: 'submitted',                |
+         |  |      taskType,                           |
+         |  |      confirmedAnswers                    |
+         |  |    }                                     |
+         |  +-----------------------------------------+
+         v
++-------------------+
+| Step 1.5:         |
+| Claude restates   |
+| the spec briefly  |
+| ("Building X with |
+| Y, Z...")         |
++--------+----------+
+         |
+         | 7. Gate 1 closing routing re-check
+         | 8. Gate 2 -- Claude reads PDK files for the components
+         |    it writes directly; the agent (cp-form-builder, etc.)
+         |    reads PDK files for the components IT writes
+         | 9. Gate 3 -- implementation
+         v
++-------------------+
+| Container shell + |
+| store on main     |
+| thread.           |
+| Form delegated to |
+| cp-form-builder.  |
++-------------------+
+```
+
+### Why two-mode (elicit OR submit)
+
+Schema validation runs in the tool, not in Claude. On the fallback
+path Claude parses the user's freeform reply into a structured object;
+that object then has to be validated against the same schema the
+elicitation form would have enforced client-side. Without the second
+call, drift sneaks in -- Claude could mistype an enum value, omit a
+required field, or pass a string where the schema expects a boolean.
+The two-mode design closes that gap: the tool is always the validator.
+
+### Why one tool with `taskType`, not six tools per sub-gate
+
+The elicit-or-fallback boilerplate is identical across the six Gate 1
+sub-types. Six tools would be six copies of the same wrapper code,
+drifting over time as each evolved. One tool with a `taskType` switch
+keeps the pattern in one place; the schemas, defaults, and Markdown
+templates are data per task type, not duplicated logic.
+
+### Store-candidate semantics
+
+The `storeCandidatePaths` argument from project introspection is a
+**hint**, not a classification. The glob picks up `*.store.ts`,
+`*-store.ts`, and `*signal-store*.ts` patterns -- but a glob hit
+doesn't prove a file is a Signal Store. A file matching `*.store.ts`
+could be an NgRx classic Store reducer, a Signal Store, a feature, a
+service, or unrelated. The tool surfaces the candidates in the form's
+`existingStorePath` description as "CANDIDATE FILES (may include
+non-stores -- verify)" without asserting their type. If the user picks
+one, Claude reads it just-in-time before Gate 2 to confirm what it
+actually is.
+
+### Falling back without distinguishing "decline" from "auto-decline"
+
+`elicitOrFallback` (in `crime-mcp-register`) treats every non-accept
+outcome -- decline, cancel, SDK throw, capability missing, timeout --
+identically: use the fallback supplier. Whether the user actively
+declined or the surface auto-declined doesn't change the right action,
+which is "ask the user via a different channel." This avoids
+maintaining a list of "broken" clients (which would go stale) and
+self-heals when clients fix their elicitation rendering.
+
+### Timeout behaviour
+
+The default `elicitOrFallback` timeout is 5 minutes (300_000 ms).
+Configured via the consumer's `ElicitOrFallbackOptions.timeout`. The
+SDK's underlying default is 60 seconds, which is too short for a
+ten-field form including free-text "anything else?" -- so the consumer
+overrides. On timeout, the SDK throws; `elicitOrFallback` catches and
+takes the fallback path.
 
 ## 8. The SessionStart hook on the dev machine
 
@@ -1343,51 +1549,99 @@ session is established, knowledge is current.
 ```
 1. Claude reads ~/CLAUDE.md (already in context from session start)
    -- sees the marker-bounded "crime-frontend-developer-mcp" section
-   -- sees the rule: routes to cp-form-builder when <form pdk-form>
-      is the structural shape
+   -- sees the gate-first rule: any creation task must pass through
+      GATES.md before any other file read or tool call
 
 2. Claude reads ~/crime-frontend-claude/cp-angular/GATES.md
-   -- confirms cp-form-builder is the right routing for the request
+   -- in full, before any tool call
+   -- declares "container creation" task type (Step 1.1 -- a search
+      panel is a container with a form presentation component)
 
-3. Claude calls pdk_list_components on the MCP server
-   3a. SSE message arrives at server with sessionId
-   3b. handler runs inside runWithSession(authSession, ...)
-   3c. Octokit instance is created with the developer's GitHub
+3. Claude runs project introspection (Step 1.3) -- in parallel:
+   3a. Read package.json -- detects @ngrx/store and @ngrx/signals flags
+   3b. Read angular.json -- captures the projects.<name>.prefix value
+   3c. Glob **/*.store.ts, **/*-store.ts, **/*signal-store*.ts
+       -- store candidate files (NOT classified -- hints only)
+   3d. Glob **/*.routes.ts, **/*-routes.ts, app.routes.ts
+       -- existing route files
+
+4. Claude calls gate_intake (Step 1.4) with the introspection results
+   4a. Tool dispatches on taskType='container', builds the schema
+       with detected paths as defaults
+   4b. Tool calls elicitOrFallback with timeout=300_000 ms
+
+   Branch A (CLI Claude Code 2.1.76+):
+   4c-A. SDK sends elicitation/create to the client
+   4d-A. Client renders an interactive form (checkboxes, dropdowns,
+         multi-select, text inputs)
+   4e-A. Developer fills, submits
+   4f-A. Tool returns { source: 'elicitation', confirmedAnswers }
+
+   Branch B (VS Code MCP extension or older Claude Code):
+   4c-B. SDK sends elicitation/create to the client
+   4d-B. Client auto-declines (advertises support but doesn't render)
+   4e-B. elicitOrFallback returns from the catch path
+   4f-B. Tool returns { source: 'fallback', markdownIntake, schema, defaults }
+   4g-B. Claude shows markdownIntake to developer verbatim
+   4h-B. Developer replies in chat with their answers
+   4i-B. Claude parses the reply into a JSON object matching the schema
+   4j-B. Claude calls gate_intake AGAIN with submittedAnswers populated
+   4k-B. Tool validates required fields, returns { source: 'submitted', confirmedAnswers }
+
+5. Claude restates the spec briefly to the developer (Step 1.5)
+   -- "Building a search container with external template, new Signal
+      Store at <path>, route at <path>, form delegated to cp-form-builder"
+
+6. Gate 1 closing routing re-check -- confirms cp-form-builder is the
+   right agent for the form portion; container/store/route stay on
+   main thread
+
+7. Gate 2 -- Claude reads PDK files for the components it writes
+   directly: ~/crime-frontend-claude/cp-angular/PDK.md, PDK-LAYOUT.md,
+   SIGNAL-STORE.md, ARCHITECTURE.md (parallel, all on disk)
+
+8. Claude calls pdk_list_components on the MCP server
+   8a. SSE message arrives at server with sessionId
+   8b. handler runs inside runWithSession(authSession, ...) -> octokit
+       wrapped in runWithServer for elicitation access
+   8c. Octokit instance is created with the developer's GitHub
        access token from the session
-   3d. Tree cache miss on first call -- one git/getTree call -- ~3.5s
-   3e. Returns 80+ components
+   8d. Tree cache miss on first call -- one git/getTree call -- ~3.5s
+   8e. Returns 80+ components
 
-4. Claude calls pdk_search('autosuggest')
-   4a. Same wrapper, warm path
-   4b. listFiles uses cached tree
-   4c. Returns: pdk-autosuggest, pdk-autosuggest-lite
+9. Claude calls pdk_search('autosuggest')
+   9a. Same wrapper, warm path
+   9b. listFiles uses cached tree
+   9c. Returns: pdk-autosuggest, pdk-autosuggest-lite
 
-5. Claude calls pdk_feature_context with 15 components
-   (autosuggest-lite, select, button, button-group, form, form-field,
-    error-summary, grid, back-link, summary-list, text-input,
-    typography, table, tag, link)
-   5a. Single MCP round-trip; bulk fetch through the resolver
-   5b. ~3-5s warm
+10. Claude calls pdk_feature_context with 15 components
+    (autosuggest-lite, select, button, button-group, form, form-field,
+     error-summary, grid, back-link, summary-list, text-input,
+     typography, table, tag, link)
+    10a. Single MCP round-trip; bulk fetch through the resolver
+    10b. ~3-5s warm
 
-6. Claude (still on the main thread) reads
-   ~/crime-frontend-claude/cp-angular/SIGNAL-STORE.md and
-   .../ARCHITECTURE.md (parallel, both already on disk)
+11. Claude dispatches cp-form-builder via Task tool with HOST_CONTEXT
+    populated from the confirmed Gate 1 spec
+    11a. Subagent reads PDK.md, PDK-FORMS.md, PDK-LAYOUT.md (Step 0a in
+         cp-form-builder.md) for the form component IT writes
+    11b. Subagent makes ~5 MCP calls of its own (validators, types,
+         form-field-control v1/v2 distinction)
+    11c. Subagent produces the form component file content
 
-7. Claude dispatches cp-form-builder via Task tool
-   7a. Subagent reads (in its own context) the produced summaries
-       and files referenced for forms
-   7b. Subagent makes ~5 MCP calls of its own (validators, types,
-       form-field-control v1/v2 distinction)
-   7c. Subagent produces the form component file content
+12. Claude writes files to disk via Write tool calls
+    -- container, store, route registration on main thread
+    -- form presentation from the subagent's output
 
-8. Claude writes files to disk via Write tool calls
-
-9. Claude completes the task
+13. Claude completes the task
 ```
 
-Total tool calls in a typical real run: ~25--35 main-thread calls,
-~5 subagent calls, ~10 file Reads/Writes. Total wall-clock time on
-real witness-register-shaped tasks: 60--90 seconds end-to-end.
+Total tool calls in a typical real run: ~30--40 main-thread calls
+(adding gate_intake's two calls and the introspection reads to the
+previous baseline), ~5 subagent calls, ~10 file Reads/Writes. Total
+wall-clock time on real witness-register-shaped tasks: 60--90 seconds
+end-to-end on CLI; +30--60 seconds on the fallback path because of
+the conversational round-trip for answers.
 
 ## Appendix B -- File interactions across the system
 

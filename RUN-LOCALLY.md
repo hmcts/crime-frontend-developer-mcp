@@ -433,6 +433,59 @@ After the restart, the workspace is installed and Claude has access to
 GATES.md, the agents, the commands, the PDK rules. You're ready to run
 the exercise (section 7).
 
+### What to expect on the first creation prompt
+
+When you ask Claude to build something (a form, a container, a
+service, etc.), Claude will not start writing code immediately. It
+runs through the gate flow first:
+
+1. **Reads `~/crime-frontend-claude/cp-angular/GATES.md` in full.**
+   This is the rule that fires before any tool call on creation tasks.
+2. **Declares a task type** -- "container creation," "service creation,"
+   etc. -- and confirms it via the detection rules in GATES.md.
+3. **Runs project introspection** -- reads your `package.json` for
+   ngrx flags, reads `angular.json` for the selector prefix, globs
+   `**/*.store.ts` and route file patterns. This happens before
+   asking you anything; the goal is for Claude to know what's
+   already in your project so you don't have to repeat yourself.
+4. **Calls `gate_intake`** with the task type plus the introspection
+   results. What you see next depends on your client:
+
+    - **CLI Claude Code 2.1.76+**: an interactive form renders --
+      checkboxes for booleans, dropdowns for enum strings,
+      multi-select for array-of-enum, text inputs for free-text.
+      Detected paths and conventions are pre-filled as defaults. You
+      fill the form, submit, and Claude proceeds to Gate 2.
+    - **VS Code MCP extension** (and Claude Code older than 2.1.76):
+      no form is rendered -- the extension currently auto-declines
+      elicitation. The tool falls back to a structured Markdown intake
+      that Claude shows you in chat. You reply with your answers in
+      one message; Claude parses them and re-calls `gate_intake` with
+      the answers as a JSON string for schema validation. Same
+      Gate 1 spec produced either way.
+
+5. **Claude restates the spec briefly** ("Building a container with
+   external template, new Signal Store at `<path>`, route at `<path>`")
+   so any misclassification is visible before code is written.
+6. **Gate 2** -- Claude reads the PDK rule files for the components
+   it will write directly; the agent (`cp-form-builder`, etc.) reads
+   the PDK rule files for the components it will write.
+7. **Gate 3** -- implementation.
+
+If you're testing against a project where the form isn't rendering
+correctly, you can verify your client environment is fine by running
+the diagnostic tool directly:
+
+> *"Please call `_test_elicitation` with no arguments. Tell me what's
+> in `meta.path`, `meta.action`, and the `values` returned. Confirm
+> whether you saw an interactive form."*
+
+On CLI you should see `meta.path: "elicitation"`, the form rendered
+visibly, and the values you entered come back. On VS Code you should
+see `meta.path: "fallback"`, no form, and the defaults come back. The
+tool has no side effects -- it's purely a probe of your client's
+elicitation capability.
+
 ## 7. Run the witness register exercise
 
 The repository ships an exercise prompt at

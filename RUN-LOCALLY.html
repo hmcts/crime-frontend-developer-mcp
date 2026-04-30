@@ -192,6 +192,8 @@
         color: #aaaaaa;
       }
     pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
     @media screen {
     pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
     }
@@ -209,6 +211,7 @@
     code span.dt { color: #902000; } /* DataType */
     code span.dv { color: #40a070; } /* DecVal */
     code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
     code span.fl { color: #40a070; } /* Float */
     code span.fu { color: #06287e; } /* Function */
     code span.im { color: #008000; font-weight: bold; } /* Import */
@@ -631,6 +634,66 @@ SessionStart hook, delete legacy throttle markers</li>
 <p>After the restart, the workspace is installed and Claude has access
 to GATES.md, the agents, the commands, the PDK rules. You’re ready to
 run the exercise (section 7).</p>
+<h3 id="what-to-expect-on-the-first-creation-prompt">What to expect on
+the first creation prompt</h3>
+<p>When you ask Claude to build something (a form, a container, a
+service, etc.), Claude will not start writing code immediately. It runs
+through the gate flow first:</p>
+<ol type="1">
+<li><p><strong>Reads
+<code>~/crime-frontend-claude/cp-angular/GATES.md</code> in
+full.</strong> This is the rule that fires before any tool call on
+creation tasks.</p></li>
+<li><p><strong>Declares a task type</strong> – “container creation,”
+“service creation,” etc. – and confirms it via the detection rules in
+GATES.md.</p></li>
+<li><p><strong>Runs project introspection</strong> – reads your
+<code>package.json</code> for ngrx flags, reads
+<code>angular.json</code> for the selector prefix, globs
+<code>**/*.store.ts</code> and route file patterns. This happens before
+asking you anything; the goal is for Claude to know what’s already in
+your project so you don’t have to repeat yourself.</p></li>
+<li><p><strong>Calls <code>gate_intake</code></strong> with the task
+type plus the introspection results. What you see next depends on your
+client:</p>
+<ul>
+<li><strong>CLI Claude Code 2.1.76+</strong>: an interactive form
+renders – checkboxes for booleans, dropdowns for enum strings,
+multi-select for array-of-enum, text inputs for free-text. Detected
+paths and conventions are pre-filled as defaults. You fill the form,
+submit, and Claude proceeds to Gate 2.</li>
+<li><strong>VS Code MCP extension</strong> (and Claude Code older than
+2.1.76): no form is rendered – the extension currently auto-declines
+elicitation. The tool falls back to a structured Markdown intake that
+Claude shows you in chat. You reply with your answers in one message;
+Claude parses them and re-calls <code>gate_intake</code> with the
+answers as a JSON string for schema validation. Same Gate 1 spec
+produced either way.</li>
+</ul></li>
+<li><p><strong>Claude restates the spec briefly</strong> (“Building a
+container with external template, new Signal Store at
+<code>&lt;path&gt;</code>, route at <code>&lt;path&gt;</code>”) so any
+misclassification is visible before code is written.</p></li>
+<li><p><strong>Gate 2</strong> – Claude reads the PDK rule files for the
+components it will write directly; the agent
+(<code>cp-form-builder</code>, etc.) reads the PDK rule files for the
+components it will write.</p></li>
+<li><p><strong>Gate 3</strong> – implementation.</p></li>
+</ol>
+<p>If you’re testing against a project where the form isn’t rendering
+correctly, you can verify your client environment is fine by running the
+diagnostic tool directly:</p>
+<blockquote>
+<p><em>“Please call <code>_test_elicitation</code> with no arguments.
+Tell me what’s in <code>meta.path</code>, <code>meta.action</code>, and
+the <code>values</code> returned. Confirm whether you saw an interactive
+form.”</em></p>
+</blockquote>
+<p>On CLI you should see <code>meta.path: "elicitation"</code>, the form
+rendered visibly, and the values you entered come back. On VS Code you
+should see <code>meta.path: "fallback"</code>, no form, and the defaults
+come back. The tool has no side effects – it’s purely a probe of your
+client’s elicitation capability.</p>
 <h2 id="run-the-witness-register-exercise">7. Run the witness register
 exercise</h2>
 <p>The repository ships an exercise prompt at <a

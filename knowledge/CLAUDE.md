@@ -17,6 +17,10 @@ Any creation task (component, container, service, pipe, guard, store, Signal Sto
 
 Read `GATES.md` every time you detect a creation task. No exceptions. The routing table below fires AFTER Gate 1 completes, not before.
 
+**A detailed spec does not bypass these questions.** A prompt that arrives with full requirements, fields, types, validators, and routing already specified does NOT permit skipping Gate 1. The questions exist precisely to surface what the spec leaves implicit (form vs filter classification, container shell, Signal Store vs Store choice). Skip them and you misclassify — every reported failure of this plugin has traced to this exact bypass.
+
+If session initialization (above) has not yet completed, do NOT start Gate 1 — finish init first, restart Claude Code, then resume.
+
 For component-creation tasks specifically, Gate 1's "Project prerequisites" step requires reading `angular.json` for the project's selector `prefix`. Use that prefix on every component selector — never assume `app-`. See `cp-angular/ARCHITECTURE.md` "Selector prefix" for full guidance.
 
 ---
@@ -58,18 +62,20 @@ If the request doesn't match any pattern (e.g. "explain what PdkGrid is", "fix t
 
 ---
 
-## PDK Mandatory Gate (for direct tasks only)
+## PDK Mandatory Gate (per-component, NOT per-task)
 
-**For any work involving UI, templates, HTML, or components where no subagent has been routed:**
+**For ANY UI/template/HTML/component code you write directly — even if other parts of the task are delegated to a subagent — read these three files before writing a single line of that code:**
 
 1. Check `package.json` for `@cpp/pdk`
-2. If present, read these three files with the Read tool before writing a single line:
+2. If present, read these three files with the Read tool:
 
 ```
 ~/crime-frontend-claude/cp-angular/PDK.md
 ~/crime-frontend-claude/cp-angular/PDK-FORMS.md
 ~/crime-frontend-claude/cp-angular/PDK-LAYOUT.md
 ```
+
+The exemption is **per-component, not per-task**. If the cp-form-builder agent is writing a form presentation component, the agent reads these files for that component. If the main thread is writing the container shell, the main thread reads these files for the container. Every component you touch directly counts — delegating one part of a task to an agent does NOT exempt the parts you keep.
 
 The per-component details are NOT in a shipped markdown file — call the MCP tool `pdk_get_component` or `pdk_feature_context` for the specific components the task needs. This is by design: structural data stays live, not truncated in a static file.
 
