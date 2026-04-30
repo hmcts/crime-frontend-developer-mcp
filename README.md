@@ -1,9 +1,9 @@
 # `@hmcts/crime-frontend-developer-mcp`
 
 > An MCP server that connects Claude Code to live HMCTS Crime Platform
-> Design Kit source. Sixteen tools, AST-driven extraction, OAuth-per-developer
-> authentication, automatic knowledge updates. Built on
-> `@hmcts/crime-mcp-register`.
+> Design Kit source. Eighteen tools, AST-driven extraction, OAuth-per-developer
+> authentication, automatic knowledge updates, structured Gate 1 intake.
+> Built on `@hmcts/crime-mcp-register`.
 
 [![status: beta](https://img.shields.io/badge/status-beta-yellow.svg)](#status)
 [![version: 0.1.0-beta.0](https://img.shields.io/badge/version-0.1.0--beta.0-blue.svg)](#)
@@ -129,7 +129,7 @@ and [ARCHITECTURE.md section 11](./ARCHITECTURE.md#11-the-oauth-security-model).
 
 ## What the plugin provides
 
-**16 MCP tools** for live PDK queries:
+**18 MCP tools** for live PDK queries and Gate 1 structured intake:
 
 - 5 component query tools (`pdk_list_components`, `pdk_get_component`,
   `pdk_get_components`, `pdk_get_template`, `pdk_get_exports`)
@@ -140,6 +140,12 @@ and [ARCHITECTURE.md section 11](./ARCHITECTURE.md#11-the-oauth-security-model).
 - 1 composite query (`pdk_feature_context` -- bulk fetch in one
   round-trip)
 - 2 lifecycle tools (`setup_workspace`, `update_knowledge`)
+- 1 structured intake tool (`gate_intake`) -- captures Gate 1 specs via
+  elicitation (interactive form on CLI Claude Code) with Markdown
+  fallback for clients that don't render the form (e.g. VS Code at
+  the time of writing)
+- 1 elicitation diagnostic (`_test_elicitation`) -- verifies your
+  client environment renders elicitation correctly
 
 **~24 files** seeded onto each developer's machine on first
 connection: rule files for cp-angular, 7 task-specific agents

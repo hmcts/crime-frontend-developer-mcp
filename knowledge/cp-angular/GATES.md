@@ -2,6 +2,30 @@
 
 **What this file decides:** the ORDER in which you work when a developer asks you to create code. Gates fire BEFORE you read any other file, call any tool, or spawn any agent. Read this file in full every time you detect a creation task.
 
+---
+
+## ⛔ How this file fails — read first
+
+Every reported failure of this plugin has traced to a single root cause: **Gate 1 was skipped because a detailed spec was treated as implicit permission to proceed.**
+
+The cascade, every time:
+
+```
+Detailed spec arrives
+  → Claude pattern-matches the routing table in CLAUDE.md
+  → Spawns the agent without running Gate 1
+  → Agent receives unconfirmed spec, no HOST_CONTEXT, no PDK reads
+  → Agent falls back to training data
+  → Form misclassified (search panel ≠ filter), wrong selectors,
+    wrong validators, wrong error wiring
+```
+
+**A detailed prompt is NOT implicit consent to skip questions.** The questions exist precisely to surface what the spec leaves implicit — form vs filter classification, container shell, Signal Store vs Store. Skip them and you misclassify.
+
+If you feel the urge to "just route this," that is the signal to return to Gate 1. The routing table is a Gate 2 action. The agent spawn is Gate 3 preparation. **Gate 1 always comes first.**
+
+---
+
 ## The three gates, in order
 
 ```
@@ -48,23 +72,59 @@ Use the developer's own words. Slash commands are explicit:
 
 When ambiguous, declare your best guess and wait for correction. Do not silently choose.
 
-### Step 1.3: Ask the questions for the declared task type
+### Step 1.3: Project introspection — gather what the user shouldn't have to repeat
 
-Each sub-gate below lists its questions. Ask them in order. Wait for explicit answers. A detailed prompt is NOT implicit consent to skip questions — but if `$ARGUMENTS` or the developer's prompt explicitly answers a question (for example "inline template, reactive form"), do not ask that question again. State which answers you took from the prompt.
+Before asking the user anything, gather what's already discoverable from the project. This is non-negotiable — every reported friction point about the gates ("I told you the same thing five times," "you didn't notice my existing store") traces to skipping this step.
+
+Run these reads/globs in parallel where possible:
+
+| Source | What to extract |
+|---|---|
+| `package.json` | Whether `@ngrx/store` and `@ngrx/signals` are in dependencies/devDependencies |
+| `angular.json` | The `prefix` value under `projects.<name>.prefix` (becomes the selector prefix) |
+| Glob `**/*.store.ts`, `**/*-store.ts`, `**/*signal-store*.ts` (excluding `node_modules`) | Store candidate paths -- files MATCHING common store-naming patterns. NOT classified -- a glob hit does not prove a file is a Signal Store; it could be an NgRx classic store, a Signal Store feature, a service, or unrelated. Pass them anyway as hints for the user. |
+| Glob `**/*.routes.ts`, `**/*-routes.ts`, `app.routes.ts` (excluding `node_modules`) | Route file paths |
+
+Capture the results. You will pass them to the `gate_intake` tool in Step 1.4 — they become pre-filled defaults and detected-options hints in the form the user fills.
+
+The store candidate paths in particular are HINTS, not classifications. The tool surfaces them as "candidate files for the user to pick from" without claiming to know what type they are. If the user picks one to use as an existing Signal Store, you may want to verify by reading just that file before Gate 2 to confirm it actually has `signalStore(...)`.
+
+### Step 1.4: Call `gate_intake` — the tool asks the user, you don't
+
+After Step 1.1's task-type declaration, Step 1.2's detection, and Step 1.3's introspection, call the `gate_intake` tool. Do NOT ask the gate questions yourself in chat — the tool does it.
+
+```
+gate_intake({
+  taskType: '<container | presentation | service | guard | store | signal-store-feature>',
+  hasNgrxStore: <true|false>,
+  hasNgrxSignals: <true|false>,
+  selectorPrefix: '<from angular.json>',
+  storeCandidatePaths: [<from glob>],
+  detectedRouteFiles: [<from glob>]
+})
+```
+
+The tool returns ONE of three shapes:
+
+- `{ source: 'elicitation', confirmedAnswers: {...} }` -- the user's client (CLI Claude Code) rendered an interactive form, the user filled it, here are the answers. Use them. Skip to Step 1.5.
+- `{ source: 'fallback', markdownIntake: '<rendered form>' }` -- the user's client (VS Code extension, or older Claude Code) didn't render the form. Show the `markdownIntake` to the user verbatim. Wait for their reply. Parse their reply into the structured shape. Call `gate_intake` AGAIN with `submittedAnswers: {...parsed...}`.
+- `{ source: 'submitted', confirmedAnswers: {...} }` -- you passed `submittedAnswers`, the tool validated them, here are the confirmed values. Use them. Skip to Step 1.5.
+
+The tool guarantees the answers are validated against its schema. Do NOT skip the second call when fallback fires -- the validation is what protects against the drift the post-mortem identified.
+
+A detailed prompt is NOT implicit consent to skip the tool. Even when the user's prompt seems to answer every question, run `gate_intake` -- the tool surfaces what the prompt left implicit (the questions exist for a reason; the introspection adds value the prompt can't).
+
+### Step 1.5: Take in the confirmed answers
+
+The tool's `confirmedAnswers` object IS the Gate 1 spec. Restate it briefly to the user in one line ("Building a container with external template, signal store at <path>, route at <path>") so any misclassification is visible. Then proceed to Gate 1's closing routing re-check (below) and Gate 2.
+
+If the user corrects something at Step 1.5, restart the relevant sub-gate -- call `gate_intake` again with the corrected task type or pass the user's correction as `submittedAnswers`.
 
 ---
 
-## Project prerequisites — fires before any component sub-gate
+## What each task type's intake covers
 
-If the task type involves creating any Angular component (container OR presentation component), do this BEFORE the sub-gate questions:
-
-**Read `angular.json`.** Capture the `prefix` value under `projects.<project-name>.prefix`. Use this prefix on the `selector` of every component you create. Never assume `app-` — the Angular CLI default is overridden in many real projects.
-
-The prefix combines with the feature name and component name, all kebab-cased: if `angular.json` reports `"prefix": "cpp"`, a witness-register search component becomes `cpp-witness-register-search`. See `ARCHITECTURE.md` "Selector prefix" for full guidance.
-
-This step is skipped for non-component tasks (Service creation, Guard creation, Pipe creation, etc.) — those don't have selectors.
-
----
+The questions below are what the `gate_intake` tool asks for each task type. They live here in GATES.md as the canonical reference — the tool's schema mirrors them. You do NOT ask these yourself; they are documentation of what the tool handles.
 
 ## Sub-gate: Container creation
 
@@ -157,9 +217,13 @@ If you find yourself about to start writing code without having checked the rout
 
 ## Gate 2 — PDK Mandatory Gate
 
-After Gate 1 completes (including the routing re-check above), route to the matching agent via `~/crime-frontend-claude/CLAUDE.md`'s routing table. The agent handles PDK lookups, MCP tool calls, and structural reads for its scope. **Do NOT read `PDK-FORMS.md` or `PDK-LAYOUT.md` yourself when delegating to an agent for the parts of the task it owns** — duplicate reads waste context.
+After Gate 1 completes (including the routing re-check above), every party writing UI/template/HTML/component code reads `PDK.md`, `PDK-FORMS.md`, and `PDK-LAYOUT.md` for the components THEY write.
 
-If no routing match applies (plain service, plain pipe, plain guard), skip Gate 2 and go directly to Gate 3.
+**The exemption is per-component, NOT per-task.** A "build a defendant details form" task delegates the form presentation to `cp-form-builder` AND keeps the container, store, and routing on the main thread. Both the agent (for the form) AND the main thread (for the container shell) must run Gate 2 for the work they own. Delegating one part of a task to an agent does NOT exempt the parts you keep.
+
+The agent reads the PDK files for the component it writes. The main thread reads the PDK files for the components it writes directly (container, any other presentation components extracted under Gate 1 Q4, anything the agent didn't claim). Re-reads from the SAME party for the SAME component would waste context, but separate components on separate parties do not waste anything — they each need the rules.
+
+If no routing match applies (plain service, plain pipe, plain guard with no template work), skip Gate 2 and go directly to Gate 3.
 
 ---
 
@@ -209,11 +273,3 @@ If any check fails, propose the fix and tell the developer what changed and why 
 ## Subagent lifecycle — critical
 
 When a subagent asks you a clarifying question, respond to that SAME subagent via `SendMessage`. **Never spawn a fresh agent to provide the answer.** A fresh agent starts blank — it has no spec, falls back to training data, and builds the wrong thing. See `cp-form-builder.md` for the detailed rule.
-
----
-
-## Why gates override routing — the lesson
-
-The routing rule in `CLAUDE.md` will say "when the user asks for a form, spawn `cp-form-builder`." That routing does NOT fire until Gate 1 completes. In testing, the failure pattern has been: Claude reads the routing rule, pattern-matches, spawns the agent, skips the gate. Every time it happens, the resulting component is wrong — either built against inferred answers that were never confirmed, or (worse) built against training-data priors with no spec at all.
-
-If you feel the urge to "just route this," that is the signal to return to Gate 1. The routing is a Gate 2 action. The agent spawn is Gate 3 preparation. Gate 1 comes first.

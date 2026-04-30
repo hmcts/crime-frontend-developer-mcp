@@ -299,18 +299,25 @@ export function buildSetupPayload(
 /**
  * Knowledge-only refresh payload -- used by /update-knowledge.
  * Re-seeds PDK markdown, cp-angular rules, agents, commands, CLAUDE.md section
- * and version state. Does NOT touch the hook script or settings.json registration.
+ * and version state. Hook scripts ARE included so fixes/changes to the
+ * hook propagate to existing developers via update_knowledge -- the hook is
+ * regenerated from the template, so re-shipping it is idempotent and safe.
+ * Does NOT touch the settings.json registration (hook entry stays as set
+ * at first install).
  */
 export function buildUpdatePayload(
   knowledge: PdkKnowledge,
   cpAngular: CpAngularKnowledge,
   extras: AgentsAndCommands,
+  hooks: HookScripts,
 ): Omit<SetupPayload, 'settingsUpdate'> {
   const files: FileWrite[] = [
     ...pdkKnowledgeWrites(knowledge),
     ...cpAngularKnowledgeWrites(cpAngular),
     ...namedFileWrites(AGENTS_DIR, extras.agents, 'agent'),
     ...namedFileWrites(COMMANDS_DIR, extras.commands, 'command'),
+    { path: HOOK_BASH, content: hooks.bash,       description: 'SessionStart hook (bash -- macOS, Linux, WSL)' },
+    { path: HOOK_PS1,  content: hooks.powershell, description: 'SessionStart hook (PowerShell -- Windows)' },
   ];
 
   return {

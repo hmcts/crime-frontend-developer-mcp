@@ -16,6 +16,7 @@ import type { TarEntry } from 'crime-mcp-register';
 import { fetchPdkKnowledge, fetchCpAngularKnowledge, fetchAgentsAndCommands } from '../setup/knowledge-fetcher';
 import type { ProjectDetection } from '../setup/knowledge-fetcher';
 import { buildUpdatePayload } from '../setup/payload';
+import { buildHookScripts } from '../setup/hook-template';
 import { resolveMode, resolveBaseUrl } from '../setup/mode';
 import { PDK_REPO, SELF_REPO } from '../config';
 
@@ -76,7 +77,13 @@ export const updateKnowledgeTool = defineTool({
       fetchAgentsAndCommands(),
     ]);
 
-    const payload = buildUpdatePayload(knowledge, cpAngular, extras);
+    // Re-build the hook scripts each time so any fix to the hook template
+    // propagates via update_knowledge as well as setup_workspace. The settings.json
+    // entry that points at these scripts is set once at first install and untouched
+    // here -- only the script files themselves are updated.
+    const hooks = buildHookScripts(`${baseUrl}/version`);
+
+    const payload = buildUpdatePayload(knowledge, cpAngular, extras, hooks);
 
     const entries: TarEntry[] = payload.files.map(f => ({
       path: tildeToHomeRelative(f.path),

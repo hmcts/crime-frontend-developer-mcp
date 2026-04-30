@@ -74,13 +74,19 @@ repository.
 
 In detail:
 
-**Sixteen MCP tools surface every fact about PDK.** When Claude needs
-to know about a component, validator, type, template, or example, it
-queries the live source through the plugin instead of relying on
-training data. The query path is:
-GitHub source -> AST extraction -> structured response -> Claude's
-context. There is no curated cache of "what we think PDK looks like"
--- the source is the source.
+**Eighteen MCP tools surface every fact about PDK and capture every
+Gate 1 spec.** Sixteen of them query the live PDK source -- when
+Claude needs to know about a component, validator, type, template, or
+example, it queries the live source through the plugin instead of
+relying on training data. The query path is: GitHub source -> AST
+extraction -> structured response -> Claude's context. There is no
+curated cache of "what we think PDK looks like" -- the source is the
+source. The remaining two are the structured intake tools: `gate_intake`
+asks the developer Gate 1's questions for the declared task type via
+the MCP elicitation protocol (Claude Code 2.1.76+) -- a real form on
+clients that render it, a Markdown intake on clients that don't --
+and `_test_elicitation` is a diagnostic that exercises the elicitation
+primitive end-to-end so a developer can verify their client environment.
 
 **A knowledge base seeds the developer's machine.** On first connection
 to the plugin, `setup_workspace` writes ~24 files to the developer's
@@ -116,6 +122,29 @@ Each developer authenticates once via the standard GitHub OAuth flow
 a tool handler uses *that developer's* GitHub access token. Audit
 trails attribute reads to identifiable developers automatically.
 Revocation is automatic when a developer leaves.
+
+**Gate 1 specs are captured via structured elicitation, not
+conversational Q-and-A.** Every creation task starts with Claude
+running a small project introspection (read `package.json` for ngrx
+flags, read `angular.json` for the selector prefix, glob common store
+and route file patterns) then calling `gate_intake` with the
+declared task type plus those introspection results. On clients that
+render MCP elicitation (CLI Claude Code 2.1.76+), the developer sees
+a real interactive form -- checkboxes, dropdowns, multi-select arrays,
+text inputs -- with detected paths and conventions pre-filled as
+defaults. On clients that don't render the form (the VS Code MCP
+extension at the time of writing auto-declines elicitation requests),
+the tool returns a structured Markdown intake that Claude shows the
+developer; the developer replies in chat with their answers; Claude
+parses them and re-calls the tool with `submittedAnswers` for
+schema-level validation. Either path produces the same confirmed
+Gate 1 spec; the user experience differs but downstream behaviour is
+identical. This replaces the previous conversational gate flow where
+Claude asked questions one at a time -- a flow that, in real-world
+testing, was sometimes silently skipped when a detailed prompt arrived,
+producing the failure cascade documented in the witness register
+post-mortem (Gate 1 skipped -> agents spawned without confirmed
+specs -> training-data fallback -> wrong components built).
 
 ## 3. Why this matters strategically
 

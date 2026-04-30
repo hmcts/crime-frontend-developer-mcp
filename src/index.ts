@@ -24,6 +24,8 @@ import type { AuthDeps } from 'crime-mcp-register';
 import { pdkTools } from './tools/pdk-tools';
 import { setupWorkspaceTool } from './tools/setup-workspace';
 import { updateKnowledgeTool } from './tools/update-knowledge';
+import { testElicitationTool } from './tools/_test-elicitation';
+import { gateIntakeTool } from './tools/gate-intake';
 import { setupPdkPrompt, updateKnowledgePrompt } from './prompts/setup-pdk';
 import { loadVersionJson } from './setup/version-loader';
 
@@ -92,6 +94,8 @@ async function start(): Promise<void> {
       ...pdkTools,
       setupWorkspaceTool,
       updateKnowledgeTool,
+      gateIntakeTool,
+      testElicitationTool,
     ],
     prompts: [
       setupPdkPrompt,

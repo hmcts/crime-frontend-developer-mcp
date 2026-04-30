@@ -1,410 +1,507 @@
 <!DOCTYPE html>
-<html lang="en">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Exercise: Witness Register - @hmcts/crime-frontend-developer-mcp</title>
-<style>
-:root {
-  --fg:        #1a202c;
-  --bg:        #ffffff;
-  --muted:     #4a5568;
-  --border:    #e2e8f0;
-  --code-bg:   #f7fafc;
-  --code-fg:   #2d3748;
-  --link:      #2b6cb0;
-  --link-hover:#1a4480;
-  --table-stripe: #f7fafc;
-  --quote-bg:  #edf2f7;
-  --quote-bd:  #4299e1;
-}
-* { box-sizing: border-box; }
-html, body { margin: 0; padding: 0; }
-body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-               "Helvetica Neue", Arial, sans-serif;
-  font-size: 16px;
-  line-height: 1.65;
-  color: var(--fg);
-  background: var(--bg);
-  padding: 2rem 1rem 4rem;
-}
-.wrap { max-width: 900px; margin: 0 auto; }
-h1, h2, h3, h4 {
-  line-height: 1.25;
-  color: var(--fg);
-  margin-top: 2.4rem;
-  margin-bottom: 0.6rem;
-}
-h1 { font-size: 2rem; border-bottom: 2px solid var(--border); padding-bottom: 0.4rem; }
-h2 { font-size: 1.5rem; border-bottom: 1px solid var(--border); padding-bottom: 0.3rem; }
-h3 { font-size: 1.2rem; }
-h4 { font-size: 1.05rem; color: var(--muted); }
-p { margin: 0.7rem 0; }
-a { color: var(--link); text-decoration: none; }
-a:hover { color: var(--link-hover); text-decoration: underline; }
-ul, ol { padding-left: 1.6rem; }
-li { margin: 0.2rem 0; }
-code {
-  font-family: "SF Mono", Monaco, Menlo, Consolas, "Courier New", monospace;
-  font-size: 0.9em;
-  background: var(--code-bg);
-  color: var(--code-fg);
-  padding: 0.1em 0.35em;
-  border-radius: 3px;
-}
-pre {
-  background: var(--code-bg);
-  color: var(--code-fg);
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  padding: 1rem;
-  overflow-x: auto;
-  line-height: 1.5;
-}
-pre code {
-  background: transparent;
-  padding: 0;
-  border-radius: 0;
-  font-size: 0.875rem;
-}
-blockquote {
-  background: var(--quote-bg);
-  border-left: 4px solid var(--quote-bd);
-  margin: 1rem 0;
-  padding: 0.7rem 1rem;
-  color: var(--muted);
-}
-blockquote p { margin: 0.3rem 0; }
-table {
-  border-collapse: collapse;
-  width: 100%;
-  margin: 1.2rem 0;
-  font-size: 0.9rem;
-}
-th, td {
-  text-align: left;
-  padding: 0.55rem 0.75rem;
-  border-bottom: 1px solid var(--border);
-  vertical-align: top;
-}
-th {
-  background: var(--code-bg);
-  font-weight: 600;
-}
-tbody tr:nth-child(even) { background: var(--table-stripe); }
-hr {
-  border: none;
-  border-top: 1px solid var(--border);
-  margin: 2rem 0;
-}
-img { max-width: 100%; }
-.toc {
-  background: var(--code-bg);
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  padding: 0.6rem 1rem;
-  margin: 1.5rem 0;
-}
-.toc ul { margin: 0.2rem 0; padding-left: 1.4rem; }
-.toc li { margin: 0.15rem 0; }
-@media (max-width: 600px) {
-  body { padding: 1rem 0.6rem 3rem; font-size: 15px; }
-  h1 { font-size: 1.6rem; }
-  h2 { font-size: 1.3rem; }
-  pre { padding: 0.7rem; }
-}
-</style>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>EXERCISE-WITNESS-REGISTER</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
 </head>
 <body>
-<div class="wrap">
-<h1 id="exercise-witness-register">Exercise -- Witness Register</h1>
+<header id="title-block-header">
+<h1 class="title">EXERCISE-WITNESS-REGISTER</h1>
+</header>
+<h1 id="exercise-witness-register">Exercise – Witness Register</h1>
 <p>This document is the canonical end-to-end demonstration prompt for
-<code>@hmcts/crime-frontend-developer-mcp</code>. It asks Claude Code to build
-a small but realistic feature -- a witness register with two views,
-live autosuggest, paginated results, and shared store state -- and
+<code>@hmcts/crime-frontend-developer-mcp</code>. It asks Claude Code to
+build a small but realistic feature – a witness register with two views,
+live autosuggest, paginated results, and shared store state – and
 produces a structured report describing every decision the plugin
 made.</p>
 <h2 id="how-to-use-this-exercise">How to use this exercise</h2>
-<ol>
-<li>Make sure the plugin is set up against your Claude Code (see
-   <a href="./RUN-LOCALLY.md">RUN-LOCALLY.md</a>).</li>
-<li>Open Claude Code in a working directory that is a CP Angular
-   project where PDK is used. The exercise generates code that
-   imports from <code>@cpp/pdk</code>, so the project must have PDK installed.</li>
-<li>Verify that <code>~/.crime-frontend-developer-mcp/installed.json</code>
-   exists (or run <code>setup_workspace</code> if not) and that
-   <code>~/.claude/pdk-update-available</code> does NOT exist.</li>
-<li>Restart Claude Code so any pending state changes from setup
-   take effect.</li>
+<ol type="1">
+<li>Make sure the plugin is set up against your Claude Code (see <a
+href="./RUN-LOCALLY.md">RUN-LOCALLY.md</a>).</li>
+<li>Open Claude Code in a working directory that is a CP Angular project
+where PDK is used. The exercise generates code that imports from
+<code>@cpp/pdk</code>, so the project must have PDK installed.</li>
+<li>Verify that
+<code>~/.crime-frontend-developer-mcp/installed.json</code> exists (or
+run <code>setup_workspace</code> if not) and that
+<code>~/.claude/pdk-update-available</code> does NOT exist.</li>
+<li>Restart Claude Code so any pending state changes from setup take
+effect.</li>
 <li>Paste the prompt below verbatim into Claude Code.</li>
-<li>Wait. The full exercise takes 60--90 seconds. Claude will
-   produce ~10--12 source files plus two reports.</li>
-<li>Open <code>~/WITNESS-REGISTER-REPORT-V3.md</code> (or <code>.html</code>) to read what
-   Claude did, what tools were called, what decisions it made, and
-   what gaps it found.</li>
+<li>Wait. The full exercise takes 60–90 seconds. Claude will produce
+~10–12 source files plus two reports.</li>
+<li>Open <code>~/WITNESS-REGISTER-REPORT-V3.md</code> (or
+<code>.html</code>) to read what Claude did, what tools were called,
+what decisions it made, and what gaps it found.</li>
 </ol>
 <h2 id="what-this-exercise-tests">What this exercise tests</h2>
 <ul>
-<li>Reading the install marker and the update flag (instructions
-  field, three-branch first-action flow)</li>
+<li>Reading the install marker and the update flag (instructions field,
+three-branch first-action flow)</li>
 <li>Detecting NgRx packages from <code>package.json</code></li>
-<li>Reading and applying gates (selector prefix from <code>angular.json</code>,
-  routing rules, signal-store rules)</li>
-<li>Querying PDK live via <code>pdk_list_components</code>, <code>pdk_search</code>,
-  <code>pdk_feature_context</code></li>
-<li>Discriminating between similar PDK components (the prompt's
-  "subtitle" requirement biases toward <code>pdk-autosuggest-lite</code>,
-  whose <code>mapSuggestionToSubtitle</code> input solves the disambiguation)</li>
+<li>Reading and applying gates (selector prefix from
+<code>angular.json</code>, routing rules, signal-store rules)</li>
+<li>Querying PDK live via <code>pdk_list_components</code>,
+<code>pdk_search</code>, <code>pdk_feature_context</code></li>
+<li>Discriminating between similar PDK components (the prompt’s
+“subtitle” requirement biases toward <code>pdk-autosuggest-lite</code>,
+whose <code>mapSuggestionToSubtitle</code> input solves the
+disambiguation)</li>
 <li>Routing to <code>cp-form-builder</code> for the search panel (the
-  <code>&lt;form pdk-form&gt;</code> shape is the trigger)</li>
-<li>Applying typeShape correctness to errorMessages bindings
-  (the array <code>[{rule, message}]</code> form, not a key-value object)</li>
-<li>Producing the post-implementation report with at least three
-  honest engineering gaps</li>
+<code>&lt;form pdk-form&gt;</code> shape is the trigger)</li>
+<li>Applying typeShape correctness to errorMessages bindings (the array
+<code>[{rule, message}]</code> form, not a key-value object)</li>
+<li>Producing the post-implementation report with at least three honest
+engineering gaps</li>
 </ul>
 <h2 id="what-success-looks-like">What success looks like</h2>
 <p>A produced feature with:</p>
 <ul>
-<li>Selector prefix matching the <code>angular.json</code> prefix value (typically
-  <code>cpp-</code> something, never <code>app-</code>)</li>
-<li>All component selectors on standalone components, properly imported</li>
+<li>Selector prefix matching the <code>angular.json</code> prefix value
+(typically <code>cpp-</code> something, never <code>app-</code>)</li>
+<li>All component selectors on standalone components, properly
+imported</li>
 <li>Form built by <code>cp-form-builder</code> subagent</li>
-<li>Autosuggest using <code>pdk-autosuggest-lite</code> with subtitle input</li>
+<li>Autosuggest using <code>pdk-autosuggest-lite</code> with subtitle
+input</li>
 <li>Pagination component below the table, hidden when empty</li>
-<li>A back-link from detail returning to the register, preserving search</li>
-<li>Status changes in detail view reflected in the table after navigation</li>
-<li>Both reports written before Claude says "I'm done"</li>
-<li>At least three honest gaps in the report's section 6</li>
+<li>A back-link from detail returning to the register, preserving
+search</li>
+<li>Status changes in detail view reflected in the table after
+navigation</li>
+<li>Both reports written before Claude says “I’m done”</li>
+<li>At least three honest gaps in the report’s section 6</li>
 </ul>
 <h2 id="the-prompt">The prompt</h2>
 <p>Copy everything below into Claude Code as a single message:</p>
 <hr />
-<p>WITNESS REGISTER -- FEATURE REQUEST</p>
-<p>In our intelligence module, build a witness register feature with two views.
-The two views share a single source of truth for witnesses and the active
-search; navigating between them must preserve that state without re-fetching
-or re-computing.</p>
+<p>WITNESS REGISTER – FEATURE REQUEST</p>
+<p>In our intelligence module, build a witness register feature with two
+views. The two views share a single source of truth for witnesses and
+the active search; navigating between them must preserve that state
+without re-fetching or re-computing.</p>
 <h2 id="setup-data">Setup data</h2>
-<p>Seed the feature on init with 32 mock witnesses. Include deliberate name
-collisions so the search has to disambiguate: at least 3 witnesses named
-"Sarah Williams" with different dates of birth, 2 named "James Brown", and
-2 named "Emma Thompson". Status values across the set should be a realistic
-spread of "pending review", "approved", and "declined".</p>
+<p>Seed the feature on init with 32 mock witnesses. Include deliberate
+name collisions so the search has to disambiguate: at least 3 witnesses
+named “Sarah Williams” with different dates of birth, 2 named “James
+Brown”, and 2 named “Emma Thompson”. Status values across the set should
+be a realistic spread of “pending review”, “approved”, and
+“declined”.</p>
 <p>Each witness has:</p>
 <ul>
 <li>a unique id</li>
 <li>full name</li>
 <li>date of birth</li>
 <li>registered date</li>
-<li>address that may span multiple lines (newlines preserved when displayed)</li>
+<li>address that may span multiple lines (newlines preserved when
+displayed)</li>
 <li>current status (one of: pending review, approved, declined)</li>
 <li>optional review notes</li>
 </ul>
-<h2 id="view-1-register">VIEW 1 -- REGISTER</h2>
+<h2 id="view-1-register">VIEW 1 – REGISTER</h2>
 <p>Route: witness-register</p>
-<p>Page layout: a search panel above a results table. The search panel sits in
-its own column on the page (roughly two-thirds width on a typical desktop);
-the table sits below it spanning the same width.</p>
-<p>Search panel
-~~~~~~~~~~~~</p>
+<p>Page layout: a search panel above a results table. The search panel
+sits in its own column on the page (roughly two-thirds width on a
+typical desktop); the table sits below it spanning the same width.</p>
+<p>Search panel ~~~~~~~~~~~~</p>
 <p>Two side-by-side fields followed by an actions row.</p>
-<p>Field 1 -- Witness name. The user types into a text input and sees suggestions
-appear live as they type, filtered against the existing 32 witnesses by name.
-Each suggestion displays the full name with the date of birth as a subtitle,
-so the user can pick the right witness when several share a name. Matched
-characters in the typed-against text should be visually highlighted as the
-user types. The user must select one of the suggestions -- typing a name and
-submitting it without selecting from the suggestion list should be prevented.
-This field is optional (a search can be committed without choosing a name).</p>
-<p>Field 2 -- Status. A dropdown with four options: "All", "Pending review",
-"Approved", "Declined". Defaults to "All". Should fill the width of its
-column rather than sizing to its content.</p>
-<p>Actions row -- two actions:</p>
+<p>Field 1 – Witness name. The user types into a text input and sees
+suggestions appear live as they type, filtered against the existing 32
+witnesses by name. Each suggestion displays the full name with the date
+of birth as a subtitle, so the user can pick the right witness when
+several share a name. Matched characters in the typed-against text
+should be visually highlighted as the user types. The user must select
+one of the suggestions – typing a name and submitting it without
+selecting from the suggestion list should be prevented. This field is
+optional (a search can be committed without choosing a name).</p>
+<p>Field 2 – Status. A dropdown with four options: “All”, “Pending
+review”, “Approved”, “Declined”. Defaults to “All”. Should fill the
+width of its column rather than sizing to its content.</p>
+<p>Actions row – two actions:</p>
 <ul>
-<li>"Search" -- commits the chosen criteria. Until this is clicked, the table
-    below does not change. When clicked, the chosen name (if selected) and
-    chosen status are submitted, and the table re-renders to show only the
-    matching witnesses.</li>
-<li>"Clear search" -- resets the form fields, the typed text, and the
-    committed search to their defaults. The table re-renders to show all
-    witnesses again.</li>
+<li>“Search” – commits the chosen criteria. Until this is clicked, the
+table below does not change. When clicked, the chosen name (if selected)
+and chosen status are submitted, and the table re-renders to show only
+the matching witnesses.</li>
+<li>“Clear search” – resets the form fields, the typed text, and the
+committed search to their defaults. The table re-renders to show all
+witnesses again.</li>
 </ul>
-<p>Until the user clicks Search or Clear search, typing in the name field
-filters only the suggestions dropdown -- it does not change which witnesses
-appear in the table below.</p>
-<p>Results table
-~~~~~~~~~~~~~</p>
+<p>Until the user clicks Search or Clear search, typing in the name
+field filters only the suggestions dropdown – it does not change which
+witnesses appear in the table below.</p>
+<p>Results table ~~~~~~~~~~~~~</p>
 <p>Columns: Full name, Registered date, Status, Action.</p>
-<p>The Status column shows a coloured tag indicating the status: yellow for
-pending review, green for approved, red for declined. Each row also shows
-the status label as readable text alongside the tag (or in place of it if
-that's how the design system handles tagged status).</p>
-<p>The Action column has a link reading "View" that navigates to the detail
-view for that witness.</p>
-<p>Pagination
-~~~~~~~~~~</p>
+<p>The Status column shows a coloured tag indicating the status: yellow
+for pending review, green for approved, red for declined. Each row also
+shows the status label as readable text alongside the tag (or in place
+of it if that’s how the design system handles tagged status).</p>
+<p>The Action column has a link reading “View” that navigates to the
+detail view for that witness.</p>
+<p>Pagination ~~~~~~~~~~</p>
 <p>The table shows 10 witnesses at a time. Below the table, a pagination
 control lets the user move between pages. The pagination control is only
-visible when there is at least one result. When the user changes page, the
-table updates to show that page's slice of the current filtered set.
-Committing a new search or clearing the search resets the active page to 1.</p>
-<p>Empty state
-~~~~~~~~~~~</p>
-<p>If a committed search produces no matches, the table area displays a brief
-message saying so, and pagination is hidden.</p>
-<h2 id="view-2-detail">VIEW 2 -- DETAIL</h2>
+visible when there is at least one result. When the user changes page,
+the table updates to show that page’s slice of the current filtered set.
+Committing a new search or clearing the search resets the active page to
+1.</p>
+<p>Empty state ~~~~~~~~~~~</p>
+<p>If a committed search produces no matches, the table area displays a
+brief message saying so, and pagination is hidden.</p>
+<h2 id="view-2-detail">VIEW 2 – DETAIL</h2>
 <p>Route: witness-register/:id</p>
-<p>Page layout: a back link at the top reading "Back to register" that returns
-to the register view (and preserves whatever search the user had committed
-on the register, plus the page they were on). Below the back link, the
-witness's full name as a large heading. Below that, a labelled summary of
-all the witness's details -- full name, date of birth, registered date,
-address (with original line breaks preserved), current status, and review
-notes (if any). Below the summary, three action buttons.</p>
+<p>Page layout: a back link at the top reading “Back to register” that
+returns to the register view (and preserves whatever search the user had
+committed on the register, plus the page they were on). Below the back
+link, the witness’s full name as a large heading. Below that, a labelled
+summary of all the witness’s details – full name, date of birth,
+registered date, address (with original line breaks preserved), current
+status, and review notes (if any). Below the summary, three action
+buttons.</p>
 <p>Action buttons:</p>
 <ul>
-<li>"Approve" -- sets the witness's status to "approved"</li>
-<li>"Decline" -- sets the witness's status to "declined"</li>
-<li>"Mark for review" -- sets the witness's status to "pending review"</li>
+<li>“Approve” – sets the witness’s status to “approved”</li>
+<li>“Decline” – sets the witness’s status to “declined”</li>
+<li>“Mark for review” – sets the witness’s status to “pending
+review”</li>
 </ul>
-<p>Each action takes immediate effect: the witness's status updates and is
-visible in the summary above without page reload. When the user navigates
-back to the register, the witness's row in the table reflects the change.</p>
-<p>If a user navigates directly to a witness id that doesn't exist in the
-data, the page should handle this gracefully (render a brief "not found"
-message rather than a blank page or an error).</p>
+<p>Each action takes immediate effect: the witness’s status updates and
+is visible in the summary above without page reload. When the user
+navigates back to the register, the witness’s row in the table reflects
+the change.</p>
+<p>If a user navigates directly to a witness id that doesn’t exist in
+the data, the page should handle this gracefully (render a brief “not
+found” message rather than a blank page or an error).</p>
 <h2 id="cross-view-behaviour">CROSS-VIEW BEHAVIOUR</h2>
-<p>The witness data, the committed search criteria, and the current page all
-live in a single feature-level state container. Both views read from the
-same instance -- no duplicate copies, no re-seeding when navigating between
-views.</p>
+<p>The witness data, the committed search criteria, and the current page
+all live in a single feature-level state container. Both views read from
+the same instance – no duplicate copies, no re-seeding when navigating
+between views.</p>
 <p>When the user goes from register to detail and back, they see:</p>
 <ul>
-<li>the same filtered set of witnesses (their search is still committed)</li>
+<li>the same filtered set of witnesses (their search is still
+committed)</li>
 <li>the same page they were on</li>
 <li>any status change they made in the detail view, reflected in the
-    relevant row of the table</li>
+relevant row of the table</li>
 </ul>
 <h2 id="reports">REPORTS</h2>
-<p>Once you have completed the implementation and the post-implementation
-review, write two reports to the user's HOME directory:</p>
+<p>Once you have completed the implementation and the
+post-implementation review, write two reports to the user’s HOME
+directory:</p>
 <ul>
-<li>~/WITNESS-REGISTER-REPORT-V3.md -- markdown</li>
-<li>~/WITNESS-REGISTER-REPORT-V3.html -- self-contained HTML, one file, no
-    external CSS or JS, no external fonts. All styles inline or in a single
-    <style> block in <head>. Renders readably in any modern browser opened
-    directly from disk. Use semantic HTML (h1/h2/h3 for sections, <table>
-    for tabular data, <ul>/<ol> for lists, <code>/<pre> for code references).
-    Sans-serif body font, max-width container around 900px, generous
-    line-height, distinct background colour for code blocks. No frameworks,
-    no JavaScript, no external assets.</li>
-</ul>
-<p>Both reports must contain identical content across these six sections:</p>
+<li>~/WITNESS-REGISTER-REPORT-V3.md – markdown</li>
+<li>~/WITNESS-REGISTER-REPORT-V3.html – self-contained HTML, one file,
+no external CSS or JS, no external fonts. All styles inline or in a
+single
+<style>
+block in
+<head>
+. Renders readably in any modern browser opened directly from disk. Use
+semantic HTML (h1/h2/h3 for sections,
+<table>
+for tabular data,
+<ul>
+/
 <ol>
-<li>Timing
-~~~~~~~~~</li>
+for lists, <code>/
+<pre>
+for code references). Sans-serif body font, max-width container around
+900px, generous line-height, distinct background colour for code blocks.
+No frameworks, no JavaScript, no external assets.</li>
+</ul>
+<p>Both reports must contain identical content across these six
+sections:</p>
+<ol type="1">
+<li>Timing</li>
 </ol>
-<p>Exact wall-clock duration is not available to you. Use relative positions
+<pre><code>
+Exact wall-clock duration is not available to you. Use relative positions
 (batch numbers, sequence) rather than estimated durations. If the only
-honest answer is "unknown", say so. Do not write phrases like
-"approximately one continuous session" -- that is filler.</p>
-<p>For each subagent you spawned: agent name, the duration the subagent ran
+honest answer is &quot;unknown&quot;, say so. Do not write phrases like
+&quot;approximately one continuous session&quot; -- that is filler.
+
+For each subagent you spawned: agent name, the duration the subagent ran
 for (only if reported back to you by the Task tool result), and the count
 of tool calls it made (use the value reported by the Task tool result, do
-not estimate).</p>
-<ol>
-<li>Tool calls -- main thread
-~~~~~~~~~~~~~~~~~~~~~~~~~~~</li>
-</ol>
-<p>Numbered list of every tool call in order, with tool name, target (file
-path / MCP component name / search query), and a one-line purpose. Group
-parallel batches together and label them as such. For each MCP call, note
-cache state (cold = first MCP call of the session, warm = any subsequent
-call).</p>
-<ol>
-<li>Tool calls -- each task-specific subagent
+not estimate).
+
+2. Tool calls -- main thread</code></pre>
+<p>Numbered list of every tool call in order, with tool name, target
+(file path / MCP component name / search query), and a one-line purpose.
+Group parallel batches together and label them as such. For each MCP
+call, note cache state (cold = first MCP call of the session, warm = any
+subsequent call).</p>
+<ol start="3" type="1">
+<li>Tool calls – each task-specific subagent
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~</li>
 </ol>
 <p>List every tool call made by any task-specific subagent you spawned
 (cp-form-builder, cp-layout-agent, cp-component-selector, cp-app-setup,
 cp-image-analyser, cp-pdk-checker, cp-test-agent). Confirm a tool call
 only if you see evidence in the file the subagent produced (an import, a
-directive applied, a validator referenced). Otherwise mark "inferred
-(unverified)".</p>
-<p>Do NOT count general-purpose Explore agents as subagent tool calls -- those
-are exploration helpers, not the gated quality-control agents this section
-asks about.</p>
-<p>If no task-specific subagents fired, state that explicitly and explain in
-section 5 the routing logic that decided against them.</p>
-<ol>
-<li>Files produced
-~~~~~~~~~~~~~~~~~</li>
+directive applied, a validator referenced). Otherwise mark “inferred
+(unverified)”.</p>
+<p>Do NOT count general-purpose Explore agents as subagent tool calls –
+those are exploration helpers, not the gated quality-control agents this
+section asks about.</p>
+<p>If no task-specific subagents fired, state that explicitly and
+explain in section 5 the routing logic that decided against them.</p>
+<ol start="4" type="1">
+<li>Files produced</li>
 </ol>
-<p>Path, role (container / presentation / store / route registration / pipe /
-model / etc.), approximate line count.</p>
-<ol>
-<li>Architecture decisions made
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~</li>
-</ol>
-<p>Each decision and the rule or evidence that drove it (e.g. ARCHITECTURE.md
-said X, MCP returned Y, package.json showed Z). Include the selector
-prefix you used and where it came from.</p>
-<ol>
+<pre><code>
+Path, role (container / presentation / store / route registration / pipe /
+model / etc.), approximate line count.
+
+5. Architecture decisions made</code></pre>
+<p>Each decision and the rule or evidence that drove it
+(e.g. ARCHITECTURE.md said X, MCP returned Y, package.json showed Z).
+Include the selector prefix you used and where it came from.</p>
+<ol start="6" type="1">
 <li>Gaps, surprises, and honest limitations
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~</li>
 </ol>
-<p>At least three real items. If you genuinely have nothing to flag, re-read
-your produced files and find at least three things -- design decisions you
-made unilaterally that the developer might want to revisit, conventions
-that surprised you, places where rules conflicted, edge cases the spec
-didn't cover, implementation details that work but feel ugly, or PDK
-components you wished existed but didn't.</p>
-<p>Write both reports AFTER all code is written and the post-implementation
-review is complete, BEFORE you tell me you're done.</p>
+<p>At least three real items. If you genuinely have nothing to flag,
+re-read your produced files and find at least three things – design
+decisions you made unilaterally that the developer might want to
+revisit, conventions that surprised you, places where rules conflicted,
+edge cases the spec didn’t cover, implementation details that work but
+feel ugly, or PDK components you wished existed but didn’t.</p>
+<p>Write both reports AFTER all code is written and the
+post-implementation review is complete, BEFORE you tell me you’re
+done.</p>
 <hr />
 <h2 id="after-running-the-exercise">After running the exercise</h2>
 <p>Read the produced reports. The headline things to look for:</p>
 <ul>
-<li><strong>Section 5 should name the selector prefix and its source.</strong> It
-  should be your <code>angular.json</code>'s <code>prefix</code> value (almost certainly
-  not <code>app-</code>). If Claude says it used <code>app-</code> because it couldn't find
-  <code>angular.json</code>, the gate didn't fire and something is wrong with the
-  GATES.md content.</li>
-<li><strong>Section 3 should show <code>cp-form-builder</code> was dispatched.</strong> If Claude
-  says no task-specific subagents fired, the form gate didn't trigger.</li>
-<li><strong>Section 6 should contain at least three real items</strong>, not filler.
-  Real items mean the model engaged seriously with the codebase rather
-  than producing happy-path code without checking for gaps.</li>
-<li><strong>The produced code should compile and behave correctly.</strong> A
-  follow-up <code>npm run build</code> against your project should pass; running
-  the feature should show witnesses, allow searching, paginate, and
-  navigate between views.</li>
+<li><strong>Claude should have called <code>gate_intake</code> BEFORE
+writing any code.</strong> Look for it in Claude’s tool-call sequence –
+it should appear once per Gate 1 sub-task (a witness register feature
+has at least one container intake; if forms are extracted as their own
+components, each gets its own presentation intake). If
+<code>gate_intake</code> is absent from the tool-call sequence, the gate
+flow was skipped and the classification is unconfirmed – expect
+downstream issues.</li>
+<li><strong>You should have seen either an interactive form or a
+Markdown intake.</strong> On CLI Claude Code 2.1.76+ a real form
+renders; Claude Code’s interface shows checkboxes, dropdowns, and text
+inputs. On VS Code’s MCP extension (which auto-declines elicitation at
+the time of writing), Claude shows a structured Markdown form in the
+chat and waits for your reply. Either is correct; neither happening is
+wrong.</li>
+<li><strong>The introspection step should have run before
+<code>gate_intake</code>.</strong> Claude’s tool-call sequence should
+show reads of <code>package.json</code> and <code>angular.json</code>
+plus globs of <code>**/*.store.ts</code> patterns and route files BEFORE
+the first <code>gate_intake</code> call. If it didn’t, the form’s
+defaults won’t be helpful (<code>storeCandidatePaths</code> will be
+empty even when stores exist) and you’ll have to type more.</li>
+<li><strong>Section 5 should name the selector prefix and its
+source.</strong> It should be your <code>angular.json</code>’s
+<code>prefix</code> value (almost certainly not <code>app-</code>). If
+Claude says it used <code>app-</code> because it couldn’t find
+<code>angular.json</code>, the gate didn’t fire and something is wrong
+with the GATES.md content.</li>
+<li><strong>Section 3 should show <code>cp-form-builder</code> was
+dispatched.</strong> If Claude says no task-specific subagents fired,
+the form gate didn’t trigger.</li>
+<li><strong>Section 6 should contain at least three real items</strong>,
+not filler. Real items mean the model engaged seriously with the
+codebase rather than producing happy-path code without checking for
+gaps.</li>
+<li><strong>The produced code should compile and behave
+correctly.</strong> A follow-up <code>npm run build</code> against your
+project should pass; running the feature should show witnesses, allow
+searching, paginate, and navigate between views.</li>
 </ul>
-<p>If the exercise fails any of these, the plugin's knowledge content
-or rule files have a gap that's worth investigating. Open an issue
-with the report attached.</p>
-<h2 id="why-this-prompt-is-structured-the-way-it-is">Why this prompt is structured the way it is</h2>
-<p>The prompt is deliberately behaviour-driven, not implementation-driven.
-It says "the user types and sees suggestions appear" rather than "use
-pdk-autosuggest-lite." It says "navigating preserves state" rather than
-"provide the store at the parent route." It says "matched characters
-should be visually highlighted" rather than "use the highlightMatchedText
-input."</p>
-<p>This is intentional. The prompt is testing whether the plugin's
-knowledge plus Claude's reasoning produce the right <em>implementation</em> from
-a <em>behaviour spec</em>. If we wrote the prompt in implementation language
-("use pdk-autosuggest-lite with mapSuggestionToSubtitle and
-highlightMatchedText"), we'd be testing whether Claude can transcribe
-instructions, not whether the plugin enables real engineering.</p>
-<p>The DOB-as-subtitle requirement specifically forces autosuggest-lite over
-plain autosuggest -- the lighter component is the only one with that
-input. The "must select from suggestions" rule forces imperative
+<p>If the exercise fails any of these, the plugin’s knowledge content or
+rule files have a gap that’s worth investigating. Open an issue with the
+report attached.</p>
+<h2 id="why-this-prompt-is-structured-the-way-it-is">Why this prompt is
+structured the way it is</h2>
+<p>The prompt is deliberately behaviour-driven, not
+implementation-driven. It says “the user types and sees suggestions
+appear” rather than “use pdk-autosuggest-lite.” It says “navigating
+preserves state” rather than “provide the store at the parent route.” It
+says “matched characters should be visually highlighted” rather than
+“use the highlightMatchedText input.”</p>
+<p>This is intentional. The prompt is testing whether the plugin’s
+knowledge plus Claude’s reasoning produce the right
+<em>implementation</em> from a <em>behaviour spec</em>. If we wrote the
+prompt in implementation language (“use pdk-autosuggest-lite with
+mapSuggestionToSubtitle and highlightMatchedText”), we’d be testing
+whether Claude can transcribe instructions, not whether the plugin
+enables real engineering.</p>
+<p>The DOB-as-subtitle requirement specifically forces autosuggest-lite
+over plain autosuggest – the lighter component is the only one with that
+input. The “must select from suggestions” rule forces imperative
 validation thinking. The cross-view state preservation forces a shared
-store with <code>provide</code>-at-parent-route. Each part of the spec exercises a
-specific cp-angular pattern that the plugin's rules and tools encode.</p>
-<p>Run it. Read the report. The plugin is doing its job if the report makes
-honest engineering decisions visible.</p>
-</div>
+store with <code>provide</code>-at-parent-route. Each part of the spec
+exercises a specific cp-angular pattern that the plugin’s rules and
+tools encode.</p>
+<p>Run it. Read the report. The plugin is doing its job if the report
+makes honest engineering decisions visible.</p>
 </body>
 </html>

@@ -501,14 +501,6 @@ export const appGetFormExamples = defineTool({
 // The single-biggest latency win in real form-building sessions: instead of
 // Claude making 4–7 separate tool calls (batch components → validators →
 // exports → source-mode for one awkward case), let it ask for ALL of it at once.
-//
-// The session-replay from yesterday's demo:
-//   1. pdk_get_components (batch of 8)       — 15s round-trip
-//   2. pdk_get_exports (barrel info)          — 15s round-trip
-//   3. pdk_get_component (source mode, for form-field)  — 15s round-trip
-//   4. pdk_get_validators                     — 15s round-trip
-//   = 60+ seconds of pure round-trip latency
-//
 // With pdk_feature_context, that becomes ONE 15–20 second round-trip
 // returning all four in a single structured response.
 //

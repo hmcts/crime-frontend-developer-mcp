@@ -47,8 +47,17 @@ mkdir -p "$(dirname "$LOCAL_VERSION")" "$(dirname "$FLAG_FILE")" 2>/dev/null
 # Install nudge if the developer has never run setup_workspace. Cheap file
 # existence check — runs before the version fetch so the user sees the nudge
 # even if the network is unreachable.
+#
+# When the workspace is not installed, the install nudge IS the signal -- there
+# is no installed knowledge to compare versions against, so the update flag
+# would be meaningless. Exit here without touching the flag. (The bug this
+# guards against: an absent version.json compared to any non-empty remote hash
+# always differs, which would falsely set the update flag on every fresh-install
+# session.)
 if [ ! -f "$INSTALL_MARKER" ]; then
   echo "[crime-frontend-developer-mcp] Workspace not yet set up - run /setup-workspace to initialise." >&2
+  log "workspace not installed -- skipping version check"
+  exit 0
 fi
 
 REMOTE_JSON=$(curl -fsSL --max-time 5 "$VERSION_URL" 2>/dev/null)
@@ -102,8 +111,14 @@ function Write-PdkLog {
 }
 
 # Install nudge if marker missing.
+# When the workspace is not installed, the install nudge IS the signal -- there
+# is no installed knowledge to compare versions against, so the update flag
+# would be meaningless. Exit here without touching the flag. (Guards against
+# an absent version.json producing a perpetual false-positive on the flag.)
 if (-not (Test-Path $InstallMarker)) {
   [Console]::Error.WriteLine('[crime-frontend-developer-mcp] Workspace not yet set up - run /setup-workspace to initialise.')
+  Write-PdkLog 'workspace not installed -- skipping version check'
+  exit 0
 }
 
 try {
